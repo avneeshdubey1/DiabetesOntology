@@ -1,0 +1,156 @@
+{
+  "input_ontology": "ontology/diabetes_phkg_asserted.owl",
+  "inferred_ontology": "ontology/diabetes_phkg_inferred.owl",
+  "reasoner": "Pellet (owlready2 sync_reasoner_pellet)",
+  "swrl_rules_count": 6,
+  "consistency_check": {
+    "is_consistent": true,
+    "inconsistent_classes": []
+  },
+  "inferred_inverse_isObservationOf_count": 0,
+  "competency_questions": {
+    "CQ1_glycemic_episodes": {
+      "Hyperglycemic_Episode_count": 86,
+      "Hypoglycemic_Episode_count": 10
+    },
+    "CQ2_high_carb_forbidden_meals": {
+      "count": 9,
+      "meals": [
+        {
+          "meal_id": "Meal_08",
+          "carbs_g": 94.2,
+          "fiber_g": 11.3,
+          "energy_kcal": 618.4,
+          "label": "Session:L (Lunch) | 2024-02-09T13:44:00+05:30"
+        },
+        {
+          "meal_id": "Meal_43",
+          "carbs_g": 91.8,
+          "fiber_g": 10.9,
+          "energy_kcal": 604.2,
+          "label": "Session:L (Lunch) | 2024-02-18T14:14:00+05:30"
+        },
+        {
+          "meal_id": "Meal_34",
+          "carbs_g": 91.5,
+          "fiber_g": 9.8,
+          "energy_kcal": 642.8,
+          "label": "Session:D (Dinner) | 2024-02-15T21:14:00+05:30"
+        },
+        {
+          "meal_id": "Meal_20",
+          "carbs_g": 84.5,
+          "fiber_g": 11.8,
+          "energy_kcal": 564.1,
+          "label": "Session:L (Lunch) | 2024-02-12T13:44:00+05:30"
+        },
+        {
+          "meal_id": "Meal_04",
+          "carbs_g": 81.4,
+          "fiber_g": 12.15,
+          "energy_kcal": 548.6,
+          "label": "Session:L (Lunch) | 2024-02-08T13:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_47",
+          "carbs_g": 80.1,
+          "fiber_g": 12.2,
+          "energy_kcal": 542.1,
+          "label": "Session:L (Lunch) | 2024-02-19T13:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_16",
+          "carbs_g": 79.2,
+          "fiber_g": 12.6,
+          "energy_kcal": 534.8,
+          "label": "Session:L (Lunch) | 2024-02-11T13:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_28",
+          "carbs_g": 78.6,
+          "fiber_g": 11.9,
+          "energy_kcal": 538.4,
+          "label": "Session:L (Lunch) | 2024-02-14T13:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_40",
+          "carbs_g": 76.8,
+          "fiber_g": 12.9,
+          "energy_kcal": 524.3,
+          "label": "Session:L (Lunch) | 2024-02-17T13:29:00+05:30"
+        }
+      ]
+    },
+    "CQ3_low_fiber_risk_meals": {
+      "count": 7,
+      "meals": [
+        {
+          "meal_id": "Meal_07",
+          "carbs_g": 70.5,
+          "fiber_g": 6.1,
+          "energy_kcal": 426.8,
+          "label": "Session:B (Breakfast) | 2024-02-09T08:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_42",
+          "carbs_g": 66.8,
+          "fiber_g": 6.4,
+          "energy_kcal": 412.3,
+          "label": "Session:B (Breakfast) | 2024-02-18T09:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_19",
+          "carbs_g": 61.4,
+          "fiber_g": 7.1,
+          "energy_kcal": 386.5,
+          "label": "Session:B (Breakfast) | 2024-02-12T08:29:00+05:30"
+        },
+        {
+          "meal_id": "Meal_27",
+          "carbs_g": 54.2,
+          "fiber_g": 7.3,
+          "energy_kcal": 352.0,
+          "label": "Session:B (Breakfast) | 2024-02-14T08:14:00+05:30"
+        },
+        {
+          "meal_id": "Meal_03",
+          "carbs_g": 52.8,
+          "fiber_g": 7.64,
+          "energy_kcal": 342.4,
+          "label": "Session:B (Breakfast) | 2024-02-08T08:14:00+05:30"
+        },
+        {
+          "meal_id": "Meal_46",
+          "carbs_g": 54.6,
+          "fiber_g": 7.8,
+          "energy_kcal": 356.8,
+          "label": "Session:B (Breakfast) | 2024-02-19T08:14:00+05:30"
+        },
+        {
+          "meal_id": "Meal_15",
+          "carbs_g": 55.1,
+          "fiber_g": 7.9,
+          "energy_kcal": 358.2,
+          "label": "Session:B (Breakfast) | 2024-02-11T08:14:00+05:30"
+        }
+      ]
+    },
+    "CQ4_sulfonylurea_hypoglycemia_risk": {
+      "P_14Day_inferred_High_Hypoglycemia_Risk_Patient": true,
+      "inferred_patients": [
+        "P_14Day"
+      ],
+      "clinical_alert": "ALERT: P_14Day is on Sulfonylurea (Glynase_5mg) and experienced 10 Hypoglycemic_Episode(s) (<70 mg/dL) -> Dose review recommended."
+    }
+  },
+  "what_if_comorbidity_test_rule5": {
+    "test_patient": "P_Test_Renal",
+    "added_condition": "Renal_Impairment (SNOMED:236423003 | Kidney_Disease)",
+    "inconsistent_classes_count": 0,
+    "inferred_forbidden_drugs_for_P_Test_Renal": [
+      "Metformin_500mg"
+    ],
+    "metformin_flagged_forbidden": true,
+    "p_14day_unaffected_forbidden_drugs": []
+  }
+}

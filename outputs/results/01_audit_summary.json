@@ -1,0 +1,132 @@
+{
+  "dataset": {
+    "file": "data/raw/CGM_14Day_Continued_Dataset-v2.xlsx",
+    "sheet": "CGM_Data",
+    "total_rows": 1385,
+    "total_cgm_readings": 1385,
+    "date_range": {
+      "start": "2024-02-07 13:59",
+      "end": "2024-02-21 23:59",
+      "duration_days": 14.42
+    }
+  },
+  "data_quality": {
+    "invalid_timestamps": 0,
+    "duplicate_timestamps": 0,
+    "non_15min_intervals": 0,
+    "max_interval_minutes": 15.0,
+    "missing_values_by_column": {
+      "Time": 0,
+      "Historic Glucose (mg/dL)": 0,
+      "session": 1328,
+      "Total Energy (Kcal)": 0,
+      "Protein_g": 0,
+      "Carbohydrates by difference_g": 0,
+      "Total Fat_g": 0,
+      "Total Dietary Fibre_g": 0,
+      "Drug-1 - GLYNASE": 0,
+      "Drug-2 - METFORMIN": 0,
+      "Drug-3 - VILDA": 0
+    },
+    "non_meal_rows_with_nonzero_energy": 0,
+    "glucose_outliers": {
+      "iqr_bounds_mg_dl": [
+        42.0,
+        178.0
+      ],
+      "iqr_outlier_count": 90,
+      "level2_hypo_lt_54_count": 0,
+      "level2_hyper_gt_250_count": 0
+    }
+  },
+  "glucose_metrics_mg_dl": {
+    "min": 57.0,
+    "max": 246.0,
+    "mean": 114.76,
+    "median": 104.0,
+    "std_dev": 31.35,
+    "time_in_range_70_180": {
+      "count": 1289,
+      "percent": 93.07
+    },
+    "hyperglycemia_gt_180": {
+      "count": 86,
+      "percent": 6.21
+    },
+    "hypoglycemia_lt_70": {
+      "count": 10,
+      "percent": 0.72
+    }
+  },
+  "meal_sessions": {
+    "total_meals": 57,
+    "overall_averages": {
+      "avg_energy_kcal": 366.09,
+      "avg_carbs_g": 53.78,
+      "avg_protein_g": 11.75,
+      "avg_fat_g": 11.14,
+      "avg_fiber_g": 9.7
+    },
+    "by_session": {
+      "B": {
+        "label": "Breakfast",
+        "count": 14,
+        "avg_energy_kcal": 352.61,
+        "avg_carbs_g": 52.96,
+        "avg_protein_g": 12.05,
+        "avg_fat_g": 10.17,
+        "avg_fiber_g": 8.11
+      },
+      "L": {
+        "label": "Lunch",
+        "count": 14,
+        "avg_energy_kcal": 532.34,
+        "avg_carbs_g": 76.73,
+        "avg_protein_g": 17.61,
+        "avg_fat_g": 16.44,
+        "avg_fiber_g": 13.03
+      },
+      "E": {
+        "label": "Evening Snack",
+        "count": 14,
+        "avg_energy_kcal": 129.0,
+        "avg_carbs_g": 21.71,
+        "avg_protein_g": 3.5,
+        "avg_fat_g": 3.09,
+        "avg_fiber_g": 3.98
+      },
+      "D": {
+        "label": "Dinner",
+        "count": 15,
+        "avg_energy_kcal": 444.8,
+        "avg_carbs_g": 63.07,
+        "avg_protein_g": 13.68,
+        "avg_fat_g": 14.63,
+        "avg_fiber_g": 13.41
+      }
+    }
+  },
+  "medications": {
+    "Drug-1 - GLYNASE": {
+      "nonzero_dose_count": 29,
+      "unique_nonzero_doses_mg": [
+        5.0
+      ],
+      "total_dose_mg": 145.0
+    },
+    "Drug-2 - METFORMIN": {
+      "nonzero_dose_count": 27,
+      "unique_nonzero_doses_mg": [
+        500.0
+      ],
+      "total_dose_mg": 13500.0
+    },
+    "Drug-3 - VILDA": {
+      "nonzero_dose_count": 29,
+      "unique_nonzero_doses_mg": [
+        50.0
+      ],
+      "total_dose_mg": 1450.0
+    }
+  }
+}

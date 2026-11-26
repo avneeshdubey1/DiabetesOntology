@@ -1,0 +1,450 @@
+{
+  "model_architecture": "StandardScaler + Ridge(alpha=10.0) | Walk-Forward Hourly Recalibration",
+  "feature_count": 33,
+  "features": [
+    "g_lag0",
+    "g_lag1",
+    "g_lag2",
+    "g_lag3",
+    "g_lag4",
+    "g_delta_15m",
+    "g_delta_30m",
+    "carbs_1h",
+    "carbs_2h",
+    "carbs_3h",
+    "protein_1h",
+    "protein_2h",
+    "protein_3h",
+    "fat_1h",
+    "fat_2h",
+    "fat_3h",
+    "fiber_1h",
+    "fiber_2h",
+    "fiber_3h",
+    "energy_1h",
+    "energy_2h",
+    "energy_3h",
+    "glynase_1h",
+    "glynase_2h",
+    "glynase_4h",
+    "metformin_1h",
+    "metformin_2h",
+    "metformin_4h",
+    "vilda_1h",
+    "vilda_2h",
+    "vilda_4h",
+    "tod_sin",
+    "tod_cos"
+  ],
+  "warm_start_days": "Days 1-3 (first 288 readings)",
+  "evaluation_days": "Days 4-14",
+  "layer4a_guardrails_applied": {
+    "cq2_forbidden_meals_count": 9,
+    "cq4_high_hypo_risk_alert": "ALERT: P_14Day is on Sulfonylurea (Glynase_5mg) and experienced 10 Hypoglycemic_Episode(s) (<70 mg/dL) -> Dose review recommended."
+  },
+  "horizon_30min": {
+    "horizon_minutes": 30,
+    "warm_start_samples": 283,
+    "eval_samples": 1095,
+    "recalibration_iterations": 273,
+    "static_model": {
+      "rmse_mg_dl": 7.3,
+      "mae_mg_dl": 5.48,
+      "r2": 0.9418
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 6.89,
+      "mae_mg_dl": 5.16,
+      "r2": 0.9482
+    },
+    "rmse_reduction_pct": 5.62,
+    "daily_calibration": [
+      {
+        "day": 4,
+        "n_samples": 96,
+        "static_rmse": 7.24,
+        "twin_rmse": 7.21,
+        "rmse_improvement": 0.03,
+        "static_mae": 5.41,
+        "twin_mae": 5.37
+      },
+      {
+        "day": 5,
+        "n_samples": 96,
+        "static_rmse": 8.95,
+        "twin_rmse": 8.73,
+        "rmse_improvement": 0.22,
+        "static_mae": 6.5,
+        "twin_mae": 6.33
+      },
+      {
+        "day": 6,
+        "n_samples": 96,
+        "static_rmse": 7.44,
+        "twin_rmse": 7.35,
+        "rmse_improvement": 0.09,
+        "static_mae": 5.47,
+        "twin_mae": 5.39
+      },
+      {
+        "day": 7,
+        "n_samples": 96,
+        "static_rmse": 6.24,
+        "twin_rmse": 5.95,
+        "rmse_improvement": 0.29,
+        "static_mae": 4.7,
+        "twin_mae": 4.44
+      },
+      {
+        "day": 8,
+        "n_samples": 96,
+        "static_rmse": 7.04,
+        "twin_rmse": 6.82,
+        "rmse_improvement": 0.21,
+        "static_mae": 5.16,
+        "twin_mae": 4.97
+      },
+      {
+        "day": 9,
+        "n_samples": 96,
+        "static_rmse": 6.76,
+        "twin_rmse": 6.28,
+        "rmse_improvement": 0.48,
+        "static_mae": 5.16,
+        "twin_mae": 4.86
+      },
+      {
+        "day": 10,
+        "n_samples": 96,
+        "static_rmse": 6.94,
+        "twin_rmse": 6.22,
+        "rmse_improvement": 0.72,
+        "static_mae": 5.07,
+        "twin_mae": 4.62
+      },
+      {
+        "day": 11,
+        "n_samples": 96,
+        "static_rmse": 7.5,
+        "twin_rmse": 6.66,
+        "rmse_improvement": 0.84,
+        "static_mae": 5.57,
+        "twin_mae": 5.0
+      },
+      {
+        "day": 12,
+        "n_samples": 96,
+        "static_rmse": 7.64,
+        "twin_rmse": 7.39,
+        "rmse_improvement": 0.25,
+        "static_mae": 5.57,
+        "twin_mae": 5.34
+      },
+      {
+        "day": 13,
+        "n_samples": 96,
+        "static_rmse": 7.43,
+        "twin_rmse": 6.59,
+        "rmse_improvement": 0.84,
+        "static_mae": 6.18,
+        "twin_mae": 5.51
+      },
+      {
+        "day": 14,
+        "n_samples": 135,
+        "static_rmse": 6.94,
+        "twin_rmse": 6.3,
+        "rmse_improvement": 0.64,
+        "static_mae": 5.53,
+        "twin_mae": 4.98
+      }
+    ]
+  },
+  "horizon_60min_primary": {
+    "horizon_minutes": 60,
+    "warm_start_samples": 281,
+    "eval_samples": 1093,
+    "recalibration_iterations": 273,
+    "static_model": {
+      "rmse_mg_dl": 15.45,
+      "mae_mg_dl": 11.08,
+      "r2": 0.7373
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 15.21,
+      "mae_mg_dl": 10.68,
+      "r2": 0.7452
+    },
+    "rmse_reduction_pct": 1.55,
+    "daily_calibration": [
+      {
+        "day": 4,
+        "n_samples": 96,
+        "static_rmse": 13.89,
+        "twin_rmse": 14.28,
+        "rmse_improvement": -0.38,
+        "static_mae": 9.99,
+        "twin_mae": 10.24
+      },
+      {
+        "day": 5,
+        "n_samples": 96,
+        "static_rmse": 21.09,
+        "twin_rmse": 21.19,
+        "rmse_improvement": -0.1,
+        "static_mae": 13.74,
+        "twin_mae": 13.53
+      },
+      {
+        "day": 6,
+        "n_samples": 96,
+        "static_rmse": 15.0,
+        "twin_rmse": 15.23,
+        "rmse_improvement": -0.23,
+        "static_mae": 10.91,
+        "twin_mae": 10.86
+      },
+      {
+        "day": 7,
+        "n_samples": 96,
+        "static_rmse": 13.18,
+        "twin_rmse": 13.06,
+        "rmse_improvement": 0.12,
+        "static_mae": 9.46,
+        "twin_mae": 9.2
+      },
+      {
+        "day": 8,
+        "n_samples": 96,
+        "static_rmse": 14.47,
+        "twin_rmse": 14.68,
+        "rmse_improvement": -0.22,
+        "static_mae": 10.3,
+        "twin_mae": 10.6
+      },
+      {
+        "day": 9,
+        "n_samples": 96,
+        "static_rmse": 13.9,
+        "twin_rmse": 14.46,
+        "rmse_improvement": -0.56,
+        "static_mae": 10.66,
+        "twin_mae": 10.81
+      },
+      {
+        "day": 10,
+        "n_samples": 96,
+        "static_rmse": 14.47,
+        "twin_rmse": 13.77,
+        "rmse_improvement": 0.71,
+        "static_mae": 10.43,
+        "twin_mae": 9.74
+      },
+      {
+        "day": 11,
+        "n_samples": 96,
+        "static_rmse": 18.72,
+        "twin_rmse": 17.41,
+        "rmse_improvement": 1.31,
+        "static_mae": 13.17,
+        "twin_mae": 12.23
+      },
+      {
+        "day": 12,
+        "n_samples": 96,
+        "static_rmse": 16.68,
+        "twin_rmse": 16.85,
+        "rmse_improvement": -0.16,
+        "static_mae": 11.57,
+        "twin_mae": 11.0
+      },
+      {
+        "day": 13,
+        "n_samples": 96,
+        "static_rmse": 14.16,
+        "twin_rmse": 13.33,
+        "rmse_improvement": 0.83,
+        "static_mae": 12.17,
+        "twin_mae": 11.13
+      },
+      {
+        "day": 14,
+        "n_samples": 133,
+        "static_rmse": 13.12,
+        "twin_rmse": 12.03,
+        "rmse_improvement": 1.09,
+        "static_mae": 9.89,
+        "twin_mae": 8.87
+      }
+    ]
+  },
+  "sample_5_hourly_calibration_steps": [
+    {
+      "step": 1,
+      "timestamp": "2024-02-11 13:59",
+      "target_timestamp": "2024-02-11 14:59",
+      "start_glucose_mg_dl": 160.0,
+      "predicted_60m_mg_dl": 207.58,
+      "actual_60m_mg_dl": 207.0,
+      "residual_error_mg_dl": -0.58
+    },
+    {
+      "step": 2,
+      "timestamp": "2024-02-11 14:59",
+      "target_timestamp": "2024-02-11 15:59",
+      "start_glucose_mg_dl": 207.0,
+      "predicted_60m_mg_dl": 162.3,
+      "actual_60m_mg_dl": 159.0,
+      "residual_error_mg_dl": -3.3
+    },
+    {
+      "step": 3,
+      "timestamp": "2024-02-11 15:59",
+      "target_timestamp": "2024-02-11 16:59",
+      "start_glucose_mg_dl": 159.0,
+      "predicted_60m_mg_dl": 128.65,
+      "actual_60m_mg_dl": 141.0,
+      "residual_error_mg_dl": 12.35
+    },
+    {
+      "step": 4,
+      "timestamp": "2024-02-11 16:59",
+      "target_timestamp": "2024-02-11 17:59",
+      "start_glucose_mg_dl": 141.0,
+      "predicted_60m_mg_dl": 131.26,
+      "actual_60m_mg_dl": 125.0,
+      "residual_error_mg_dl": -6.26
+    },
+    {
+      "step": 5,
+      "timestamp": "2024-02-11 17:59",
+      "target_timestamp": "2024-02-11 18:59",
+      "start_glucose_mg_dl": 125.0,
+      "predicted_60m_mg_dl": 120.14,
+      "actual_60m_mg_dl": 104.0,
+      "residual_error_mg_dl": -16.14
+    }
+  ],
+  "what_if_meal_simulation": {
+    "meal_id": "Meal_08",
+    "timestamp": "2024-02-09 13:44",
+    "session": "L (Lunch)",
+    "actual_meal": {
+      "carbs_g": 94.2,
+      "fiber_g": 11.3,
+      "energy_kcal": 618.4,
+      "pellet_status": "FORBIDDEN (Violates SWRL Rule 3A: Carbs > 75g)"
+    },
+    "vetted_safe_meal": {
+      "carbs_g": 45.0,
+      "fiber_g": 15.0,
+      "energy_kcal": 421.6,
+      "pellet_status": "APPROVED (Obeys Rule 3A <=75g Carbs & Rule 3B >=8g Fiber)"
+    },
+    "window_hours": 3,
+    "actual_peak_mg_dl": 237.0,
+    "simulated_peak_mg_dl": 185.51,
+    "peak_reduction_mg_dl": 51.49,
+    "actual_tir_pct": 30.77,
+    "simulated_tir_pct": 84.62,
+    "tir_improvement_pct": 53.85,
+    "trajectory": [
+      {
+        "minutes_post_meal": 0,
+        "timestamp": "2024-02-09 13:44",
+        "actual_mg_dl": 90.0,
+        "simulated_safe_mg_dl": 90.0,
+        "delta_mg_dl": 0.0
+      },
+      {
+        "minutes_post_meal": 15,
+        "timestamp": "2024-02-09 13:59",
+        "actual_mg_dl": 129.0,
+        "simulated_safe_mg_dl": 113.48,
+        "delta_mg_dl": -15.52
+      },
+      {
+        "minutes_post_meal": 30,
+        "timestamp": "2024-02-09 14:14",
+        "actual_mg_dl": 181.0,
+        "simulated_safe_mg_dl": 145.98,
+        "delta_mg_dl": -35.02
+      },
+      {
+        "minutes_post_meal": 45,
+        "timestamp": "2024-02-09 14:29",
+        "actual_mg_dl": 214.0,
+        "simulated_safe_mg_dl": 162.22,
+        "delta_mg_dl": -51.78
+      },
+      {
+        "minutes_post_meal": 60,
+        "timestamp": "2024-02-09 14:44",
+        "actual_mg_dl": 234.0,
+        "simulated_safe_mg_dl": 170.4,
+        "delta_mg_dl": -63.6
+      },
+      {
+        "minutes_post_meal": 75,
+        "timestamp": "2024-02-09 14:59",
+        "actual_mg_dl": 237.0,
+        "simulated_safe_mg_dl": 176.85,
+        "delta_mg_dl": -60.15
+      },
+      {
+        "minutes_post_meal": 90,
+        "timestamp": "2024-02-09 15:14",
+        "actual_mg_dl": 237.0,
+        "simulated_safe_mg_dl": 185.51,
+        "delta_mg_dl": -51.49
+      },
+      {
+        "minutes_post_meal": 105,
+        "timestamp": "2024-02-09 15:29",
+        "actual_mg_dl": 225.0,
+        "simulated_safe_mg_dl": 181.73,
+        "delta_mg_dl": -43.27
+      },
+      {
+        "minutes_post_meal": 120,
+        "timestamp": "2024-02-09 15:44",
+        "actual_mg_dl": 209.0,
+        "simulated_safe_mg_dl": 171.67,
+        "delta_mg_dl": -37.33
+      },
+      {
+        "minutes_post_meal": 135,
+        "timestamp": "2024-02-09 15:59",
+        "actual_mg_dl": 196.0,
+        "simulated_safe_mg_dl": 166.36,
+        "delta_mg_dl": -29.64
+      },
+      {
+        "minutes_post_meal": 150,
+        "timestamp": "2024-02-09 16:14",
+        "actual_mg_dl": 181.0,
+        "simulated_safe_mg_dl": 159.01,
+        "delta_mg_dl": -21.99
+      },
+      {
+        "minutes_post_meal": 165,
+        "timestamp": "2024-02-09 16:29",
+        "actual_mg_dl": 165.0,
+        "simulated_safe_mg_dl": 149.28,
+        "delta_mg_dl": -15.72
+      },
+      {
+        "minutes_post_meal": 180,
+        "timestamp": "2024-02-09 16:44",
+        "actual_mg_dl": 152.0,
+        "simulated_safe_mg_dl": 140.71,
+        "delta_mg_dl": -11.29
+      }
+    ]
+  },
+  "generated_figures": [
+    "outputs/figures/fig1_real_vs_predicted_glucose.png",
+    "outputs/figures/fig2_online_calibration_curve.png",
+    "outputs/figures/fig3_whatif_meal_simulation.png"
+  ]
+}
