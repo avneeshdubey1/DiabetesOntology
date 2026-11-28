@@ -1,0 +1,89 @@
+{
+  "patient_id": "P_007",
+  "health_score": 78,
+  "phenotype": {
+    "sex": "M",
+    "age": 57,
+    "bmi": 30.2,
+    "body_type": "obese",
+    "insulin_sensitivity": "Low"
+  },
+  "glycemic_pulse": {
+    "current_glucose": 136.0,
+    "predicted_60m": 120.5,
+    "trend_15m": -2.0,
+    "state": "target",
+    "target_min": 70.0,
+    "target_max": 180.0,
+    "tir_pct": 72.3,
+    "gmi_pct": 7.22
+  },
+  "organs": {
+    "brain": {
+      "name": "Brain & Circadian CNS",
+      "status": "healthy",
+      "metric_label": "Sleep / Dawn Rise",
+      "metric_value": "6.0h / +21 mg/dL",
+      "notes": [
+        "Circadian sleep 6.0h/night; intact hypoglycemia awareness"
+      ]
+    },
+    "heart": {
+      "name": "Heart & Vasculature",
+      "status": "critical",
+      "metric_label": "Blood Pressure",
+      "metric_value": "152/92 mmHg",
+      "notes": [
+        "Heart Failure NYHA III \u2014 TZDs (Pioglitazone) blocked",
+        "Hydrochlorothiazide mild hyperglycemic effect active"
+      ]
+    },
+    "pancreas": {
+      "name": "Pancreas & Endocrine",
+      "status": "healthy",
+      "metric_label": "HbA1c / Sensitivity",
+      "metric_value": "7.5% \u00b7 Low",
+      "notes": [
+        "Insulin Sensitivity: Low | HbA1c 7.5% | GMI 7.2%"
+      ]
+    },
+    "liver": {
+      "name": "Liver (Hepatic Clearance)",
+      "status": "healthy",
+      "metric_label": "ALT Enzyme",
+      "metric_value": "36 U/L",
+      "notes": [
+        "ALT 36 U/L \u2014 normal hepatic drug clearance"
+      ]
+    },
+    "kidneys": {
+      "name": "Kidneys (Renal Filtration)",
+      "status": "healthy",
+      "metric_label": "eGFR",
+      "metric_value": "68 mL/min",
+      "notes": [
+        "eGFR 68 mL/min | Cr 1.12 mg/dL \u2014 normal filtration"
+      ]
+    },
+    "gi": {
+      "name": "GI Tract & Absorption",
+      "status": "warning",
+      "metric_label": "Avg Meal Carbs",
+      "metric_value": "63g C / 7g F",
+      "notes": [
+        "20 High-Carb meals (>75g) flagged by SWRL Rule 3A",
+        "Dietary shields: Low Sodium"
+      ]
+    },
+    "muscle": {
+      "name": "Skeletal Muscle & Activity",
+      "status": "warning",
+      "metric_label": "Daily Steps",
+      "metric_value": "3,101 / day",
+      "notes": [
+        "Avg 3,101 steps/day (Sedentary activity)",
+        "Post-meal walking boosts non-insulin GLUT4 glucose uptake"
+      ]
+    }
+  }
+}

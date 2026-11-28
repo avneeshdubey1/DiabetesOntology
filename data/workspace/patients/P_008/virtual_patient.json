@@ -1,0 +1,90 @@
+{
+  "patient_id": "P_008",
+  "health_score": 86,
+  "phenotype": {
+    "sex": "F",
+    "age": 36,
+    "bmi": 27.5,
+    "body_type": "overweight",
+    "insulin_sensitivity": "Moderate"
+  },
+  "glycemic_pulse": {
+    "current_glucose": 108.0,
+    "predicted_60m": 96.3,
+    "trend_15m": -4.0,
+    "state": "target",
+    "target_min": 70.0,
+    "target_max": 180.0,
+    "tir_pct": 92.2,
+    "gmi_pct": 6.37
+  },
+  "organs": {
+    "brain": {
+      "name": "Brain & Circadian CNS",
+      "status": "healthy",
+      "metric_label": "Sleep / Dawn Rise",
+      "metric_value": "7.1h / +16 mg/dL",
+      "notes": [
+        "Circadian sleep 7.1h/night; intact hypoglycemia awareness"
+      ]
+    },
+    "heart": {
+      "name": "Heart & Vasculature",
+      "status": "healthy",
+      "metric_label": "Blood Pressure",
+      "metric_value": "118/76 mmHg",
+      "notes": [
+        "BP 118/76 mmHg | LDL 116 mg/dL"
+      ]
+    },
+    "pancreas": {
+      "name": "Pancreas & Endocrine",
+      "status": "critical",
+      "metric_label": "HbA1c / Sensitivity",
+      "metric_value": "6.6% \u00b7 Moderate",
+      "notes": [
+        "Sulfa Allergy blocks Sulfonylurea secretagogues",
+        "Insulin Sensitivity: Moderate | HbA1c 6.6% | GMI 6.4%",
+        "Strong glycemic stability (92.2% TIR)"
+      ]
+    },
+    "liver": {
+      "name": "Liver (Hepatic Clearance)",
+      "status": "healthy",
+      "metric_label": "ALT Enzyme",
+      "metric_value": "25 U/L",
+      "notes": [
+        "ALT 25 U/L \u2014 normal hepatic drug clearance"
+      ]
+    },
+    "kidneys": {
+      "name": "Kidneys (Renal Filtration)",
+      "status": "healthy",
+      "metric_label": "eGFR",
+      "metric_value": "104 mL/min",
+      "notes": [
+        "eGFR 104 mL/min | Cr 0.71 mg/dL \u2014 normal filtration"
+      ]
+    },
+    "gi": {
+      "name": "GI Tract & Absorption",
+      "status": "warning",
+      "metric_label": "Avg Meal Carbs",
+      "metric_value": "50g C / 9g F",
+      "notes": [
+        "5 High-Carb meals (>75g) flagged by SWRL Rule 3A",
+        "Dietary shields: Lactose Intolerant, Sulfa Allergy"
+      ]
+    },
+    "muscle": {
+      "name": "Skeletal Muscle & Activity",
+      "status": "healthy",
+      "metric_label": "Daily Steps",
+      "metric_value": "9,344 / day",
+      "notes": [
+        "Avg 9,344 steps/day (Moderate activity)",
+        "Post-meal walking boosts non-insulin GLUT4 glucose uptake"
+      ]
+    }
+  }
+}

@@ -31,6 +31,37 @@
   <rdfs:range rdf:resource="#Drug"/>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="#hadMedicationEvent">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#Medication_Event"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#administeredDrug">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Medication_Event"/>
+  <rdfs:range rdf:resource="#Drug"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCalibrationEvent">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#Calibration_Residual_Event"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precededByMeal">
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="#Meal"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precededByMedEvent">
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="#Medication_Event"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precededByObservation">
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="#Observation"/>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="#hasCondition">
   <rdfs:domain rdf:resource="#Patient"/>
   <rdfs:range rdf:resource="#Disease"/>
@@ -54,11 +85,23 @@
 
 <owl:DatatypeProperty rdf:about="#hasTimestamp">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#Observation"/>
+  <rdfs:domain rdf:resource="#Clinical_Event"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#hasCarbsGrams">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Meal"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasProteinGrams">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Meal"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasFatGrams">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#Meal"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
@@ -76,10 +119,52 @@
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
 </owl:DatatypeProperty>
 
+<owl:DatatypeProperty rdf:about="#hasMealSession">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Meal"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
 <owl:DatatypeProperty rdf:about="#hasDoseMg">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#Drug"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAdminDoseMg">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Medication_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPredictedGlucose">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasActualGlucose">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasResidualError">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDiagnosedFactor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLoggedCausalContext">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Calibration_Residual_Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
 </owl:DatatypeProperty>
 
 <owl:Class rdf:about="#Patient">
@@ -87,18 +172,30 @@
 </owl:Class>
 
 <owl:Class rdf:about="#Observation">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#Clinical_Event"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Meal">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#Clinical_Event"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Drug">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
+<owl:Class rdf:about="#Medication_Event">
+  <rdfs:subClassOf rdf:resource="#Clinical_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Calibration_Residual_Event">
+  <rdfs:subClassOf rdf:resource="#Clinical_Event"/>
+</owl:Class>
+
 <owl:Class rdf:about="#Disease">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Clinical_Event">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
@@ -120,6 +217,38 @@
 
 <owl:Class rdf:about="#Low_Fiber_Risk_Meal">
   <rdfs:subClassOf rdf:resource="#Meal"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Postprandial_HighCarb_Underestimation">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LowFiber_RapidAbsorption_Spike">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Postprandial_Delayed_Absorption">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hypoglycemia_Rebound_Overshoot">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sulfonylurea_Potency_Overestimation">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Medication_Potency_Overestimation">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Unexplained_Latent_Factor_Spike">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Unexplained_Latent_Factor_Drop">
+  <rdfs:subClassOf rdf:resource="#Calibration_Residual_Event"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Sulfonylurea">
@@ -1590,6 +1719,91 @@
   <tookDrug rdf:resource="#Glynase_5mg"/>
   <tookDrug rdf:resource="#Metformin_500mg"/>
   <tookDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_001"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_002"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_003"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_004"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_005"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_006"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_007"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_008"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_009"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_010"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_011"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_012"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_013"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_014"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_015"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_016"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_017"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_018"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_019"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_020"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_021"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_022"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_023"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_024"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_025"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_026"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_027"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_028"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_029"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_030"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_031"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_032"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_033"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_034"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_035"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_036"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_037"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_038"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_039"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_040"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_041"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_042"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_043"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_044"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_045"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_046"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_047"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_048"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_049"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_050"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_051"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_052"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_053"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_054"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_055"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_056"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_057"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_058"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_059"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_060"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_061"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_062"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_063"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_064"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_065"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_066"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_067"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_068"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_069"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_070"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_071"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_072"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_073"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_074"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_075"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_076"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_077"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_078"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_079"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_080"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_081"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_082"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_083"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_084"/>
+  <hadMedicationEvent rdf:resource="#MedEvent_085"/>
   <rdf:type rdf:resource="#High_Hypoglycemia_Risk_Patient"/>
   <hasForbiddenFood rdf:resource="#Meal_04"/>
   <hasForbiddenFood rdf:resource="#Meal_43"/>
@@ -1701,8 +1915,12 @@
 <owl:NamedIndividual rdf:about="#Meal_01">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.76</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.56</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.88</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.83</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">99.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-07T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-07T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -1825,8 +2043,12 @@
 <owl:NamedIndividual rdf:about="#Meal_02">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">66.17</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.81</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.3</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.72</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">444.25</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-07T20:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-07T20:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -2157,8 +2379,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">52.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.45</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.82</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.64</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">342.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-08T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -2313,8 +2539,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">81.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.85</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.15</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">548.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T13:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-08T13:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -2425,8 +2655,12 @@
 <owl:NamedIndividual rdf:about="#Meal_05">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.85</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.12</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">128.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T16:59:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-08T16:59:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -2531,8 +2765,12 @@
 <owl:NamedIndividual rdf:about="#Meal_06">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">61.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.95</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">426.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T20:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-08T20:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -2876,8 +3114,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">70.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">426.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T08:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-09T08:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3032,8 +3274,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">94.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.7</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.3</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">618.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T13:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-09T13:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3147,8 +3393,12 @@
 <owl:NamedIndividual rdf:about="#Meal_09">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.9</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.58</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.45</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">164.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T17:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-09T17:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3253,8 +3503,12 @@
 <owl:NamedIndividual rdf:about="#Meal_10">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">68.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.15</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.8</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.85</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">464.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T20:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-09T20:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3597,8 +3851,12 @@
 <owl:NamedIndividual rdf:about="#Meal_11">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.8</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.65</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.8</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">308.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T08:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-10T08:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3731,8 +3989,12 @@
 <owl:NamedIndividual rdf:about="#Meal_12">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">61.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">19.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.2</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">476.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-10T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3840,8 +4102,12 @@
 <owl:NamedIndividual rdf:about="#Meal_13">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.9</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.71</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.65</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">104.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-10T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -3946,8 +4212,12 @@
 <owl:NamedIndividual rdf:about="#Meal_14">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">51.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.45</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">392.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T20:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-10T20:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -4291,8 +4561,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">55.1</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.25</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">358.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-11T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -4447,8 +4721,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">79.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">534.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T13:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-11T13:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -4545,8 +4823,12 @@
 <owl:NamedIndividual rdf:about="#Meal_17">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.31</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.55</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">96.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T16:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-11T16:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -4682,8 +4964,12 @@
 <owl:NamedIndividual rdf:about="#Meal_18">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">69.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.95</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">468.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T20:59:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-11T20:59:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5013,8 +5299,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">61.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.8</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">386.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T08:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-12T08:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5169,8 +5459,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">84.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.15</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.8</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">564.1</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T13:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-12T13:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5284,8 +5578,12 @@
 <owl:NamedIndividual rdf:about="#Meal_21">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.45</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">142.3</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T17:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-12T17:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5383,8 +5681,12 @@
 <owl:NamedIndividual rdf:about="#Meal_22">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.9</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.2</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.95</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">432.75</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T20:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-12T20:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5720,8 +6022,12 @@
 <owl:NamedIndividual rdf:about="#Meal_23">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.95</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">336.1</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-13T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5868,8 +6174,12 @@
 <owl:NamedIndividual rdf:about="#Meal_24">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">74.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.8</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.8</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.5</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">518.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-13T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -5979,8 +6289,12 @@
 <owl:NamedIndividual rdf:about="#Meal_25">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">19.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.85</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">116.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-13T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -6085,8 +6399,12 @@
 <owl:NamedIndividual rdf:about="#Meal_26">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">57.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.6</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">412.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T20:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-13T20:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -6430,8 +6748,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">54.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.3</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">352.0</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-14T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -6586,8 +6908,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">78.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.9</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">538.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T13:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-14T13:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -6705,8 +7031,12 @@
 <owl:NamedIndividual rdf:about="#Meal_29">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">41.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.45</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.85</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">246.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T17:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-14T17:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -6811,8 +7141,12 @@
 <owl:NamedIndividual rdf:about="#Meal_30">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">62.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.8</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.6</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">438.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T20:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-14T20:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -7148,8 +7482,12 @@
 <owl:NamedIndividual rdf:about="#Meal_31">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.1</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.8</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.9</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">338.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T08:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-15T08:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -7289,8 +7627,12 @@
 <owl:NamedIndividual rdf:about="#Meal_32">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">73.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.6</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">512.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-15T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -7400,8 +7742,12 @@
 <owl:NamedIndividual rdf:about="#Meal_33">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.65</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">108.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-15T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -7535,8 +7881,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">91.5</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.8</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">642.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T21:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-15T21:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -7852,8 +8202,12 @@
 <owl:NamedIndividual rdf:about="#Meal_35">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">41.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.8</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">316.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-16T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8000,8 +8354,12 @@
 <owl:NamedIndividual rdf:about="#Meal_36">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">59.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">468.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-16T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8107,8 +8465,12 @@
 <owl:NamedIndividual rdf:about="#Meal_37">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">98.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-16T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8213,8 +8575,12 @@
 <owl:NamedIndividual rdf:about="#Meal_38">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.8</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">388.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T20:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-16T20:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8564,8 +8930,12 @@
 <owl:NamedIndividual rdf:about="#Meal_39">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">52.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.05</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">348.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T08:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-17T08:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8713,8 +9083,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">76.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.8</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">524.3</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T13:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-17T13:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -8933,8 +9307,12 @@
 <owl:NamedIndividual rdf:about="#Meal_41">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">67.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.5</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">456.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T20:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-17T20:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -9299,8 +9677,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">66.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.2</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">412.3</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T09:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-18T09:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -9441,8 +9823,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">91.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">604.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T14:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-18T14:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -9547,8 +9933,12 @@
 <owl:NamedIndividual rdf:about="#Meal_44">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.7</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.6</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">148.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T17:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-18T17:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -9653,8 +10043,12 @@
 <owl:NamedIndividual rdf:about="#Meal_45">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">63.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.2</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.1</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">442.1</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T20:59:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-18T20:59:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -9977,8 +10371,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#Low_Fiber_Risk_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">54.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.15</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.8</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">356.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-19T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10133,8 +10531,12 @@
   <rdf:type rdf:resource="#Meal"/>
   <rdf:type rdf:resource="#High_Carb_Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.1</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.7</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.2</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">542.1</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T13:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-19T13:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10245,8 +10647,12 @@
 <owl:NamedIndividual rdf:about="#Meal_48">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.1</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.1</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">132.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T16:59:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-19T16:59:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10351,8 +10757,12 @@
 <owl:NamedIndividual rdf:about="#Meal_49">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">65.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.6</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.7</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">448.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T20:29:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-19T20:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10688,8 +11098,12 @@
 <owl:NamedIndividual rdf:about="#Meal_50">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">44.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.4</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.75</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.5</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">322.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-20T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10836,8 +11250,12 @@
 <owl:NamedIndividual rdf:about="#Meal_51">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">67.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.6</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.5</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.6</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">494.6</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-20T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -10946,8 +11364,12 @@
 <owl:NamedIndividual rdf:about="#Meal_52">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.4</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.3</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.6</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.5</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">106.5</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-20T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11052,8 +11474,12 @@
 <owl:NamedIndividual rdf:about="#Meal_53">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">54.8</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.4</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.3</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">404.2</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T20:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-20T20:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11396,8 +11822,12 @@
 <owl:NamedIndividual rdf:about="#Meal_54">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.9</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.85</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">330.4</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T08:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | 2024-02-21T08:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11544,8 +11974,12 @@
 <owl:NamedIndividual rdf:about="#Meal_55">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">71.2</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.1</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.7</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.9</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">506.8</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T13:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | 2024-02-21T13:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11655,8 +12089,12 @@
 <owl:NamedIndividual rdf:about="#Meal_56">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.6</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.5</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.3</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">112.9</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T16:44:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:E (Evening Snack) | 2024-02-21T16:44:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11761,8 +12199,12 @@
 <owl:NamedIndividual rdf:about="#Meal_57">
   <rdf:type rdf:resource="#Meal"/>
   <hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">56.1</hasCarbsGrams>
+  <hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.2</hasProteinGrams>
+  <hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.55</hasFatGrams>
   <hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.4</hasFiberGrams>
   <hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">408.7</hasEnergyKcal>
+  <hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">D</hasMealSession>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T20:14:00+05:30</hasTimestamp>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:D (Dinner) | 2024-02-21T20:14:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
@@ -11887,6 +12329,686 @@
   <rdf:type rdf:resource="#DPP4_Inhibitor"/>
   <hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasDoseMg>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:596554 | Vildagliptin 50mg (VILDA - DPP-4 Inhibitor)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_001">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-07T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-07T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_002">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-07T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-07T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_003">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-07T20:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-07T20:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_004">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-08T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_005">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-08T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_006">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-08T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_007">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-08T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_008">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-08T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_009">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-08T20:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-08T20:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_010">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-09T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_011">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-09T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_012">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T08:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-09T08:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_013">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T20:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-09T20:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_014">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T20:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-09T20:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_015">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-09T20:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-09T20:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_016">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-10T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_017">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-10T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_018">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T08:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-10T08:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_019">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-10T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_020">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-10T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_021">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-10T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-10T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_022">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T07:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-11T07:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_023">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T07:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-11T07:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_024">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T08:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-11T08:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_025">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-11T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_026">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-11T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_027">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-11T21:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-11T21:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_028">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-12T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_029">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-12T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_030">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-12T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_031">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-12T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_032">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-12T20:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-12T20:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_033">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-13T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_034">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-13T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_035">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-13T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_036">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-13T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_037">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-13T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_038">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-13T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-13T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_039">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-14T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_040">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-14T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_041">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-14T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_042">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T20:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-14T20:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_043">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T20:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-14T20:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_044">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-14T20:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-14T20:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_045">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-15T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_046">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-15T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_047">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T08:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-15T08:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_048">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T20:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-15T20:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_049">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T20:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-15T20:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_050">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-15T21:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-15T21:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_051">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-16T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_052">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-16T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_053">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-16T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_054">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-16T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_055">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-16T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_056">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-16T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-16T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_057">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-17T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_058">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T08:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-17T08:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_059">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T08:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-17T08:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_060">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T19:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-17T19:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_061">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T19:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-17T19:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_062">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-17T20:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-17T20:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_063">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T09:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-18T09:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_064">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T09:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-18T09:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_065">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T09:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-18T09:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_066">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-18T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_067">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-18T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_068">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-18T21:14:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-18T21:14:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_069">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-19T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_070">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-19T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_071">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-19T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_072">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-19T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_073">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-19T19:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-19T19:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_074">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-20T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_075">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-20T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_076">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-20T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_077">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-20T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_078">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-20T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_079">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-20T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-20T20:29:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_080">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-21T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_081">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T07:59:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-21T07:59:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_082">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T08:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-21T08:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_083">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Glynase_5mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Glynase_5mg (5 mg) | 2024-02-21T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_084">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Vildagliptin_50mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T19:44:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Vildagliptin_50mg (50 mg) | 2024-02-21T19:44:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_085">
+  <rdf:type rdf:resource="#Medication_Event"/>
+  <administeredDrug rdf:resource="#Metformin_500mg"/>
+  <hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</hasAdminDoseMg>
+  <hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-02-21T20:29:00+05:30</hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Metformin_500mg (500 mg) | 2024-02-21T20:29:00+05:30</rdfs:label>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Rule_1_Hyperglycemia">
@@ -12360,10 +13482,18 @@
 <owl:AllDisjointClasses>
   <owl:members rdf:parseType="Collection">
     <rdf:Description rdf:about="#Patient"/>
-    <rdf:Description rdf:about="#Observation"/>
-    <rdf:Description rdf:about="#Meal"/>
+    <rdf:Description rdf:about="#Clinical_Event"/>
     <rdf:Description rdf:about="#Drug"/>
     <rdf:Description rdf:about="#Disease"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Observation"/>
+    <rdf:Description rdf:about="#Meal"/>
+    <rdf:Description rdf:about="#Medication_Event"/>
+    <rdf:Description rdf:about="#Calibration_Residual_Event"/>
   </owl:members>
 </owl:AllDisjointClasses>
 

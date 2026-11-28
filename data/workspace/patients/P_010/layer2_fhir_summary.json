@@ -1,0 +1,15 @@
+{
+  "fhir_version": "R5",
+  "bundle_id": "bundle-P-010",
+  "total_resources": 2814,
+  "resource_counts": {
+    "Patient": 1,
+    "Condition": 4,
+    "AllergyIntolerance": 1,
+    "Observation": 1353,
+    "NutritionIntake": 1344,
+    "MedicationAdministration": 111
+  },
+  "validated": true,
+  "file_size_kb": 7625.2
+}

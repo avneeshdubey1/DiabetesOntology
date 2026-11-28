@@ -42,17 +42,19 @@ Auto-generated from verified pipeline outputs (`01_audit_summary.json`, `04_dedu
 | Configuration | Feature Set | # Features | 30-Min RMSE (mg/dL) | 30-Min R² | 60-Min RMSE (mg/dL) | 60-Min MAE (mg/dL) | 60-Min R² |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Config A** | CGM-Only Baseline (lags, deltas, time-of-day) | 9 | 11.51 | 0.8553 | 20.35 | 14.13 | 0.5440 |
-| **Config B** | CGM + PHKG Meals (rolling nutrients 1h/2h/3h) | 24 | 8.23 | 0.9261 | 17.11 | 12.10 | 0.6777 |
-| **Config C** | **Full PHKG Twin** (+ rolling Glynase/Metformin/Vilda) | **33** | **6.89** | **0.9482** | **15.21** | **10.68** | **0.7452** |
+| **Config B** | CGM + KG Meals (rolling nutrients 1h/2h/3h) | 24 | 8.23 | 0.9261 | 17.11 | 12.10 | 0.6777 |
+| **Config C** | KG Physiological (+ OWL Drug Class doses) | 33 | 6.89 | 0.9482 | 15.21 | 10.68 | 0.7452 |
+| **Config D** | **Full Neuro-Symbolic PHKG** (+ 5 Pellet SWRL features) | **38** | **6.77** | **0.9499** | **15.03** | **10.62** | **0.7512** |
+| **Config D + CL** | **Closed-Loop KG-Calibrated Twin** (Dual-Action Residual Reasoning) | **38** | **6.76** | **0.9500** | **14.98** | **10.58** | **0.7529** |
 
-### Table 3B: Multi-Model 60-Min Horizon Benchmark (Full 33 PHKG Features, Hourly Recalibration)
+### Table 3B: Multi-Model 60-Min Horizon Benchmark (Full 38 Neuro-Symbolic PHKG Features, Hourly Recalibration)
 
 | Model Family | 60-Min RMSE (mg/dL) | 60-Min MAE (mg/dL) | 60-Min R² | Avg Recalibration Latency (ms) | vs. Sarani Rad et al. (19.83 mg/dL) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ridge(alpha=10.0) [Linear Regularized] | 15.21 | 10.68 | 0.7452 | 7.52 ms | -4.62 mg/dL |
-| RandomForestRegressor [Tree Ensemble] | 11.56 | 6.85 | 0.8528 | 288.80 ms | -8.27 mg/dL |
-| GradientBoostingRegressor [Boosted Trees] | 11.84 | 7.84 | 0.8456 | 179.88 ms | -7.99 mg/dL |
-| MLPRegressor [Neural Network] | 14.68 | 9.83 | 0.7625 | 1102.19 ms | -5.15 mg/dL |
+| Ridge(alpha=10.0) [Linear Regularized] | 15.03 | 10.62 | 0.7512 | 2.78 ms | -4.80 mg/dL |
+| RandomForestRegressor [Tree Ensemble] | 11.57 | 6.83 | 0.8525 | 255.95 ms | -8.26 mg/dL |
+| GradientBoostingRegressor [Boosted Trees] | 11.86 | 7.81 | 0.8450 | 179.76 ms | -7.97 mg/dL |
+| MLPRegressor [Neural Network] | 14.55 | 9.60 | 0.7668 | 827.61 ms | -5.28 mg/dL |
 
 ---
 
@@ -61,5 +63,5 @@ Auto-generated from verified pipeline outputs (`01_audit_summary.json`, `04_dedu
 | Scenario | Carbs (g) | Fiber (g) | Energy (kcal) | Pellet SWRL Status | 3-Hr Peak Glucose (mg/dL) | 3-Hr Time-in-Range (%) |
 | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
 | **Actual `Meal_08`** (2024-02-09 13:44, Lunch) | 94.2 | 11.3 | 618.4 | FORBIDDEN (Violates Rule 3A) | 237.00 | 30.77% |
-| **Digital Twin Safe Meal Swap** | 45.0 | 15.0 | 421.6 | APPROVED (Rules 3A & 3B) | **185.51** | **84.62%** |
-| **Projected Clinical Improvement** | −49.2 | +3.7 | −196.8 | Guardrail-Compliant | **−51.49 mg/dL** | **+53.85%** |
+| **Digital Twin Safe Meal Swap** | 45.0 | 15.0 | 421.6 | APPROVED (Rules 3A & 3B) | **180.37** | **92.31%** |
+| **Projected Clinical Improvement** | −49.2 | +3.7 | −196.8 | Guardrail-Compliant | **−56.63 mg/dL** | **+61.54%** |

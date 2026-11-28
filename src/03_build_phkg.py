@@ -72,7 +72,10 @@ def build_phkg() -> dict[str, Any]:
         class High_Hypoglycemia_Risk_Patient(Patient):
             pass
 
-        class Observation(Thing):
+        class Clinical_Event(Thing):
+            pass
+
+        class Observation(Clinical_Event):
             pass
 
         class Hyperglycemic_Episode(Observation):
@@ -81,13 +84,43 @@ def build_phkg() -> dict[str, Any]:
         class Hypoglycemic_Episode(Observation):
             pass
 
-        class Meal(Thing):
+        class Meal(Clinical_Event):
             pass
 
         class High_Carb_Meal(Meal):
             pass
 
         class Low_Fiber_Risk_Meal(Meal):
+            pass
+
+        class Medication_Event(Clinical_Event):
+            pass
+
+        class Calibration_Residual_Event(Clinical_Event):
+            pass
+
+        class Postprandial_HighCarb_Underestimation(Calibration_Residual_Event):
+            pass
+
+        class LowFiber_RapidAbsorption_Spike(Calibration_Residual_Event):
+            pass
+
+        class Postprandial_Delayed_Absorption(Calibration_Residual_Event):
+            pass
+
+        class Hypoglycemia_Rebound_Overshoot(Calibration_Residual_Event):
+            pass
+
+        class Sulfonylurea_Potency_Overestimation(Calibration_Residual_Event):
+            pass
+
+        class Medication_Potency_Overestimation(Calibration_Residual_Event):
+            pass
+
+        class Unexplained_Latent_Factor_Spike(Calibration_Residual_Event):
+            pass
+
+        class Unexplained_Latent_Factor_Drop(Calibration_Residual_Event):
             pass
 
         class Drug(Thing):
@@ -113,7 +146,8 @@ def build_phkg() -> dict[str, Any]:
 
         # Disjointness axioms
         AllDisjoint([Sulfonylurea, Biguanide, DPP4_Inhibitor])
-        AllDisjoint([Patient, Observation, Meal, Drug, Disease])
+        AllDisjoint([Patient, Clinical_Event, Drug, Disease])
+        AllDisjoint([Observation, Meal, Medication_Event, Calibration_Residual_Event])
 
         # ------------------------------------------------------------------
         # T-Box: Object Properties (explicit domains, ranges, and inverse)
@@ -135,6 +169,30 @@ def build_phkg() -> dict[str, Any]:
             domain = [Patient]
             range = [Drug]
 
+        class hadMedicationEvent(ObjectProperty):
+            domain = [Patient]
+            range = [Medication_Event]
+
+        class administeredDrug(ObjectProperty, FunctionalProperty):
+            domain = [Medication_Event]
+            range = [Drug]
+
+        class hasCalibrationEvent(ObjectProperty):
+            domain = [Patient]
+            range = [Calibration_Residual_Event]
+
+        class precededByMeal(ObjectProperty):
+            domain = [Calibration_Residual_Event]
+            range = [Meal]
+
+        class precededByMedEvent(ObjectProperty):
+            domain = [Calibration_Residual_Event]
+            range = [Medication_Event]
+
+        class precededByObservation(ObjectProperty):
+            domain = [Calibration_Residual_Event]
+            range = [Observation]
+
         class hasCondition(ObjectProperty):
             domain = [Patient]
             range = [Disease]
@@ -155,10 +213,18 @@ def build_phkg() -> dict[str, Any]:
             range = [float]
 
         class hasTimestamp(DataProperty, FunctionalProperty):
-            domain = [Observation]
+            domain = [Clinical_Event]
             range = [str]
 
         class hasCarbsGrams(DataProperty, FunctionalProperty):
+            domain = [Meal]
+            range = [float]
+
+        class hasProteinGrams(DataProperty, FunctionalProperty):
+            domain = [Meal]
+            range = [float]
+
+        class hasFatGrams(DataProperty, FunctionalProperty):
             domain = [Meal]
             range = [float]
 
@@ -170,9 +236,37 @@ def build_phkg() -> dict[str, Any]:
             domain = [Meal]
             range = [float]
 
+        class hasMealSession(DataProperty, FunctionalProperty):
+            domain = [Meal]
+            range = [str]
+
         class hasDoseMg(DataProperty, FunctionalProperty):
             domain = [Drug]
             range = [float]
+
+        class hasAdminDoseMg(DataProperty, FunctionalProperty):
+            domain = [Medication_Event]
+            range = [float]
+
+        class hasPredictedGlucose(DataProperty, FunctionalProperty):
+            domain = [Calibration_Residual_Event]
+            range = [float]
+
+        class hasActualGlucose(DataProperty, FunctionalProperty):
+            domain = [Calibration_Residual_Event]
+            range = [float]
+
+        class hasResidualError(DataProperty, FunctionalProperty):
+            domain = [Calibration_Residual_Event]
+            range = [float]
+
+        class hasDiagnosedFactor(DataProperty, FunctionalProperty):
+            domain = [Calibration_Residual_Event]
+            range = [str]
+
+        class hasLoggedCausalContext(DataProperty, FunctionalProperty):
+            domain = [Calibration_Residual_Event]
+            range = [bool]
 
         # ------------------------------------------------------------------
         # A-Box: Populate from Layer 2 HL7 FHIR R5 Bundle
@@ -202,8 +296,10 @@ def build_phkg() -> dict[str, Any]:
 
         obs_count = 0
         meal_count = 0
+        med_event_count = 0
         seen_rxnorm_codes: set[str] = set()
         drug_admin_counts: dict[str, int] = {}
+        med_admin_records: list[tuple[str, str, float]] = []
 
         for entry in entries:
             res = entry.get("resource", {})
@@ -235,8 +331,12 @@ def build_phkg() -> dict[str, Any]:
 
                 meal_ind = Meal(f"Meal_{meal_count:02d}")
                 meal_ind.hasCarbsGrams = float(nutrients.get("carbohydrates", 0.0))
+                meal_ind.hasProteinGrams = float(nutrients.get("protein", 0.0))
+                meal_ind.hasFatGrams = float(nutrients.get("fat", 0.0))
                 meal_ind.hasFiberGrams = float(nutrients.get("fiber", 0.0))
                 meal_ind.hasEnergyKcal = float(nutrients.get("energy", 0.0))
+                meal_ind.hasMealSession = str(session_code)
+                meal_ind.hasTimestamp = ts
                 meal_ind.label = [f"Session:{session_code} ({session_display}) | {ts}"]
                 patient_ind.consumedMeal.append(meal_ind)
 
@@ -250,9 +350,15 @@ def build_phkg() -> dict[str, Any]:
                 if rxnorm_code in DRUG_METADATA:
                     seen_rxnorm_codes.add(rxnorm_code)
                     drug_admin_counts[rxnorm_code] = drug_admin_counts.get(rxnorm_code, 0) + 1
+                    ts = str(res.get("occurenceDateTime") or res.get("occurrenceDateTime") or "")
+                    dose_val = float(
+                        res.get("dosage", {}).get("dose", {}).get("value", DRUG_METADATA[rxnorm_code]["dose_mg"])
+                    )
+                    med_admin_records.append((rxnorm_code, ts, dose_val))
 
         # Create Drug instances and link to patient via tookDrug
         created_drugs: list[str] = []
+        drug_ind_by_rxnorm: dict[str, Any] = {}
         for rxnorm_code in ["4821", "6809", "596554"]:
             if rxnorm_code in seen_rxnorm_codes:
                 meta = DRUG_METADATA[rxnorm_code]
@@ -262,6 +368,18 @@ def build_phkg() -> dict[str, Any]:
                 drug_ind.label = [meta["label"]]
                 patient_ind.tookDrug.append(drug_ind)
                 created_drugs.append(meta["iri_name"])
+                drug_ind_by_rxnorm[rxnorm_code] = drug_ind
+
+        # Create timestamped Medication_Event individuals linked to Drug class individuals
+        for rxnorm_code, ts, dose_val in med_admin_records:
+            med_event_count += 1
+            drug_ind = drug_ind_by_rxnorm[rxnorm_code]
+            me_ind = Medication_Event(f"MedEvent_{med_event_count:03d}")
+            me_ind.administeredDrug = drug_ind
+            me_ind.hasAdminDoseMg = dose_val
+            me_ind.hasTimestamp = ts
+            me_ind.label = [f"{drug_ind.name} ({dose_val:g} mg) | {ts}"]
+            patient_ind.hadMedicationEvent.append(me_ind)
 
     OUTPUT_OWL_PATH.parent.mkdir(parents=True, exist_ok=True)
     onto.save(file=str(OUTPUT_OWL_PATH), format="rdfxml")
@@ -287,6 +405,7 @@ def build_phkg() -> dict[str, Any]:
             "Disease": 1,
             "Observation": obs_count,
             "Meal": meal_count,
+            "Medication_Event": med_event_count,
             "Drug": len(created_drugs),
         },
         "drugs_linked": created_drugs,

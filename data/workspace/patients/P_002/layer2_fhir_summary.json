@@ -1,0 +1,14 @@
+{
+  "fhir_version": "R5",
+  "bundle_id": "bundle-P-002",
+  "total_resources": 2770,
+  "resource_counts": {
+    "Patient": 1,
+    "Condition": 3,
+    "Observation": 1353,
+    "NutritionIntake": 1344,
+    "MedicationAdministration": 69
+  },
+  "validated": true,
+  "file_size_kb": 7585.5
+}

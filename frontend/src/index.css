@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  75% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes glucoseFlow {
+  0% { stroke-dashoffset: 36; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes bioScan {
+  0% { transform: translateY(-10%); opacity: 0; }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.85; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+
+@keyframes ecgTrace {
+  0% { stroke-dashoffset: 220; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-glucose-flow {
+  stroke-dasharray: 6 10;
+  animation: glucoseFlow 1.5s linear infinite;
+}
+
+.animate-bioscan {
+  animation: bioScan 4.8s ease-in-out infinite;
+}
+
+.animate-ecg {
+  stroke-dasharray: 220;
+  animation: ecgTrace 2.4s linear infinite;
+}

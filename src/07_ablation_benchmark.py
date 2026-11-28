@@ -3,12 +3,13 @@ Stage 5: Walk-Forward Feature Ablation, Multi-Model Benchmark & Paper Tables
 Implements a rigorous, zero-leakage chronological evaluation across Days 4-14
 (warm-start Days 1-3 = first 288 rows, hourly recalibration every 4 steps):
 
-  1. Feature Ablation Study (Ridge(alpha=10.0) on 30-min & 60-min horizons):
+  1. Feature Ablation Study (Ridge(alpha=10.0) on 30-min & 60-min horizons, KG-extracted):
      - Config A (CGM-Only Baseline): glucose lags/deltas + cyclical time-of-day (9 features)
-     - Config B (CGM + PHKG Meals): Config A + rolling carbs/protein/fat/fiber/energy (24 features)
-     - Config C (Full PHKG Digital Twin): Config B + rolling Glynase/Metformin/Vilda (33 features)
+     - Config B (CGM + KG Meals): Config A + rolling carbs/protein/fat/fiber/energy (24 features)
+     - Config C (KG Physiological): Config B + rolling OWL Drug Class doses (33 features)
+     - Config D (Full Neuro-Symbolic PHKG): Config C + 5 Pellet-inferred symbolic features (38 features)
 
-  2. Multi-Model Benchmark (Full 33 PHKG features, 60-min walk-forward online calibration):
+  2. Multi-Model Benchmark (Full 38 Neuro-Symbolic PHKG features, 60-min walk-forward):
      - Ridge(alpha=10.0) + StandardScaler
      - RandomForestRegressor
      - GradientBoostingRegressor
@@ -128,12 +129,13 @@ def generate_fig4(ablation: dict[str, Any], benchmark: list[dict[str, Any]]) -> 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.4), dpi=300)
 
     # ------------------------------------------------------------------
-    # Left Panel: Feature Ablation Study (Config A / B / C)
+    # Left Panel: Feature Ablation Study (Config A / B / C / D)
     # ------------------------------------------------------------------
     configs = [
         ("Config A\nCGM-Only\n(9 feats)", "config_a_cgm_only"),
-        ("Config B\nCGM + Meals\n(24 feats)", "config_b_cgm_meals"),
-        ("Config C\nFull PHKG\n(33 feats)", "config_c_full_phkg"),
+        ("Config B\n+ KG Meals\n(24 feats)", "config_b_cgm_meals"),
+        ("Config C\n+ KG Drugs\n(33 feats)", "config_c_full_phkg"),
+        ("Config D\n+ Pellet SWRL\n(38 feats)", "config_d_neuro_symbolic"),
     ]
     labels = [c[0] for c in configs]
     rmse_30 = [ablation[c[1]]["horizon_30m"]["rmse_mg_dl"] for c in configs]
@@ -147,29 +149,29 @@ def generate_fig4(ablation: dict[str, Any], benchmark: list[dict[str, Any]]) -> 
 
     for b in bars30:
         h = b.get_height()
-        ax1.annotate(f"{h:.2f}", (b.get_x() + b.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.8, fontweight="bold", color="#1d4ed8")
+        ax1.annotate(f"{h:.2f}", (b.get_x() + b.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.4, fontweight="bold", color="#1d4ed8")
     for b in bars60:
         h = b.get_height()
-        ax1.annotate(f"{h:.2f}", (b.get_x() + b.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.8, fontweight="bold", color="#0f766e")
+        ax1.annotate(f"{h:.2f}", (b.get_x() + b.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.4, fontweight="bold", color="#0f766e")
 
-    gain_60 = ablation["config_a_cgm_only"]["horizon_60m"]["rmse_mg_dl"] - ablation["config_c_full_phkg"]["horizon_60m"]["rmse_mg_dl"]
+    gain_60 = ablation["config_a_cgm_only"]["horizon_60m"]["rmse_mg_dl"] - ablation["config_d_neuro_symbolic"]["horizon_60m"]["rmse_mg_dl"]
     gain_60_pct = (gain_60 / ablation["config_a_cgm_only"]["horizon_60m"]["rmse_mg_dl"]) * 100.0
     ax1.text(
         0.03,
         0.95,
-        f"Full PHKG Gain (60-min):\n−{gain_60:.2f} mg/dL ({gain_60_pct:+.1f}% vs CGM-Only)",
+        f"Neuro-Symbolic PHKG Gain (60m):\n−{gain_60:.2f} mg/dL ({gain_60_pct:+.1f}% vs CGM-Only)",
         transform=ax1.transAxes,
-        fontsize=8.6,
+        fontsize=8.4,
         verticalalignment="top",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#9ca3af", alpha=0.95),
     )
 
-    ax1.set_title("(A) PHKG Feature Ablation Study (Ridge, Days 4–14)")
+    ax1.set_title("(A) PHKG & Pellet Feature Ablation (Ridge, Days 4–14)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels)
+    ax1.set_xticklabels(labels, fontsize=8.8)
     ax1.set_ylabel("Forecast RMSE (mg/dL)")
-    ax1.set_ylim(0, max(rmse_60) + 5.5)
-    ax1.legend(loc="upper right", fontsize=8.6)
+    ax1.set_ylim(0, max(rmse_60) + 5.8)
+    ax1.legend(loc="upper right", fontsize=8.4)
 
     # ------------------------------------------------------------------
     # Right Panel: Multi-Model 60-Min Benchmark vs. Literature Line
@@ -202,7 +204,7 @@ def generate_fig4(ablation: dict[str, Any], benchmark: list[dict[str, Any]]) -> 
             color="#111827",
         )
 
-    ax2.set_title("(B) Multi-Model 60-Min Benchmark (Full 33 PHKG Features)")
+    ax2.set_title("(B) Multi-Model 60-Min Benchmark (Full 38 Neuro-Symbolic PHKG Features)")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(m_names)
     ax2.set_ylabel("60-Min Forecast RMSE (mg/dL)")
@@ -273,10 +275,12 @@ def generate_paper_tables(benchmark_payload: dict[str, Any]) -> None:
         "| Configuration | Feature Set | # Features | 30-Min RMSE (mg/dL) | 30-Min R² | 60-Min RMSE (mg/dL) | 60-Min MAE (mg/dL) | 60-Min R² |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
         f"| **Config A** | CGM-Only Baseline (lags, deltas, time-of-day) | {ab['config_a_cgm_only']['horizon_60m']['feature_count']} | {ab['config_a_cgm_only']['horizon_30m']['rmse_mg_dl']:.2f} | {ab['config_a_cgm_only']['horizon_30m']['r2']:.4f} | {ab['config_a_cgm_only']['horizon_60m']['rmse_mg_dl']:.2f} | {ab['config_a_cgm_only']['horizon_60m']['mae_mg_dl']:.2f} | {ab['config_a_cgm_only']['horizon_60m']['r2']:.4f} |",
-        f"| **Config B** | CGM + PHKG Meals (rolling nutrients 1h/2h/3h) | {ab['config_b_cgm_meals']['horizon_60m']['feature_count']} | {ab['config_b_cgm_meals']['horizon_30m']['rmse_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_30m']['r2']:.4f} | {ab['config_b_cgm_meals']['horizon_60m']['rmse_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_60m']['mae_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_60m']['r2']:.4f} |",
-        f"| **Config C** | **Full PHKG Twin** (+ rolling Glynase/Metformin/Vilda) | **{ab['config_c_full_phkg']['horizon_60m']['feature_count']}** | **{ab['config_c_full_phkg']['horizon_30m']['rmse_mg_dl']:.2f}** | **{ab['config_c_full_phkg']['horizon_30m']['r2']:.4f}** | **{ab['config_c_full_phkg']['horizon_60m']['rmse_mg_dl']:.2f}** | **{ab['config_c_full_phkg']['horizon_60m']['mae_mg_dl']:.2f}** | **{ab['config_c_full_phkg']['horizon_60m']['r2']:.4f}** |",
+        f"| **Config B** | CGM + KG Meals (rolling nutrients 1h/2h/3h) | {ab['config_b_cgm_meals']['horizon_60m']['feature_count']} | {ab['config_b_cgm_meals']['horizon_30m']['rmse_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_30m']['r2']:.4f} | {ab['config_b_cgm_meals']['horizon_60m']['rmse_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_60m']['mae_mg_dl']:.2f} | {ab['config_b_cgm_meals']['horizon_60m']['r2']:.4f} |",
+        f"| **Config C** | KG Physiological (+ OWL Drug Class doses) | {ab['config_c_full_phkg']['horizon_60m']['feature_count']} | {ab['config_c_full_phkg']['horizon_30m']['rmse_mg_dl']:.2f} | {ab['config_c_full_phkg']['horizon_30m']['r2']:.4f} | {ab['config_c_full_phkg']['horizon_60m']['rmse_mg_dl']:.2f} | {ab['config_c_full_phkg']['horizon_60m']['mae_mg_dl']:.2f} | {ab['config_c_full_phkg']['horizon_60m']['r2']:.4f} |",
+        f"| **Config D** | **Full Neuro-Symbolic PHKG** (+ 5 Pellet SWRL features) | **{ab['config_d_neuro_symbolic']['horizon_60m']['feature_count']}** | **{ab['config_d_neuro_symbolic']['horizon_30m']['rmse_mg_dl']:.2f}** | **{ab['config_d_neuro_symbolic']['horizon_30m']['r2']:.4f}** | **{ab['config_d_neuro_symbolic']['horizon_60m']['rmse_mg_dl']:.2f}** | **{ab['config_d_neuro_symbolic']['horizon_60m']['mae_mg_dl']:.2f}** | **{ab['config_d_neuro_symbolic']['horizon_60m']['r2']:.4f}** |",
+        f"| **Config D + CL** | **Closed-Loop KG-Calibrated Twin** (Dual-Action Residual Reasoning) | **{l4b['feature_count']}** | **{l4b['horizon_30min']['self_calibrating_twin']['rmse_mg_dl']:.2f}** | **{l4b['horizon_30min']['self_calibrating_twin']['r2']:.4f}** | **{l4b['horizon_60min_primary']['self_calibrating_twin']['rmse_mg_dl']:.2f}** | **{l4b['horizon_60min_primary']['self_calibrating_twin']['mae_mg_dl']:.2f}** | **{l4b['horizon_60min_primary']['self_calibrating_twin']['r2']:.4f}** |",
         "",
-        "### Table 3B: Multi-Model 60-Min Horizon Benchmark (Full 33 PHKG Features, Hourly Recalibration)",
+        "### Table 3B: Multi-Model 60-Min Horizon Benchmark (Full 38 Neuro-Symbolic PHKG Features, Hourly Recalibration)",
         "",
         "| Model Family | 60-Min RMSE (mg/dL) | 60-Min MAE (mg/dL) | 60-Min R² | Avg Recalibration Latency (ms) | vs. Sarani Rad et al. (19.83 mg/dL) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
@@ -310,8 +314,9 @@ def generate_paper_tables(benchmark_payload: dict[str, Any]) -> None:
 
 def main() -> None:
     twin_mod = importlib.import_module("05_predictive_twin")
-    df_raw = pd.read_excel(RAW_DATA_PATH, sheet_name=SHEET_NAME)
-    df_feat, all_features = twin_mod.engineer_features(df_raw)
+    # Extract dataset directly from Pellet-inferred OWL 2 PHKG via SPARQL (zero raw Excel!)
+    df_kg, kg_provenance = twin_mod.extract_dataset_from_phkg()
+    df_feat, all_features = twin_mod.engineer_features(df_kg)
 
     # Feature sets for Ablation Study
     cgm_only_cols = [
@@ -320,10 +325,12 @@ def main() -> None:
     ]
     meal_cols = [c for c in all_features if any(c.startswith(p) for p in ("carbs_", "protein_", "fat_", "fiber_", "energy_"))]
     drug_cols = [c for c in all_features if any(c.startswith(p) for p in ("glynase_", "metformin_", "vilda_"))]
+    symbolic_cols = [c for c in all_features if c.startswith("kg_")]
 
     config_a_cols = cgm_only_cols
     config_b_cols = cgm_only_cols + meal_cols
     config_c_cols = cgm_only_cols + meal_cols + drug_cols
+    config_d_cols = cgm_only_cols + meal_cols + drug_cols + symbolic_cols
 
     ridge_factory = lambda: Pipeline([("scaler", StandardScaler()), ("ridge", Ridge(alpha=10.0))])
 
@@ -331,8 +338,9 @@ def main() -> None:
     ablation_results: dict[str, Any] = {}
     for key, label, cols in [
         ("config_a_cgm_only", "Config A (CGM-Only Baseline)", config_a_cols),
-        ("config_b_cgm_meals", "Config B (CGM + PHKG Meals)", config_b_cols),
-        ("config_c_full_phkg", "Config C (Full PHKG Digital Twin)", config_c_cols),
+        ("config_b_cgm_meals", "Config B (CGM + KG Meals)", config_b_cols),
+        ("config_c_full_phkg", "Config C (KG Physiological + Drugs)", config_c_cols),
+        ("config_d_neuro_symbolic", "Config D (Full Neuro-Symbolic PHKG)", config_d_cols),
     ]:
         ablation_results[key] = {
             "label": label,
@@ -340,7 +348,7 @@ def main() -> None:
             "horizon_60m": run_walk_forward(df_feat, cols, 4, "target_60m", ridge_factory),
         }
 
-    # 2. Multi-Model Benchmark (Full 33 PHKG features, 60-min walk-forward online calibration)
+    # 2. Multi-Model Benchmark (Full 38 Neuro-Symbolic PHKG features, 60-min walk-forward)
     model_specs = [
         (
             "Ridge(alpha=10.0) [Linear Regularized]",
@@ -371,14 +379,16 @@ def main() -> None:
 
     benchmark_results: list[dict[str, Any]] = []
     for full_name, short_label, factory in model_specs:
-        res = run_walk_forward(df_feat, config_c_cols, 4, "target_60m", factory)
+        res = run_walk_forward(df_feat, config_d_cols, 4, "target_60m", factory)
         res["model_name"] = full_name
         res["short_label"] = short_label
         benchmark_results.append(res)
 
     payload = {
         "protocol": {
-            "warm_start": "Days 1-3 (first 288 readings)",
+            "data_source": kg_provenance["source_ontology"],
+            "raw_excel_used": False,
+            "warm_start": "Days 1-3 (first 288 readings from PHKG)",
             "evaluation": "Days 4-14 (chronological walk-forward, hourly recalibration, zero leakage)",
             "literature_benchmark_60m_rmse_mg_dl": LITERATURE_BENCHMARK_RMSE,
             "literature_reference": "Sarani Rad et al. (2024)",
@@ -400,31 +410,32 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Print Full Summary to Terminal
     # ------------------------------------------------------------------
-    sep = "=" * 82
-    sub_sep = "-" * 82
+    sep = "=" * 84
+    sub_sep = "-" * 84
     print(sep)
-    print("  STAGE 5 — PHKG FEATURE ABLATION & MULTI-MODEL BENCHMARK (DAYS 4–14)")
+    print("  STAGE 5 — NEURO-SYMBOLIC PHKG FEATURE ABLATION & MULTI-MODEL BENCHMARK (DAYS 4–14)")
     print(sep)
+    print(f"  Data Source: {kg_provenance['source_ontology']} (SPARQL — Raw Excel Used: False)")
     print("  PART 1: FEATURE ABLATION STUDY (Ridge(alpha=10.0), Zero-Leakage Walk-Forward)")
     print(sub_sep)
-    print(f"  {'Configuration':<34} {'Feats':>5} {'30m RMSE':>9} {'30m R²':>8} {'60m RMSE':>9} {'60m MAE':>8} {'60m R²':>8}")
-    print(f"  {'-'*34} {'-'*5} {'-'*9} {'-'*8} {'-'*9} {'-'*8} {'-'*8}")
-    for key in ["config_a_cgm_only", "config_b_cgm_meals", "config_c_full_phkg"]:
+    print(f"  {'Configuration':<36} {'Feats':>5} {'30m RMSE':>9} {'30m R²':>8} {'60m RMSE':>9} {'60m MAE':>8} {'60m R²':>8}")
+    print(f"  {'-'*36} {'-'*5} {'-'*9} {'-'*8} {'-'*9} {'-'*8} {'-'*8}")
+    for key in ["config_a_cgm_only", "config_b_cgm_meals", "config_c_full_phkg", "config_d_neuro_symbolic"]:
         item = ablation_results[key]
         r30 = item["horizon_30m"]
         r60 = item["horizon_60m"]
         print(
-            f"  {item['label']:<34} {r60['feature_count']:>5} "
+            f"  {item['label']:<36} {r60['feature_count']:>5} "
             f"{r30['rmse_mg_dl']:>9.2f} {r30['r2']:>8.4f} "
             f"{r60['rmse_mg_dl']:>9.2f} {r60['mae_mg_dl']:>8.2f} {r60['r2']:>8.4f}"
         )
 
     a60 = ablation_results["config_a_cgm_only"]["horizon_60m"]["rmse_mg_dl"]
-    c60 = ablation_results["config_c_full_phkg"]["horizon_60m"]["rmse_mg_dl"]
+    d60 = ablation_results["config_d_neuro_symbolic"]["horizon_60m"]["rmse_mg_dl"]
     a30 = ablation_results["config_a_cgm_only"]["horizon_30m"]["rmse_mg_dl"]
-    c30 = ablation_results["config_c_full_phkg"]["horizon_30m"]["rmse_mg_dl"]
-    print(f"  -> PHKG Knowledge Integration Gain (30-min): {c30 - a30:+.2f} mg/dL ({((a30 - c30)/a30)*100:+.2f}%)")
-    print(f"  -> PHKG Knowledge Integration Gain (60-min): {c60 - a60:+.2f} mg/dL ({((a60 - c60)/a60)*100:+.2f}%)")
+    d30 = ablation_results["config_d_neuro_symbolic"]["horizon_30m"]["rmse_mg_dl"]
+    print(f"  -> Neuro-Symbolic PHKG Gain (30-min): {d30 - a30:+.2f} mg/dL ({((a30 - d30)/a30)*100:+.2f}%)")
+    print(f"  -> Neuro-Symbolic PHKG Gain (60-min): {d60 - a60:+.2f} mg/dL ({((a60 - d60)/a60)*100:+.2f}%)")
 
     print(sub_sep)
     print("  PART 2: MULTI-MODEL 60-MIN BENCHMARK (Full 33 PHKG Features, Hourly Updates)")

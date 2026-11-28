@@ -10,8 +10,9 @@ diabetes-dikw-digital-twin/
 │   ├── raw/CGM_14Day_Continued_Dataset-v2.xlsx      # Read-only 14-day CGM dataset (1,385 rows)
 │   └── standardized/patient_14day_fhir.json         # Layer 2: Validated HL7 FHIR R5 Bundle (1,529 resources)
 ├── ontology/
-│   ├── diabetes_phkg_asserted.owl                   # Layer 3: OWL 2 PHKG (1,447 clinical individuals)
-│   └── diabetes_phkg_inferred.owl                   # Layer 4A: Pellet SWRL inferred ontology (Protégé 5.0 ready)
+│   ├── diabetes_phkg_asserted.owl                   # Layer 3: OWL 2 PHKG (1,532 clinical individuals)
+│   ├── diabetes_phkg_inferred.owl                   # Layer 4A: Pellet SWRL inferred ontology (Protégé 5.0 ready)
+│   └── diabetes_phkg_calibrated.owl                 # Layer 4B: Closed-loop calibrated PHKG with SWRL Rules 6A–6H
 ├── src/
 │   ├── 01_data_audit.py                             # Layer 1: Raw CGM, meal, and medication audit
 │   ├── 02_fhir_standardize.py                       # Layer 2: HL7 FHIR R5 standardization & validation

@@ -1,0 +1,88 @@
+{
+  "patient_id": "P_003",
+  "health_score": 81,
+  "phenotype": {
+    "sex": "M",
+    "age": 68,
+    "bmi": 24.6,
+    "body_type": "lean",
+    "insulin_sensitivity": "Low"
+  },
+  "glycemic_pulse": {
+    "current_glucose": 140.0,
+    "predicted_60m": 123.5,
+    "trend_15m": -3.0,
+    "state": "target",
+    "target_min": 80.0,
+    "target_max": 180.0,
+    "tir_pct": 84.1,
+    "gmi_pct": 6.78
+  },
+  "organs": {
+    "brain": {
+      "name": "Brain & Circadian CNS",
+      "status": "healthy",
+      "metric_label": "Sleep / Dawn Rise",
+      "metric_value": "6.5h / +10 mg/dL",
+      "notes": [
+        "Circadian sleep 6.5h/night; intact hypoglycemia awareness"
+      ]
+    },
+    "heart": {
+      "name": "Heart & Vasculature",
+      "status": "warning",
+      "metric_label": "Blood Pressure",
+      "metric_value": "148/86 mmHg",
+      "notes": [
+        "BP 148/86 mmHg; elevated cardiovascular risk tier"
+      ]
+    },
+    "pancreas": {
+      "name": "Pancreas & Endocrine",
+      "status": "healthy",
+      "metric_label": "HbA1c / Sensitivity",
+      "metric_value": "7.1% \u00b7 Low",
+      "notes": [
+        "Insulin Sensitivity: Low | HbA1c 7.1% | GMI 6.8%"
+      ]
+    },
+    "liver": {
+      "name": "Liver (Hepatic Clearance)",
+      "status": "healthy",
+      "metric_label": "ALT Enzyme",
+      "metric_value": "24 U/L",
+      "notes": [
+        "ALT 24 U/L \u2014 normal hepatic drug clearance"
+      ]
+    },
+    "kidneys": {
+      "name": "Kidneys (Renal Filtration)",
+      "status": "critical",
+      "metric_label": "eGFR",
+      "metric_value": "24 mL/min",
+      "notes": [
+        "eGFR 24 mL/min (CKD 4) \u2014 Metformin HARD BLOCKED"
+      ]
+    },
+    "gi": {
+      "name": "GI Tract & Absorption",
+      "status": "warning",
+      "metric_label": "Avg Meal Carbs",
+      "metric_value": "49g C / 9g F",
+      "notes": [
+        "6 High-Carb meals (>75g) flagged by SWRL Rule 3A",
+        "Dietary shields: Low Potassium"
+      ]
+    },
+    "muscle": {
+      "name": "Skeletal Muscle & Activity",
+      "status": "warning",
+      "metric_label": "Daily Steps",
+      "metric_value": "3,160 / day",
+      "notes": [
+        "Avg 3,160 steps/day (Sedentary activity)",
+        "Post-meal walking boosts non-insulin GLUT4 glucose uptake"
+      ]
+    }
+  }
+}

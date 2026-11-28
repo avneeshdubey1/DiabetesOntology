@@ -1,0 +1,86 @@
+{
+  "doctor": {
+    "username": "doctor",
+    "password_hash": "b20078e1d47a04ede446b59eff86a74b95a39c6128c52fdaf16f8201da18b5db",
+    "role": "doctor",
+    "display_name": "Dr. Elena Vance, MD (Endocrinology)",
+    "patient_id": null
+  },
+  "dr.vance": {
+    "username": "dr.vance",
+    "password_hash": "b20078e1d47a04ede446b59eff86a74b95a39c6128c52fdaf16f8201da18b5db",
+    "role": "doctor",
+    "display_name": "Dr. Elena Vance, MD (Endocrinology)",
+    "patient_id": null
+  },
+  "p_001": {
+    "username": "p_001",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_001 (54M)",
+    "patient_id": "P_001"
+  },
+  "p_002": {
+    "username": "p_002",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_002 (61F)",
+    "patient_id": "P_002"
+  },
+  "p_003": {
+    "username": "p_003",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_003 (68M)",
+    "patient_id": "P_003"
+  },
+  "p_004": {
+    "username": "p_004",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_004 (42M)",
+    "patient_id": "P_004"
+  },
+  "p_005": {
+    "username": "p_005",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_005 (73F)",
+    "patient_id": "P_005"
+  },
+  "p_006": {
+    "username": "p_006",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_006 (49F)",
+    "patient_id": "P_006"
+  },
+  "p_007": {
+    "username": "p_007",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_007 (57M)",
+    "patient_id": "P_007"
+  },
+  "p_008": {
+    "username": "p_008",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_008 (36F)",
+    "patient_id": "P_008"
+  },
+  "p_009": {
+    "username": "p_009",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_009 (64M)",
+    "patient_id": "P_009"
+  },
+  "p_010": {
+    "username": "p_010",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Patient P_010 (51M)",
+    "patient_id": "P_010"
+  }
+}

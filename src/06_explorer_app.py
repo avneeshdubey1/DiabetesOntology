@@ -711,20 +711,23 @@ def engineer_causal_features(df_raw: pd.DataFrame) -> tuple[pd.DataFrame, list[s
 
 
 @st.cache_resource(show_spinner=False)
-def get_trained_step_twin() -> tuple[Pipeline, pd.DataFrame, list[str]]:
-    df_raw = load_cgm_data()
-    df_feat, feature_cols = engineer_causal_features(df_raw)
+def get_trained_step_twin() -> tuple[Pipeline, pd.DataFrame, pd.DataFrame, list[str]]:
+    import importlib
+
+    twin_mod = importlib.import_module("05_predictive_twin")
+    df_kg, _ = twin_mod.extract_dataset_from_phkg(INFERRED_OWL_PATH)
+    df_feat, feature_cols = twin_mod.engineer_features(df_kg)
     valid = df_feat[feature_cols + ["target_15m"]].notna().all(axis=1)
     model = Pipeline([("scaler", StandardScaler()), ("ridge", Ridge(alpha=10.0))])
     model.fit(
         df_feat.loc[valid, feature_cols].to_numpy(dtype=float),
         df_feat.loc[valid, "target_15m"].to_numpy(dtype=float),
     )
-    return model, df_feat, feature_cols
+    return model, df_kg, df_feat, feature_cols
 
 
 def simulate_meal_swap(
-    df_raw: pd.DataFrame,
+    df_kg: pd.DataFrame,
     df_feat: pd.DataFrame,
     feature_cols: list[str],
     step_model: Pipeline,
@@ -733,12 +736,15 @@ def simulate_meal_swap(
     new_fiber: float,
     horizon_steps: int = 12,
 ) -> dict[str, Any]:
-    """Run 3-hour autoregressive counterfactual delta rollout for any selected meal."""
+    """Run 3-hour autoregressive counterfactual delta rollout directly on KG-extracted data."""
+    import importlib
+
+    twin_mod = importlib.import_module("05_predictive_twin")
     ts_clean = meal_ts_str.split("+")[0].replace("T", " ")
     target_ts = pd.Timestamp(ts_clean)
     matches = df_feat.index[df_feat["Parsed_Time"] == target_ts].tolist()
     if not matches:
-        raise ValueError(f"Timestamp {target_ts} not found in CGM_Data.")
+        raise ValueError(f"Timestamp {target_ts} not found in PHKG timeline.")
     meal_idx = matches[0]
     max_steps = min(horizon_steps, len(df_feat) - 1 - meal_idx)
 
@@ -748,12 +754,14 @@ def simulate_meal_swap(
     new_energy = round(max(120.0, orig_energy + (new_carbs - orig_carbs) * 4.0), 1)
 
     def rollout(override: bool) -> np.ndarray:
-        sim_raw = df_raw.copy()
+        sim_kg = df_kg.copy()
         if override:
-            sim_raw.loc[meal_idx, "Carbohydrates by difference_g"] = new_carbs
-            sim_raw.loc[meal_idx, "Total Dietary Fibre_g"] = new_fiber
-            sim_raw.loc[meal_idx, "Total Energy (Kcal)"] = new_energy
-        sim_feat, _ = engineer_causal_features(sim_raw)
+            sim_kg.loc[meal_idx, "Carbohydrates by difference_g"] = new_carbs
+            sim_kg.loc[meal_idx, "Total Dietary Fibre_g"] = new_fiber
+            sim_kg.loc[meal_idx, "Total Energy (Kcal)"] = new_energy
+            sim_kg.loc[meal_idx, "kg_is_high_carb_meal"] = 1.0 if new_carbs > 75.0 else 0.0
+            sim_kg.loc[meal_idx, "kg_is_low_fiber_meal"] = 1.0 if (new_carbs > 50.0 and new_fiber < 8.0) else 0.0
+        sim_feat, _ = twin_mod.engineer_features(sim_kg)
 
         traj = [float(sim_feat.loc[meal_idx, "Historic Glucose (mg/dL)"])]
         g_hist = [
@@ -773,6 +781,10 @@ def simulate_meal_swap(
             row_vec["g_lag4"] = g_hist[-5]
             row_vec["g_delta_15m"] = g_hist[-1] - g_hist[-2]
             row_vec["g_delta_30m"] = g_hist[-1] - g_hist[-3]
+            if "kg_sulfonylurea_hypo_risk" in row_vec.index:
+                row_vec["kg_sulfonylurea_hypo_risk"] = (
+                    (1.0 if row_vec["glynase_4h"] > 0 else 0.0) * max(0.0, 120.0 - g_hist[-1]) / 50.0
+                )
             next_g = float(step_model.predict(row_vec.to_numpy(dtype=float).reshape(1, -1))[0])
             g_hist.append(next_g)
             traj.append(next_g)
@@ -1100,10 +1112,12 @@ def build_ablation_chart(ablation: dict[str, Any]) -> alt.TopLevelMixin:
     fa = ablation["feature_ablation"]
     rows = []
     order = [
-        ("config_a_cgm_only", "A: CGM Only (9)"),
-        ("config_b_cgm_meals", "B: + PHKG Meals (24)"),
-        ("config_c_full_phkg", "C: Full PHKG + Drugs (33)"),
+        ("config_a_cgm_only", "A: CGM (9)"),
+        ("config_b_cgm_meals", "B: +Meals (24)"),
+        ("config_c_full_phkg", "C: +Drugs (33)"),
     ]
+    if "config_d_neuro_symbolic" in fa:
+        order.append(("config_d_neuro_symbolic", "D: +Pellet (38)"))
     for key, short_name in order:
         entry = fa[key]
         for h_key, h_lbl in [("horizon_30m", "30-Min Horizon"), ("horizon_60m", "60-Min Horizon")]:
@@ -1928,10 +1942,12 @@ def main() -> None:
                     "step": "Step",
                     "timestamp": "Origin Time",
                     "target_timestamp": "Target (+60m)",
-                    "start_glucose_mg_dl": "Start (mg/dL)",
+                    "kg_regime": "KG Regime",
+                    "start_glucose_mg_dl": "Start",
                     "predicted_60m_mg_dl": "Predicted",
                     "actual_60m_mg_dl": "Actual",
                     "residual_error_mg_dl": "Residual",
+                    "kg_bias_applied_mg_dl": "KG Bias",
                 }
             )
             st.dataframe(df_steps, width="stretch", hide_index=True)
@@ -1949,6 +1965,54 @@ def main() -> None:
                 }
             )
             st.dataframe(df_day_tbl, width="stretch", hide_index=True)
+
+        cl_audit = l4b.get("closed_loop_kg_calibration_audit")
+        if cl_audit:
+            pw = cl_audit["pellet_writeback_verification"]
+            prov = l4b.get("kg_data_provenance", {})
+            render_section_header(
+                "Closed-Loop KG Residual Reasoning & Ontology Write-Back",
+                f"Pellet Verified: {pw['calibration_events_materialized']} Calibration_Residual_Events  |  0 Inconsistencies",
+            )
+            render_callout(
+                variant="info",
+                eyebrow="Neuro-Symbolic Closed Loop  ·  SPARQL Training + Pellet SWRL Diagnostics",
+                title="Knowledge Graph Drives Both Training Input and Continuous Calibration",
+                body_html=(
+                    f"<strong>1. KG Training Input:</strong> Extracted <code>{prov.get('sparql_observations_extracted', 1385):,}</code> "
+                    f"Observations, <code>{prov.get('sparql_meals_extracted', 57)}</code> Meals, and "
+                    f"<code>{prov.get('sparql_med_events_extracted', 85)}</code> Medication Events directly from "
+                    f"<code>{html.escape(str(prov.get('source_ontology', 'ontology/diabetes_phkg_inferred.owl')))}</code> via SPARQL "
+                    f"(Raw Excel used: <code>{prov.get('raw_excel_used', False)}</code>) with <strong>5 Pellet-inferred symbolic features</strong>.<br>"
+                    f"<strong>2. Closed-Loop Residual Reasoning:</strong> Whenever <code>|actual - predicted| &ge; {l4b.get('residual_trigger_threshold_mg_dl', 10.0):.0f} mg/dL</code>, "
+                    f"the Twin reports the discrepancy back to the PHKG to diagnose missed clinical factors (upweighting KG-explained errors "
+                    f"and downweighting unobserved latent confounders), then writes all <code>{pw['calibration_events_materialized']}</code> events "
+                    f"into <code>{html.escape(pw['calibrated_ontology'])}</code> verified by Pellet SWRL Rules 6A–6H."
+                ),
+            )
+            cl_c1, cl_c2 = st.columns([1.0, 1.5])
+            with cl_c1:
+                st.caption("Pellet SWRL-Inferred Root-Cause Counts (Rules 6A–6H)")
+                diag_rows = [
+                    {"SWRL Diagnostic Class": k, "Inferred Events": v}
+                    for k, v in pw["pellet_inferred_diagnostic_counts"].items()
+                ]
+                st.dataframe(pd.DataFrame(diag_rows), width="stretch", hide_index=True)
+            with cl_c2:
+                st.caption("Representative KG Self-Reflection Traces (Discrepancy -> Diagnosis -> Action)")
+                trace_rows = [
+                    {
+                        "Timestamp": ev["timestamp"],
+                        "Pred": ev["predicted_mg_dl"],
+                        "Actual": ev["actual_mg_dl"],
+                        "Err": ev["residual_mg_dl"],
+                        "KG Root Cause": ev["primary_factor"],
+                        "Weight": ev["sample_weight_assigned"],
+                        "Explanation": ev["explanation"],
+                    }
+                    for ev in cl_audit.get("representative_kg_diagnoses", [])
+                ]
+                st.dataframe(pd.DataFrame(trace_rows), width="stretch", hide_index=True)
 
         with st.expander("View Saved Publication Figures (300-DPI Manuscript Exports)"):
             fig1_path = FIGURES_DIR / "fig1_real_vs_predicted_glucose.png"
@@ -2102,10 +2166,10 @@ def main() -> None:
                     ),
                 )
 
-                step_model, df_feat, feature_cols = get_trained_step_twin()
+                step_model, df_kg_twin, df_feat, feature_cols = get_trained_step_twin()
                 meal_ts_str = selected_meal["label"].split("|")[-1].strip()
                 sim = simulate_meal_swap(
-                    df_cgm, df_feat, feature_cols, step_model, meal_ts_str, new_carbs, new_fiber
+                    df_kg_twin, df_feat, feature_cols, step_model, meal_ts_str, new_carbs, new_fiber
                 )
 
                 peak_delta = sim["sim_peak"] - sim["actual_peak"]

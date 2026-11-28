@@ -1,0 +1,2858 @@
+{
+  "model_architecture": "Closed-Loop Neuro-Symbolic KG-Calibrated Ridge Digital Twin",
+  "feature_count": 44,
+  "horizon_30min": {
+    "horizon_minutes": 30,
+    "warm_start_samples": 283,
+    "eval_samples": 1095,
+    "recalibration_iterations": 273,
+    "static_model": {
+      "rmse_mg_dl": 7.13,
+      "mae_mg_dl": 5.32,
+      "r2": 0.9445
+    },
+    "unweighted_online_twin": {
+      "rmse_mg_dl": 6.79,
+      "mae_mg_dl": 5.06,
+      "r2": 0.9496
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 6.76,
+      "mae_mg_dl": 5.02,
+      "r2": 0.9501
+    },
+    "rmse_reduction_pct": 5.19,
+    "daily_calibration": [
+      {
+        "day": 4,
+        "n_samples": 96,
+        "static_rmse": 6.75,
+        "twin_rmse": 6.83,
+        "rmse_improvement": -0.09
+      },
+      {
+        "day": 5,
+        "n_samples": 96,
+        "static_rmse": 9.15,
+        "twin_rmse": 8.86,
+        "rmse_improvement": 0.29
+      },
+      {
+        "day": 6,
+        "n_samples": 96,
+        "static_rmse": 6.94,
+        "twin_rmse": 7.1,
+        "rmse_improvement": -0.17
+      },
+      {
+        "day": 7,
+        "n_samples": 96,
+        "static_rmse": 5.94,
+        "twin_rmse": 5.67,
+        "rmse_improvement": 0.27
+      },
+      {
+        "day": 8,
+        "n_samples": 96,
+        "static_rmse": 6.85,
+        "twin_rmse": 6.75,
+        "rmse_improvement": 0.1
+      },
+      {
+        "day": 9,
+        "n_samples": 96,
+        "static_rmse": 6.61,
+        "twin_rmse": 6.25,
+        "rmse_improvement": 0.36
+      },
+      {
+        "day": 10,
+        "n_samples": 96,
+        "static_rmse": 6.51,
+        "twin_rmse": 5.93,
+        "rmse_improvement": 0.57
+      },
+      {
+        "day": 11,
+        "n_samples": 96,
+        "static_rmse": 7.59,
+        "twin_rmse": 6.51,
+        "rmse_improvement": 1.08
+      },
+      {
+        "day": 12,
+        "n_samples": 96,
+        "static_rmse": 7.4,
+        "twin_rmse": 7.24,
+        "rmse_improvement": 0.15
+      },
+      {
+        "day": 13,
+        "n_samples": 96,
+        "static_rmse": 7.77,
+        "twin_rmse": 6.75,
+        "rmse_improvement": 1.03
+      },
+      {
+        "day": 14,
+        "n_samples": 96,
+        "static_rmse": 6.47,
+        "twin_rmse": 6.21,
+        "rmse_improvement": 0.25
+      },
+      {
+        "day": 15,
+        "n_samples": 39,
+        "static_rmse": 6.82,
+        "twin_rmse": 6.03,
+        "rmse_improvement": 0.79
+      }
+    ],
+    "recent_forecast_overlay": [
+      {
+        "time": "02-20 00:14",
+        "actual": 108.0,
+        "twin_pred": 102.8,
+        "static_pred": 100.9
+      },
+      {
+        "time": "02-20 00:29",
+        "actual": 104.0,
+        "twin_pred": 105.3,
+        "static_pred": 103.9
+      },
+      {
+        "time": "02-20 00:44",
+        "actual": 109.0,
+        "twin_pred": 95.2,
+        "static_pred": 92.7
+      },
+      {
+        "time": "02-20 00:59",
+        "actual": 108.0,
+        "twin_pred": 97.2,
+        "static_pred": 95.5
+      },
+      {
+        "time": "02-20 01:14",
+        "actual": 108.0,
+        "twin_pred": 105.0,
+        "static_pred": 104.8
+      },
+      {
+        "time": "02-20 01:29",
+        "actual": 104.0,
+        "twin_pred": 99.7,
+        "static_pred": 99.2
+      },
+      {
+        "time": "02-20 01:44",
+        "actual": 105.0,
+        "twin_pred": 101.9,
+        "static_pred": 100.3
+      },
+      {
+        "time": "02-20 01:59",
+        "actual": 103.0,
+        "twin_pred": 98.7,
+        "static_pred": 96.2
+      },
+      {
+        "time": "02-20 02:14",
+        "actual": 105.0,
+        "twin_pred": 101.4,
+        "static_pred": 99.8
+      },
+      {
+        "time": "02-20 02:29",
+        "actual": 103.0,
+        "twin_pred": 98.5,
+        "static_pred": 96.7
+      },
+      {
+        "time": "02-20 02:44",
+        "actual": 104.0,
+        "twin_pred": 101.6,
+        "static_pred": 100.3
+      },
+      {
+        "time": "02-20 02:59",
+        "actual": 109.0,
+        "twin_pred": 98.7,
+        "static_pred": 96.8
+      },
+      {
+        "time": "02-20 03:14",
+        "actual": 108.0,
+        "twin_pred": 100.9,
+        "static_pred": 99.3
+      },
+      {
+        "time": "02-20 03:29",
+        "actual": 109.0,
+        "twin_pred": 106.5,
+        "static_pred": 105.2
+      },
+      {
+        "time": "02-20 03:44",
+        "actual": 110.0,
+        "twin_pred": 101.9,
+        "static_pred": 100.1
+      },
+      {
+        "time": "02-20 03:59",
+        "actual": 113.0,
+        "twin_pred": 104.5,
+        "static_pred": 102.4
+      },
+      {
+        "time": "02-20 04:14",
+        "actual": 115.0,
+        "twin_pred": 105.6,
+        "static_pred": 103.5
+      },
+      {
+        "time": "02-20 04:29",
+        "actual": 116.0,
+        "twin_pred": 107.8,
+        "static_pred": 106.1
+      },
+      {
+        "time": "02-20 04:44",
+        "actual": 114.0,
+        "twin_pred": 108.7,
+        "static_pred": 106.8
+      },
+      {
+        "time": "02-20 04:59",
+        "actual": 114.0,
+        "twin_pred": 109.0,
+        "static_pred": 106.8
+      },
+      {
+        "time": "02-20 05:14",
+        "actual": 113.0,
+        "twin_pred": 106.7,
+        "static_pred": 104.1
+      },
+      {
+        "time": "02-20 05:29",
+        "actual": 113.0,
+        "twin_pred": 108.2,
+        "static_pred": 105.7
+      },
+      {
+        "time": "02-20 05:44",
+        "actual": 117.0,
+        "twin_pred": 107.0,
+        "static_pred": 104.6
+      },
+      {
+        "time": "02-20 05:59",
+        "actual": 118.0,
+        "twin_pred": 107.3,
+        "static_pred": 105.3
+      },
+      {
+        "time": "02-20 06:14",
+        "actual": 116.0,
+        "twin_pred": 112.2,
+        "static_pred": 110.7
+      },
+      {
+        "time": "02-20 06:29",
+        "actual": 116.0,
+        "twin_pred": 111.2,
+        "static_pred": 109.2
+      },
+      {
+        "time": "02-20 06:44",
+        "actual": 119.0,
+        "twin_pred": 108.9,
+        "static_pred": 106.3
+      },
+      {
+        "time": "02-20 06:59",
+        "actual": 117.0,
+        "twin_pred": 110.8,
+        "static_pred": 108.5
+      },
+      {
+        "time": "02-20 07:14",
+        "actual": 116.0,
+        "twin_pred": 113.8,
+        "static_pred": 112.3
+      },
+      {
+        "time": "02-20 07:29",
+        "actual": 114.0,
+        "twin_pred": 108.9,
+        "static_pred": 107.6
+      },
+      {
+        "time": "02-20 07:44",
+        "actual": 112.0,
+        "twin_pred": 109.1,
+        "static_pred": 107.9
+      },
+      {
+        "time": "02-20 07:59",
+        "actual": 113.0,
+        "twin_pred": 107.9,
+        "static_pred": 106.6
+      },
+      {
+        "time": "02-20 08:14",
+        "actual": 107.0,
+        "twin_pred": 106.2,
+        "static_pred": 105.3
+      },
+      {
+        "time": "02-20 08:29",
+        "actual": 114.0,
+        "twin_pred": 101.7,
+        "static_pred": 107.9
+      },
+      {
+        "time": "02-20 08:44",
+        "actual": 128.0,
+        "twin_pred": 121.2,
+        "static_pred": 123.4
+      },
+      {
+        "time": "02-20 08:59",
+        "actual": 129.0,
+        "twin_pred": 132.8,
+        "static_pred": 135.7
+      },
+      {
+        "time": "02-20 09:14",
+        "actual": 131.0,
+        "twin_pred": 132.4,
+        "static_pred": 135.0
+      },
+      {
+        "time": "02-20 09:29",
+        "actual": 125.0,
+        "twin_pred": 126.5,
+        "static_pred": 123.4
+      },
+      {
+        "time": "02-20 09:44",
+        "actual": 121.0,
+        "twin_pred": 115.1,
+        "static_pred": 112.6
+      },
+      {
+        "time": "02-20 09:59",
+        "actual": 111.0,
+        "twin_pred": 108.3,
+        "static_pred": 105.0
+      },
+      {
+        "time": "02-20 10:14",
+        "actual": 107.0,
+        "twin_pred": 107.1,
+        "static_pred": 108.1
+      },
+      {
+        "time": "02-20 10:29",
+        "actual": 103.0,
+        "twin_pred": 102.6,
+        "static_pred": 100.6
+      },
+      {
+        "time": "02-20 10:44",
+        "actual": 96.0,
+        "twin_pred": 97.2,
+        "static_pred": 98.7
+      },
+      {
+        "time": "02-20 10:59",
+        "actual": 91.0,
+        "twin_pred": 95.0,
+        "static_pred": 97.4
+      },
+      {
+        "time": "02-20 11:14",
+        "actual": 86.0,
+        "twin_pred": 93.9,
+        "static_pred": 94.0
+      },
+      {
+        "time": "02-20 11:29",
+        "actual": 84.0,
+        "twin_pred": 93.6,
+        "static_pred": 94.2
+      },
+      {
+        "time": "02-20 11:44",
+        "actual": 87.0,
+        "twin_pred": 88.3,
+        "static_pred": 88.1
+      },
+      {
+        "time": "02-20 11:59",
+        "actual": 85.0,
+        "twin_pred": 88.6,
+        "static_pred": 89.5
+      },
+      {
+        "time": "02-20 12:14",
+        "actual": 85.0,
+        "twin_pred": 92.7,
+        "static_pred": 94.2
+      },
+      {
+        "time": "02-20 12:29",
+        "actual": 86.0,
+        "twin_pred": 87.4,
+        "static_pred": 88.3
+      },
+      {
+        "time": "02-20 12:44",
+        "actual": 93.0,
+        "twin_pred": 89.4,
+        "static_pred": 90.0
+      },
+      {
+        "time": "02-20 12:59",
+        "actual": 94.0,
+        "twin_pred": 91.0,
+        "static_pred": 91.6
+      },
+      {
+        "time": "02-20 13:14",
+        "actual": 95.0,
+        "twin_pred": 104.0,
+        "static_pred": 105.5
+      },
+      {
+        "time": "02-20 13:29",
+        "actual": 119.0,
+        "twin_pred": 101.0,
+        "static_pred": 101.8
+      },
+      {
+        "time": "02-20 13:44",
+        "actual": 156.0,
+        "twin_pred": 143.9,
+        "static_pred": 142.4
+      },
+      {
+        "time": "02-20 13:59",
+        "actual": 176.0,
+        "twin_pred": 170.5,
+        "static_pred": 172.1
+      },
+      {
+        "time": "02-20 14:14",
+        "actual": 189.0,
+        "twin_pred": 195.3,
+        "static_pred": 200.3
+      },
+      {
+        "time": "02-20 14:29",
+        "actual": 189.0,
+        "twin_pred": 196.1,
+        "static_pred": 198.3
+      },
+      {
+        "time": "02-20 14:44",
+        "actual": 186.0,
+        "twin_pred": 179.5,
+        "static_pred": 179.9
+      },
+      {
+        "time": "02-20 14:59",
+        "actual": 181.0,
+        "twin_pred": 175.5,
+        "static_pred": 173.6
+      },
+      {
+        "time": "02-20 15:14",
+        "actual": 169.0,
+        "twin_pred": 172.1,
+        "static_pred": 170.0
+      },
+      {
+        "time": "02-20 15:29",
+        "actual": 159.0,
+        "twin_pred": 168.8,
+        "static_pred": 166.6
+      },
+      {
+        "time": "02-20 15:44",
+        "actual": 149.0,
+        "twin_pred": 144.6,
+        "static_pred": 144.9
+      },
+      {
+        "time": "02-20 15:59",
+        "actual": 137.0,
+        "twin_pred": 140.1,
+        "static_pred": 140.5
+      },
+      {
+        "time": "02-20 16:14",
+        "actual": 131.0,
+        "twin_pred": 134.3,
+        "static_pred": 135.2
+      },
+      {
+        "time": "02-20 16:29",
+        "actual": 124.0,
+        "twin_pred": 125.5,
+        "static_pred": 126.8
+      },
+      {
+        "time": "02-20 16:44",
+        "actual": 118.0,
+        "twin_pred": 120.6,
+        "static_pred": 120.6
+      },
+      {
+        "time": "02-20 16:59",
+        "actual": 124.0,
+        "twin_pred": 115.7,
+        "static_pred": 116.1
+      },
+      {
+        "time": "02-20 17:14",
+        "actual": 133.0,
+        "twin_pred": 121.0,
+        "static_pred": 121.0
+      },
+      {
+        "time": "02-20 17:29",
+        "actual": 137.0,
+        "twin_pred": 131.6,
+        "static_pred": 133.0
+      },
+      {
+        "time": "02-20 17:44",
+        "actual": 135.0,
+        "twin_pred": 136.0,
+        "static_pred": 138.1
+      },
+      {
+        "time": "02-20 17:59",
+        "actual": 131.0,
+        "twin_pred": 134.1,
+        "static_pred": 135.1
+      },
+      {
+        "time": "02-20 18:14",
+        "actual": 129.0,
+        "twin_pred": 124.1,
+        "static_pred": 124.1
+      },
+      {
+        "time": "02-20 18:29",
+        "actual": 125.0,
+        "twin_pred": 120.2,
+        "static_pred": 119.7
+      },
+      {
+        "time": "02-20 18:44",
+        "actual": 115.0,
+        "twin_pred": 119.2,
+        "static_pred": 119.6
+      },
+      {
+        "time": "02-20 18:59",
+        "actual": 112.0,
+        "twin_pred": 114.2,
+        "static_pred": 115.2
+      },
+      {
+        "time": "02-20 19:14",
+        "actual": 103.0,
+        "twin_pred": 102.8,
+        "static_pred": 103.4
+      },
+      {
+        "time": "02-20 19:29",
+        "actual": 102.0,
+        "twin_pred": 105.5,
+        "static_pred": 106.8
+      },
+      {
+        "time": "02-20 19:44",
+        "actual": 103.0,
+        "twin_pred": 96.2,
+        "static_pred": 96.0
+      },
+      {
+        "time": "02-20 19:59",
+        "actual": 94.0,
+        "twin_pred": 99.4,
+        "static_pred": 98.2
+      },
+      {
+        "time": "02-20 20:14",
+        "actual": 84.0,
+        "twin_pred": 94.1,
+        "static_pred": 102.0
+      },
+      {
+        "time": "02-20 20:29",
+        "actual": 96.0,
+        "twin_pred": 82.9,
+        "static_pred": 90.2
+      },
+      {
+        "time": "02-20 20:44",
+        "actual": 112.0,
+        "twin_pred": 114.5,
+        "static_pred": 119.5
+      },
+      {
+        "time": "02-20 20:59",
+        "actual": 123.0,
+        "twin_pred": 122.3,
+        "static_pred": 129.4
+      },
+      {
+        "time": "02-20 21:14",
+        "actual": 126.0,
+        "twin_pred": 130.6,
+        "static_pred": 132.9
+      },
+      {
+        "time": "02-20 21:29",
+        "actual": 125.0,
+        "twin_pred": 133.1,
+        "static_pred": 133.2
+      },
+      {
+        "time": "02-20 21:44",
+        "actual": 123.0,
+        "twin_pred": 113.7,
+        "static_pred": 111.3
+      },
+      {
+        "time": "02-20 21:59",
+        "actual": 118.0,
+        "twin_pred": 112.4,
+        "static_pred": 112.8
+      },
+      {
+        "time": "02-20 22:14",
+        "actual": 112.0,
+        "twin_pred": 114.1,
+        "static_pred": 111.3
+      },
+      {
+        "time": "02-20 22:29",
+        "actual": 110.0,
+        "twin_pred": 108.9,
+        "static_pred": 106.2
+      },
+      {
+        "time": "02-20 22:44",
+        "actual": 105.0,
+        "twin_pred": 95.7,
+        "static_pred": 96.0
+      },
+      {
+        "time": "02-20 22:59",
+        "actual": 99.0,
+        "twin_pred": 101.5,
+        "static_pred": 99.4
+      },
+      {
+        "time": "02-20 23:14",
+        "actual": 95.0,
+        "twin_pred": 96.8,
+        "static_pred": 94.7
+      },
+      {
+        "time": "02-20 23:29",
+        "actual": 96.0,
+        "twin_pred": 93.2,
+        "static_pred": 91.2
+      },
+      {
+        "time": "02-20 23:44",
+        "actual": 93.0,
+        "twin_pred": 86.9,
+        "static_pred": 85.3
+      },
+      {
+        "time": "02-20 23:59",
+        "actual": 95.0,
+        "twin_pred": 89.5,
+        "static_pred": 88.7
+      },
+      {
+        "time": "02-21 00:14",
+        "actual": 91.0,
+        "twin_pred": 85.6,
+        "static_pred": 83.8
+      },
+      {
+        "time": "02-21 00:29",
+        "actual": 93.0,
+        "twin_pred": 90.2,
+        "static_pred": 88.4
+      },
+      {
+        "time": "02-21 00:44",
+        "actual": 92.0,
+        "twin_pred": 85.2,
+        "static_pred": 82.4
+      },
+      {
+        "time": "02-21 00:59",
+        "actual": 89.0,
+        "twin_pred": 95.9,
+        "static_pred": 93.8
+      },
+      {
+        "time": "02-21 01:14",
+        "actual": 86.0,
+        "twin_pred": 93.9,
+        "static_pred": 91.6
+      },
+      {
+        "time": "02-21 01:29",
+        "actual": 88.0,
+        "twin_pred": 90.3,
+        "static_pred": 88.1
+      },
+      {
+        "time": "02-21 01:44",
+        "actual": 89.0,
+        "twin_pred": 89.4,
+        "static_pred": 87.1
+      },
+      {
+        "time": "02-21 01:59",
+        "actual": 87.0,
+        "twin_pred": 92.7,
+        "static_pred": 91.5
+      },
+      {
+        "time": "02-21 02:14",
+        "actual": 85.0,
+        "twin_pred": 91.9,
+        "static_pred": 91.0
+      },
+      {
+        "time": "02-21 02:29",
+        "actual": 89.0,
+        "twin_pred": 89.2,
+        "static_pred": 87.7
+      },
+      {
+        "time": "02-21 02:44",
+        "actual": 92.0,
+        "twin_pred": 88.9,
+        "static_pred": 87.2
+      },
+      {
+        "time": "02-21 02:59",
+        "actual": 93.0,
+        "twin_pred": 94.3,
+        "static_pred": 93.6
+      },
+      {
+        "time": "02-21 03:14",
+        "actual": 91.0,
+        "twin_pred": 94.6,
+        "static_pred": 94.2
+      },
+      {
+        "time": "02-21 03:29",
+        "actual": 89.0,
+        "twin_pred": 94.3,
+        "static_pred": 93.3
+      },
+      {
+        "time": "02-21 03:44",
+        "actual": 94.0,
+        "twin_pred": 92.7,
+        "static_pred": 90.7
+      },
+      {
+        "time": "02-21 03:59",
+        "actual": 92.0,
+        "twin_pred": 91.6,
+        "static_pred": 89.8
+      },
+      {
+        "time": "02-21 04:14",
+        "actual": 90.0,
+        "twin_pred": 98.1,
+        "static_pred": 97.5
+      },
+      {
+        "time": "02-21 04:29",
+        "actual": 93.0,
+        "twin_pred": 92.3,
+        "static_pred": 91.3
+      },
+      {
+        "time": "02-21 04:44",
+        "actual": 94.0,
+        "twin_pred": 91.8,
+        "static_pred": 90.4
+      },
+      {
+        "time": "02-21 04:59",
+        "actual": 94.0,
+        "twin_pred": 97.4,
+        "static_pred": 96.4
+      },
+      {
+        "time": "02-21 05:14",
+        "actual": 94.0,
+        "twin_pred": 95.6,
+        "static_pred": 95.1
+      },
+      {
+        "time": "02-21 05:29",
+        "actual": 97.0,
+        "twin_pred": 95.4,
+        "static_pred": 94.5
+      },
+      {
+        "time": "02-21 05:44",
+        "actual": 99.0,
+        "twin_pred": 96.4,
+        "static_pred": 95.2
+      },
+      {
+        "time": "02-21 05:59",
+        "actual": 101.0,
+        "twin_pred": 99.6,
+        "static_pred": 99.1
+      },
+      {
+        "time": "02-21 06:14",
+        "actual": 101.0,
+        "twin_pred": 100.0,
+        "static_pred": 99.5
+      },
+      {
+        "time": "02-21 06:29",
+        "actual": 105.0,
+        "twin_pred": 101.5,
+        "static_pred": 100.8
+      },
+      {
+        "time": "02-21 06:44",
+        "actual": 102.0,
+        "twin_pred": 101.0,
+        "static_pred": 99.9
+      },
+      {
+        "time": "02-21 06:59",
+        "actual": 105.0,
+        "twin_pred": 105.6,
+        "static_pred": 105.1
+      },
+      {
+        "time": "02-21 07:14",
+        "actual": 110.0,
+        "twin_pred": 100.0,
+        "static_pred": 98.9
+      },
+      {
+        "time": "02-21 07:29",
+        "actual": 108.0,
+        "twin_pred": 104.8,
+        "static_pred": 104.8
+      },
+      {
+        "time": "02-21 07:44",
+        "actual": 107.0,
+        "twin_pred": 108.6,
+        "static_pred": 109.1
+      },
+      {
+        "time": "02-21 07:59",
+        "actual": 104.0,
+        "twin_pred": 102.7,
+        "static_pred": 102.6
+      },
+      {
+        "time": "02-21 08:14",
+        "actual": 95.0,
+        "twin_pred": 104.2,
+        "static_pred": 103.4
+      },
+      {
+        "time": "02-21 08:29",
+        "actual": 110.0,
+        "twin_pred": 95.7,
+        "static_pred": 101.4
+      },
+      {
+        "time": "02-21 08:44",
+        "actual": 124.0,
+        "twin_pred": 116.8,
+        "static_pred": 119.6
+      },
+      {
+        "time": "02-21 08:59",
+        "actual": 130.0,
+        "twin_pred": 138.2,
+        "static_pred": 142.7
+      },
+      {
+        "time": "02-21 09:14",
+        "actual": 131.0,
+        "twin_pred": 131.7,
+        "static_pred": 135.4
+      },
+      {
+        "time": "02-21 09:29",
+        "actual": 121.0,
+        "twin_pred": 132.4,
+        "static_pred": 130.2
+      },
+      {
+        "time": "02-21 09:44",
+        "actual": 110.0,
+        "twin_pred": 117.1,
+        "static_pred": 114.9
+      },
+      {
+        "time": "02-21 09:59",
+        "actual": 103.0,
+        "twin_pred": 105.7,
+        "static_pred": 102.5
+      },
+      {
+        "time": "02-21 10:14",
+        "actual": 100.0,
+        "twin_pred": 100.1,
+        "static_pred": 101.8
+      },
+      {
+        "time": "02-21 10:29",
+        "actual": 93.0,
+        "twin_pred": 101.5,
+        "static_pred": 102.5
+      },
+      {
+        "time": "02-21 10:44",
+        "actual": 92.0,
+        "twin_pred": 92.4,
+        "static_pred": 97.0
+      },
+      {
+        "time": "02-21 10:59",
+        "actual": 89.0,
+        "twin_pred": 86.3,
+        "static_pred": 91.5
+      },
+      {
+        "time": "02-21 11:14",
+        "actual": 91.0,
+        "twin_pred": 95.0,
+        "static_pred": 97.3
+      },
+      {
+        "time": "02-21 11:29",
+        "actual": 88.0,
+        "twin_pred": 92.8,
+        "static_pred": 95.2
+      },
+      {
+        "time": "02-21 11:44",
+        "actual": 86.0,
+        "twin_pred": 93.6,
+        "static_pred": 94.3
+      },
+      {
+        "time": "02-21 11:59",
+        "actual": 85.0,
+        "twin_pred": 90.0,
+        "static_pred": 90.2
+      },
+      {
+        "time": "02-21 12:14",
+        "actual": 84.0,
+        "twin_pred": 89.4,
+        "static_pred": 90.1
+      },
+      {
+        "time": "02-21 12:29",
+        "actual": 83.0,
+        "twin_pred": 90.3,
+        "static_pred": 89.3
+      },
+      {
+        "time": "02-21 12:44",
+        "actual": 86.0,
+        "twin_pred": 89.1,
+        "static_pred": 88.6
+      },
+      {
+        "time": "02-21 12:59",
+        "actual": 87.0,
+        "twin_pred": 88.4,
+        "static_pred": 88.3
+      },
+      {
+        "time": "02-21 13:14",
+        "actual": 93.0,
+        "twin_pred": 97.5,
+        "static_pred": 99.3
+      },
+      {
+        "time": "02-21 13:29",
+        "actual": 120.0,
+        "twin_pred": 96.6,
+        "static_pred": 98.6
+      },
+      {
+        "time": "02-21 13:44",
+        "actual": 162.0,
+        "twin_pred": 147.8,
+        "static_pred": 146.8
+      },
+      {
+        "time": "02-21 13:59",
+        "actual": 185.0,
+        "twin_pred": 173.8,
+        "static_pred": 176.3
+      },
+      {
+        "time": "02-21 14:14",
+        "actual": 200.0,
+        "twin_pred": 203.0,
+        "static_pred": 208.6
+      },
+      {
+        "time": "02-21 14:29",
+        "actual": 202.0,
+        "twin_pred": 206.7,
+        "static_pred": 208.0
+      },
+      {
+        "time": "02-21 14:44",
+        "actual": 198.0,
+        "twin_pred": 189.0,
+        "static_pred": 189.3
+      },
+      {
+        "time": "02-21 14:59",
+        "actual": 192.0,
+        "twin_pred": 186.5,
+        "static_pred": 183.9
+      },
+      {
+        "time": "02-21 15:14",
+        "actual": 177.0,
+        "twin_pred": 180.5,
+        "static_pred": 177.6
+      },
+      {
+        "time": "02-21 15:29",
+        "actual": 163.0,
+        "twin_pred": 176.7,
+        "static_pred": 173.9
+      },
+      {
+        "time": "02-21 15:44",
+        "actual": 153.0,
+        "twin_pred": 149.5,
+        "static_pred": 148.7
+      },
+      {
+        "time": "02-21 15:59",
+        "actual": 141.0,
+        "twin_pred": 141.8,
+        "static_pred": 141.7
+      },
+      {
+        "time": "02-21 16:14",
+        "actual": 134.0,
+        "twin_pred": 138.2,
+        "static_pred": 139.1
+      },
+      {
+        "time": "02-21 16:29",
+        "actual": 125.0,
+        "twin_pred": 128.8,
+        "static_pred": 130.3
+      },
+      {
+        "time": "02-21 16:44",
+        "actual": 119.0,
+        "twin_pred": 121.6,
+        "static_pred": 122.2
+      },
+      {
+        "time": "02-21 16:59",
+        "actual": 125.0,
+        "twin_pred": 115.8,
+        "static_pred": 116.0
+      },
+      {
+        "time": "02-21 17:14",
+        "actual": 133.0,
+        "twin_pred": 123.7,
+        "static_pred": 123.2
+      },
+      {
+        "time": "02-21 17:29",
+        "actual": 136.0,
+        "twin_pred": 132.6,
+        "static_pred": 133.7
+      },
+      {
+        "time": "02-21 17:44",
+        "actual": 134.0,
+        "twin_pred": 135.7,
+        "static_pred": 137.6
+      },
+      {
+        "time": "02-21 17:59",
+        "actual": 126.0,
+        "twin_pred": 133.7,
+        "static_pred": 134.2
+      },
+      {
+        "time": "02-21 18:14",
+        "actual": 117.0,
+        "twin_pred": 123.8,
+        "static_pred": 123.7
+      },
+      {
+        "time": "02-21 18:29",
+        "actual": 116.0,
+        "twin_pred": 115.1,
+        "static_pred": 114.3
+      },
+      {
+        "time": "02-21 18:44",
+        "actual": 114.0,
+        "twin_pred": 109.0,
+        "static_pred": 108.4
+      },
+      {
+        "time": "02-21 18:59",
+        "actual": 111.0,
+        "twin_pred": 111.9,
+        "static_pred": 113.0
+      },
+      {
+        "time": "02-21 19:14",
+        "actual": 109.0,
+        "twin_pred": 106.4,
+        "static_pred": 108.4
+      },
+      {
+        "time": "02-21 19:29",
+        "actual": 104.0,
+        "twin_pred": 104.1,
+        "static_pred": 105.4
+      },
+      {
+        "time": "02-21 19:44",
+        "actual": 97.0,
+        "twin_pred": 104.8,
+        "static_pred": 105.2
+      },
+      {
+        "time": "02-21 19:59",
+        "actual": 89.0,
+        "twin_pred": 100.1,
+        "static_pred": 100.2
+      },
+      {
+        "time": "02-21 20:14",
+        "actual": 83.0,
+        "twin_pred": 88.1,
+        "static_pred": 97.0
+      },
+      {
+        "time": "02-21 20:29",
+        "actual": 94.0,
+        "twin_pred": 83.7,
+        "static_pred": 93.2
+      },
+      {
+        "time": "02-21 20:44",
+        "actual": 109.0,
+        "twin_pred": 116.5,
+        "static_pred": 124.3
+      },
+      {
+        "time": "02-21 20:59",
+        "actual": 123.0,
+        "twin_pred": 119.2,
+        "static_pred": 127.6
+      },
+      {
+        "time": "02-21 21:14",
+        "actual": 128.0,
+        "twin_pred": 128.6,
+        "static_pred": 131.6
+      },
+      {
+        "time": "02-21 21:29",
+        "actual": 127.0,
+        "twin_pred": 135.4,
+        "static_pred": 136.2
+      },
+      {
+        "time": "02-21 21:44",
+        "actual": 122.0,
+        "twin_pred": 115.3,
+        "static_pred": 114.2
+      },
+      {
+        "time": "02-21 21:59",
+        "actual": 116.0,
+        "twin_pred": 113.5,
+        "static_pred": 114.2
+      },
+      {
+        "time": "02-21 22:14",
+        "actual": 112.0,
+        "twin_pred": 112.5,
+        "static_pred": 109.2
+      },
+      {
+        "time": "02-21 22:29",
+        "actual": 111.0,
+        "twin_pred": 107.7,
+        "static_pred": 104.9
+      },
+      {
+        "time": "02-21 22:44",
+        "actual": 109.0,
+        "twin_pred": 96.7,
+        "static_pred": 97.2
+      },
+      {
+        "time": "02-21 22:59",
+        "actual": 103.0,
+        "twin_pred": 101.7,
+        "static_pred": 99.9
+      },
+      {
+        "time": "02-21 23:14",
+        "actual": 99.0,
+        "twin_pred": 100.1,
+        "static_pred": 97.9
+      },
+      {
+        "time": "02-21 23:29",
+        "actual": 98.0,
+        "twin_pred": 95.6,
+        "static_pred": 92.9
+      },
+      {
+        "time": "02-21 23:44",
+        "actual": 94.0,
+        "twin_pred": 88.8,
+        "static_pred": 86.8
+      },
+      {
+        "time": "02-21 23:59",
+        "actual": 89.0,
+        "twin_pred": 89.6,
+        "static_pred": 88.2
+      }
+    ],
+    "hourly_telemetry": [
+      {
+        "timestamp": "2024-02-21 15:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 141.0,
+        "predicted": 128.8,
+        "actual": 125.0,
+        "residual": -3.8,
+        "kg_bias": -0.1
+      },
+      {
+        "timestamp": "2024-02-21 16:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 125.0,
+        "predicted": 132.6,
+        "actual": 136.0,
+        "residual": 3.4,
+        "kg_bias": -0.32
+      },
+      {
+        "timestamp": "2024-02-21 17:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 126.0,
+        "predicted": 115.1,
+        "actual": 116.0,
+        "residual": 0.9,
+        "kg_bias": -0.22
+      },
+      {
+        "timestamp": "2024-02-21 18:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 111.0,
+        "predicted": 104.1,
+        "actual": 104.0,
+        "residual": -0.1,
+        "kg_bias": -0.11
+      },
+      {
+        "timestamp": "2024-02-21 19:59",
+        "kg_regime": "Insulinotropic_Active",
+        "start_glucose": 89.0,
+        "predicted": 83.7,
+        "actual": 94.0,
+        "residual": 10.3,
+        "kg_bias": 0.09
+      },
+      {
+        "timestamp": "2024-02-21 20:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 123.0,
+        "predicted": 135.4,
+        "actual": 127.0,
+        "residual": -8.4,
+        "kg_bias": -0.52
+      },
+      {
+        "timestamp": "2024-02-21 21:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 116.0,
+        "predicted": 107.7,
+        "actual": 111.0,
+        "residual": 3.3,
+        "kg_bias": -0.2
+      },
+      {
+        "timestamp": "2024-02-21 22:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 103.0,
+        "predicted": 95.6,
+        "actual": 98.0,
+        "residual": 2.4,
+        "kg_bias": 0.37
+      }
+    ],
+    "kg_calibration_events_count": 137,
+    "kg_primary_factor_counts": {
+      "Unexplained_Latent_Factor_Spike": 43,
+      "Sulfonylurea_Or_Bolus_Potency_Overestimation": 28,
+      "Postprandial_Delayed_Absorption": 24,
+      "Activity_Glucose_Uptake_Drop": 24,
+      "Postprandial_HighCarb_Underestimation": 9,
+      "Unexplained_Latent_Factor_Drop": 3,
+      "Hypoglycemia_Rebound_Overshoot": 3,
+      "LowFiber_RapidAbsorption_Spike": 3
+    },
+    "representative_kg_diagnoses": [
+      {
+        "timestamp": "2024-02-10 13:59",
+        "predicted_mg_dl": 200.8,
+        "actual_mg_dl": 186.0,
+        "residual_mg_dl": -14.8,
+        "kg_regime": "Normal_Postprandial",
+        "has_logged_causal_context": false,
+        "primary_factor": "Unexplained_Latent_Factor_Drop",
+        "explanation": "No active drug/activity context -> likely elevated endogenous insulin sensitivity.",
+        "sample_weight_assigned": 0.55
+      },
+      {
+        "timestamp": "2024-02-10 16:29",
+        "predicted_mg_dl": 112.5,
+        "actual_mg_dl": 126.0,
+        "residual_mg_dl": 13.5,
+        "kg_regime": "Fasting_Latent",
+        "has_logged_causal_context": false,
+        "primary_factor": "Unexplained_Latent_Factor_Spike",
+        "explanation": "No logged meal/rebound in PHKG -> likely circadian dawn/cortisol/stress or unlogged snack.",
+        "sample_weight_assigned": 0.55
+      },
+      {
+        "timestamp": "2024-02-10 16:44",
+        "predicted_mg_dl": 122.9,
+        "actual_mg_dl": 133.0,
+        "residual_mg_dl": 10.1,
+        "kg_regime": "Normal_Postprandial",
+        "has_logged_causal_context": true,
+        "primary_factor": "Postprandial_Delayed_Absorption",
+        "explanation": "Delayed carbohydrate/macronutrient absorption beyond nominal window.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-10 19:44",
+        "predicted_mg_dl": 99.7,
+        "actual_mg_dl": 82.0,
+        "residual_mg_dl": -17.7,
+        "kg_regime": "Insulinotropic_Active",
+        "has_logged_causal_context": true,
+        "primary_factor": "Sulfonylurea_Or_Bolus_Potency_Overestimation",
+        "explanation": "Stronger-than-expected glucose lowering from active Sulfonylurea or Rapid Insulin.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-11 12:29",
+        "predicted_mg_dl": 97.6,
+        "actual_mg_dl": 87.0,
+        "residual_mg_dl": -10.6,
+        "kg_regime": "Fasting_Latent",
+        "has_logged_causal_context": true,
+        "primary_factor": "Activity_Glucose_Uptake_Drop",
+        "explanation": "Enhanced skeletal-muscle glucose clearance following elevated physical activity.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-11 13:29",
+        "predicted_mg_dl": 141.7,
+        "actual_mg_dl": 160.0,
+        "residual_mg_dl": 18.3,
+        "kg_regime": "HighCarb_Postprandial",
+        "has_logged_causal_context": true,
+        "primary_factor": "Postprandial_HighCarb_Underestimation",
+        "explanation": "Under-weighted post-meal glucose surge after SWRL-flagged High_Carb_Meal (>75g).",
+        "sample_weight_assigned": 1.3
+      }
+    ]
+  },
+  "horizon_60min": {
+    "horizon_minutes": 60,
+    "warm_start_samples": 281,
+    "eval_samples": 1093,
+    "recalibration_iterations": 273,
+    "static_model": {
+      "rmse_mg_dl": 15.64,
+      "mae_mg_dl": 11.19,
+      "r2": 0.7305
+    },
+    "unweighted_online_twin": {
+      "rmse_mg_dl": 15.0,
+      "mae_mg_dl": 10.56,
+      "r2": 0.7521
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 14.99,
+      "mae_mg_dl": 10.42,
+      "r2": 0.7525
+    },
+    "rmse_reduction_pct": 4.16,
+    "daily_calibration": [
+      {
+        "day": 4,
+        "n_samples": 96,
+        "static_rmse": 13.32,
+        "twin_rmse": 13.68,
+        "rmse_improvement": -0.36
+      },
+      {
+        "day": 5,
+        "n_samples": 96,
+        "static_rmse": 20.98,
+        "twin_rmse": 21.07,
+        "rmse_improvement": -0.09
+      },
+      {
+        "day": 6,
+        "n_samples": 96,
+        "static_rmse": 15.14,
+        "twin_rmse": 15.63,
+        "rmse_improvement": -0.49
+      },
+      {
+        "day": 7,
+        "n_samples": 96,
+        "static_rmse": 13.08,
+        "twin_rmse": 12.42,
+        "rmse_improvement": 0.65
+      },
+      {
+        "day": 8,
+        "n_samples": 96,
+        "static_rmse": 15.22,
+        "twin_rmse": 15.12,
+        "rmse_improvement": 0.1
+      },
+      {
+        "day": 9,
+        "n_samples": 96,
+        "static_rmse": 14.09,
+        "twin_rmse": 13.76,
+        "rmse_improvement": 0.33
+      },
+      {
+        "day": 10,
+        "n_samples": 96,
+        "static_rmse": 15.0,
+        "twin_rmse": 13.17,
+        "rmse_improvement": 1.83
+      },
+      {
+        "day": 11,
+        "n_samples": 96,
+        "static_rmse": 18.8,
+        "twin_rmse": 17.03,
+        "rmse_improvement": 1.77
+      },
+      {
+        "day": 12,
+        "n_samples": 96,
+        "static_rmse": 15.5,
+        "twin_rmse": 16.6,
+        "rmse_improvement": -1.11
+      },
+      {
+        "day": 13,
+        "n_samples": 96,
+        "static_rmse": 15.43,
+        "twin_rmse": 13.38,
+        "rmse_improvement": 2.05
+      },
+      {
+        "day": 14,
+        "n_samples": 96,
+        "static_rmse": 14.43,
+        "twin_rmse": 12.54,
+        "rmse_improvement": 1.89
+      },
+      {
+        "day": 15,
+        "n_samples": 37,
+        "static_rmse": 13.79,
+        "twin_rmse": 9.59,
+        "rmse_improvement": 4.2
+      }
+    ],
+    "recent_forecast_overlay": [
+      {
+        "time": "02-20 00:14",
+        "actual": 108.0,
+        "twin_pred": 104.8,
+        "static_pred": 99.2
+      },
+      {
+        "time": "02-20 00:29",
+        "actual": 104.0,
+        "twin_pred": 94.3,
+        "static_pred": 100.1
+      },
+      {
+        "time": "02-20 00:44",
+        "actual": 109.0,
+        "twin_pred": 92.7,
+        "static_pred": 98.0
+      },
+      {
+        "time": "02-20 00:59",
+        "actual": 108.0,
+        "twin_pred": 94.6,
+        "static_pred": 92.0
+      },
+      {
+        "time": "02-20 01:14",
+        "actual": 108.0,
+        "twin_pred": 91.3,
+        "static_pred": 88.2
+      },
+      {
+        "time": "02-20 01:29",
+        "actual": 104.0,
+        "twin_pred": 94.0,
+        "static_pred": 90.7
+      },
+      {
+        "time": "02-20 01:44",
+        "actual": 105.0,
+        "twin_pred": 97.9,
+        "static_pred": 94.5
+      },
+      {
+        "time": "02-20 01:59",
+        "actual": 103.0,
+        "twin_pred": 94.7,
+        "static_pred": 91.9
+      },
+      {
+        "time": "02-20 02:14",
+        "actual": 105.0,
+        "twin_pred": 97.5,
+        "static_pred": 93.7
+      },
+      {
+        "time": "02-20 02:29",
+        "actual": 103.0,
+        "twin_pred": 96.7,
+        "static_pred": 92.1
+      },
+      {
+        "time": "02-20 02:44",
+        "actual": 104.0,
+        "twin_pred": 97.1,
+        "static_pred": 93.3
+      },
+      {
+        "time": "02-20 02:59",
+        "actual": 109.0,
+        "twin_pred": 95.6,
+        "static_pred": 91.7
+      },
+      {
+        "time": "02-20 03:14",
+        "actual": 108.0,
+        "twin_pred": 96.9,
+        "static_pred": 93.4
+      },
+      {
+        "time": "02-20 03:29",
+        "actual": 109.0,
+        "twin_pred": 95.8,
+        "static_pred": 92.1
+      },
+      {
+        "time": "02-20 03:44",
+        "actual": 110.0,
+        "twin_pred": 96.8,
+        "static_pred": 93.4
+      },
+      {
+        "time": "02-20 03:59",
+        "actual": 113.0,
+        "twin_pred": 99.6,
+        "static_pred": 95.6
+      },
+      {
+        "time": "02-20 04:14",
+        "actual": 115.0,
+        "twin_pred": 96.6,
+        "static_pred": 93.1
+      },
+      {
+        "time": "02-20 04:29",
+        "actual": 116.0,
+        "twin_pred": 98.9,
+        "static_pred": 94.9
+      },
+      {
+        "time": "02-20 04:44",
+        "actual": 114.0,
+        "twin_pred": 99.4,
+        "static_pred": 95.2
+      },
+      {
+        "time": "02-20 04:59",
+        "actual": 114.0,
+        "twin_pred": 99.7,
+        "static_pred": 96.0
+      },
+      {
+        "time": "02-20 05:14",
+        "actual": 113.0,
+        "twin_pred": 100.4,
+        "static_pred": 96.4
+      },
+      {
+        "time": "02-20 05:29",
+        "actual": 113.0,
+        "twin_pred": 100.8,
+        "static_pred": 96.8
+      },
+      {
+        "time": "02-20 05:44",
+        "actual": 117.0,
+        "twin_pred": 100.2,
+        "static_pred": 96.2
+      },
+      {
+        "time": "02-20 05:59",
+        "actual": 118.0,
+        "twin_pred": 101.5,
+        "static_pred": 97.4
+      },
+      {
+        "time": "02-20 06:14",
+        "actual": 116.0,
+        "twin_pred": 101.1,
+        "static_pred": 97.4
+      },
+      {
+        "time": "02-20 06:29",
+        "actual": 116.0,
+        "twin_pred": 101.8,
+        "static_pred": 98.4
+      },
+      {
+        "time": "02-20 06:44",
+        "actual": 119.0,
+        "twin_pred": 104.9,
+        "static_pred": 101.4
+      },
+      {
+        "time": "02-20 06:59",
+        "actual": 117.0,
+        "twin_pred": 104.6,
+        "static_pred": 101.2
+      },
+      {
+        "time": "02-20 07:14",
+        "actual": 116.0,
+        "twin_pred": 104.4,
+        "static_pred": 101.1
+      },
+      {
+        "time": "02-20 07:29",
+        "actual": 114.0,
+        "twin_pred": 106.3,
+        "static_pred": 102.8
+      },
+      {
+        "time": "02-20 07:44",
+        "actual": 112.0,
+        "twin_pred": 107.5,
+        "static_pred": 104.6
+      },
+      {
+        "time": "02-20 07:59",
+        "actual": 113.0,
+        "twin_pred": 103.8,
+        "static_pred": 101.9
+      },
+      {
+        "time": "02-20 08:14",
+        "actual": 107.0,
+        "twin_pred": 103.6,
+        "static_pred": 102.1
+      },
+      {
+        "time": "02-20 08:29",
+        "actual": 114.0,
+        "twin_pred": 103.7,
+        "static_pred": 102.2
+      },
+      {
+        "time": "02-20 08:44",
+        "actual": 128.0,
+        "twin_pred": 102.9,
+        "static_pred": 102.4
+      },
+      {
+        "time": "02-20 08:59",
+        "actual": 129.0,
+        "twin_pred": 112.8,
+        "static_pred": 130.0
+      },
+      {
+        "time": "02-20 09:14",
+        "actual": 131.0,
+        "twin_pred": 133.7,
+        "static_pred": 135.6
+      },
+      {
+        "time": "02-20 09:29",
+        "actual": 125.0,
+        "twin_pred": 141.9,
+        "static_pred": 143.9
+      },
+      {
+        "time": "02-20 09:44",
+        "actual": 121.0,
+        "twin_pred": 121.3,
+        "static_pred": 127.1
+      },
+      {
+        "time": "02-20 09:59",
+        "actual": 111.0,
+        "twin_pred": 112.0,
+        "static_pred": 109.8
+      },
+      {
+        "time": "02-20 10:14",
+        "actual": 107.0,
+        "twin_pred": 100.0,
+        "static_pred": 99.5
+      },
+      {
+        "time": "02-20 10:29",
+        "actual": 103.0,
+        "twin_pred": 96.3,
+        "static_pred": 96.6
+      },
+      {
+        "time": "02-20 10:44",
+        "actual": 96.0,
+        "twin_pred": 101.4,
+        "static_pred": 107.2
+      },
+      {
+        "time": "02-20 10:59",
+        "actual": 91.0,
+        "twin_pred": 97.1,
+        "static_pred": 98.2
+      },
+      {
+        "time": "02-20 11:14",
+        "actual": 86.0,
+        "twin_pred": 96.3,
+        "static_pred": 101.8
+      },
+      {
+        "time": "02-20 11:29",
+        "actual": 84.0,
+        "twin_pred": 96.6,
+        "static_pred": 101.8
+      },
+      {
+        "time": "02-20 11:44",
+        "actual": 87.0,
+        "twin_pred": 96.4,
+        "static_pred": 95.5
+      },
+      {
+        "time": "02-20 11:59",
+        "actual": 85.0,
+        "twin_pred": 98.6,
+        "static_pred": 97.5
+      },
+      {
+        "time": "02-20 12:14",
+        "actual": 85.0,
+        "twin_pred": 97.0,
+        "static_pred": 102.8
+      },
+      {
+        "time": "02-20 12:29",
+        "actual": 86.0,
+        "twin_pred": 98.3,
+        "static_pred": 104.6
+      },
+      {
+        "time": "02-20 12:44",
+        "actual": 93.0,
+        "twin_pred": 101.8,
+        "static_pred": 108.0
+      },
+      {
+        "time": "02-20 12:59",
+        "actual": 94.0,
+        "twin_pred": 99.6,
+        "static_pred": 105.3
+      },
+      {
+        "time": "02-20 13:14",
+        "actual": 95.0,
+        "twin_pred": 102.0,
+        "static_pred": 107.4
+      },
+      {
+        "time": "02-20 13:29",
+        "actual": 119.0,
+        "twin_pred": 103.2,
+        "static_pred": 108.3
+      },
+      {
+        "time": "02-20 13:44",
+        "actual": 156.0,
+        "twin_pred": 125.3,
+        "static_pred": 127.6
+      },
+      {
+        "time": "02-20 13:59",
+        "actual": 176.0,
+        "twin_pred": 123.4,
+        "static_pred": 125.8
+      },
+      {
+        "time": "02-20 14:14",
+        "actual": 189.0,
+        "twin_pred": 166.3,
+        "static_pred": 151.4
+      },
+      {
+        "time": "02-20 14:29",
+        "actual": 189.0,
+        "twin_pred": 178.1,
+        "static_pred": 162.7
+      },
+      {
+        "time": "02-20 14:44",
+        "actual": 186.0,
+        "twin_pred": 183.6,
+        "static_pred": 169.6
+      },
+      {
+        "time": "02-20 14:59",
+        "actual": 181.0,
+        "twin_pred": 178.7,
+        "static_pred": 165.6
+      },
+      {
+        "time": "02-20 15:14",
+        "actual": 169.0,
+        "twin_pred": 156.6,
+        "static_pred": 141.3
+      },
+      {
+        "time": "02-20 15:29",
+        "actual": 159.0,
+        "twin_pred": 153.2,
+        "static_pred": 136.0
+      },
+      {
+        "time": "02-20 15:44",
+        "actual": 149.0,
+        "twin_pred": 148.1,
+        "static_pred": 131.7
+      },
+      {
+        "time": "02-20 15:59",
+        "actual": 137.0,
+        "twin_pred": 145.9,
+        "static_pred": 129.0
+      },
+      {
+        "time": "02-20 16:14",
+        "actual": 131.0,
+        "twin_pred": 129.5,
+        "static_pred": 118.9
+      },
+      {
+        "time": "02-20 16:29",
+        "actual": 124.0,
+        "twin_pred": 129.1,
+        "static_pred": 118.2
+      },
+      {
+        "time": "02-20 16:44",
+        "actual": 118.0,
+        "twin_pred": 127.7,
+        "static_pred": 117.0
+      },
+      {
+        "time": "02-20 16:59",
+        "actual": 124.0,
+        "twin_pred": 125.1,
+        "static_pred": 115.2
+      },
+      {
+        "time": "02-20 17:14",
+        "actual": 133.0,
+        "twin_pred": 124.1,
+        "static_pred": 123.4
+      },
+      {
+        "time": "02-20 17:29",
+        "actual": 137.0,
+        "twin_pred": 123.6,
+        "static_pred": 122.9
+      },
+      {
+        "time": "02-20 17:44",
+        "actual": 135.0,
+        "twin_pred": 125.0,
+        "static_pred": 125.4
+      },
+      {
+        "time": "02-20 17:59",
+        "actual": 131.0,
+        "twin_pred": 131.3,
+        "static_pred": 130.9
+      },
+      {
+        "time": "02-20 18:14",
+        "actual": 129.0,
+        "twin_pred": 130.4,
+        "static_pred": 130.9
+      },
+      {
+        "time": "02-20 18:29",
+        "actual": 125.0,
+        "twin_pred": 127.1,
+        "static_pred": 128.4
+      },
+      {
+        "time": "02-20 18:44",
+        "actual": 115.0,
+        "twin_pred": 119.2,
+        "static_pred": 120.4
+      },
+      {
+        "time": "02-20 18:59",
+        "actual": 112.0,
+        "twin_pred": 115.3,
+        "static_pred": 116.9
+      },
+      {
+        "time": "02-20 19:14",
+        "actual": 103.0,
+        "twin_pred": 112.3,
+        "static_pred": 114.6
+      },
+      {
+        "time": "02-20 19:29",
+        "actual": 102.0,
+        "twin_pred": 106.8,
+        "static_pred": 109.9
+      },
+      {
+        "time": "02-20 19:44",
+        "actual": 103.0,
+        "twin_pred": 101.5,
+        "static_pred": 105.4
+      },
+      {
+        "time": "02-20 19:59",
+        "actual": 94.0,
+        "twin_pred": 103.7,
+        "static_pred": 107.1
+      },
+      {
+        "time": "02-20 20:14",
+        "actual": 84.0,
+        "twin_pred": 98.2,
+        "static_pred": 101.0
+      },
+      {
+        "time": "02-20 20:29",
+        "actual": 96.0,
+        "twin_pred": 99.2,
+        "static_pred": 100.5
+      },
+      {
+        "time": "02-20 20:44",
+        "actual": 112.0,
+        "twin_pred": 109.3,
+        "static_pred": 130.0
+      },
+      {
+        "time": "02-20 20:59",
+        "actual": 123.0,
+        "twin_pred": 102.1,
+        "static_pred": 122.9
+      },
+      {
+        "time": "02-20 21:14",
+        "actual": 126.0,
+        "twin_pred": 138.9,
+        "static_pred": 141.3
+      },
+      {
+        "time": "02-20 21:29",
+        "actual": 125.0,
+        "twin_pred": 126.6,
+        "static_pred": 133.2
+      },
+      {
+        "time": "02-20 21:44",
+        "actual": 123.0,
+        "twin_pred": 121.5,
+        "static_pred": 118.9
+      },
+      {
+        "time": "02-20 21:59",
+        "actual": 118.0,
+        "twin_pred": 122.2,
+        "static_pred": 119.5
+      },
+      {
+        "time": "02-20 22:14",
+        "actual": 112.0,
+        "twin_pred": 101.1,
+        "static_pred": 97.5
+      },
+      {
+        "time": "02-20 22:29",
+        "actual": 110.0,
+        "twin_pred": 104.2,
+        "static_pred": 104.7
+      },
+      {
+        "time": "02-20 22:44",
+        "actual": 105.0,
+        "twin_pred": 101.0,
+        "static_pred": 96.5
+      },
+      {
+        "time": "02-20 22:59",
+        "actual": 99.0,
+        "twin_pred": 96.2,
+        "static_pred": 92.4
+      },
+      {
+        "time": "02-20 23:14",
+        "actual": 95.0,
+        "twin_pred": 85.5,
+        "static_pred": 86.8
+      },
+      {
+        "time": "02-20 23:29",
+        "actual": 96.0,
+        "twin_pred": 88.3,
+        "static_pred": 81.5
+      },
+      {
+        "time": "02-20 23:44",
+        "actual": 93.0,
+        "twin_pred": 84.9,
+        "static_pred": 77.9
+      },
+      {
+        "time": "02-20 23:59",
+        "actual": 95.0,
+        "twin_pred": 83.1,
+        "static_pred": 75.7
+      },
+      {
+        "time": "02-21 00:14",
+        "actual": 91.0,
+        "twin_pred": 76.8,
+        "static_pred": 80.5
+      },
+      {
+        "time": "02-21 00:29",
+        "actual": 93.0,
+        "twin_pred": 78.2,
+        "static_pred": 81.7
+      },
+      {
+        "time": "02-21 00:44",
+        "actual": 92.0,
+        "twin_pred": 76.1,
+        "static_pred": 76.5
+      },
+      {
+        "time": "02-21 00:59",
+        "actual": 89.0,
+        "twin_pred": 79.2,
+        "static_pred": 78.9
+      },
+      {
+        "time": "02-21 01:14",
+        "actual": 86.0,
+        "twin_pred": 76.9,
+        "static_pred": 76.1
+      },
+      {
+        "time": "02-21 01:29",
+        "actual": 88.0,
+        "twin_pred": 100.4,
+        "static_pred": 95.0
+      },
+      {
+        "time": "02-21 01:44",
+        "actual": 89.0,
+        "twin_pred": 99.4,
+        "static_pred": 93.5
+      },
+      {
+        "time": "02-21 01:59",
+        "actual": 87.0,
+        "twin_pred": 97.8,
+        "static_pred": 92.2
+      },
+      {
+        "time": "02-21 02:14",
+        "actual": 85.0,
+        "twin_pred": 98.6,
+        "static_pred": 92.2
+      },
+      {
+        "time": "02-21 02:29",
+        "actual": 89.0,
+        "twin_pred": 98.7,
+        "static_pred": 93.6
+      },
+      {
+        "time": "02-21 02:44",
+        "actual": 92.0,
+        "twin_pred": 97.1,
+        "static_pred": 92.9
+      },
+      {
+        "time": "02-21 02:59",
+        "actual": 93.0,
+        "twin_pred": 95.5,
+        "static_pred": 91.9
+      },
+      {
+        "time": "02-21 03:14",
+        "actual": 91.0,
+        "twin_pred": 95.8,
+        "static_pred": 92.2
+      },
+      {
+        "time": "02-21 03:29",
+        "actual": 89.0,
+        "twin_pred": 97.6,
+        "static_pred": 94.5
+      },
+      {
+        "time": "02-21 03:44",
+        "actual": 94.0,
+        "twin_pred": 96.6,
+        "static_pred": 94.0
+      },
+      {
+        "time": "02-21 03:59",
+        "actual": 92.0,
+        "twin_pred": 96.4,
+        "static_pred": 93.9
+      },
+      {
+        "time": "02-21 04:14",
+        "actual": 90.0,
+        "twin_pred": 96.3,
+        "static_pred": 93.4
+      },
+      {
+        "time": "02-21 04:29",
+        "actual": 93.0,
+        "twin_pred": 95.7,
+        "static_pred": 93.1
+      },
+      {
+        "time": "02-21 04:44",
+        "actual": 94.0,
+        "twin_pred": 98.4,
+        "static_pred": 96.1
+      },
+      {
+        "time": "02-21 04:59",
+        "actual": 94.0,
+        "twin_pred": 94.9,
+        "static_pred": 93.3
+      },
+      {
+        "time": "02-21 05:14",
+        "actual": 94.0,
+        "twin_pred": 95.9,
+        "static_pred": 94.3
+      },
+      {
+        "time": "02-21 05:29",
+        "actual": 97.0,
+        "twin_pred": 99.5,
+        "static_pred": 97.4
+      },
+      {
+        "time": "02-21 05:44",
+        "actual": 99.0,
+        "twin_pred": 97.6,
+        "static_pred": 96.4
+      },
+      {
+        "time": "02-21 05:59",
+        "actual": 101.0,
+        "twin_pred": 98.4,
+        "static_pred": 97.2
+      },
+      {
+        "time": "02-21 06:14",
+        "actual": 101.0,
+        "twin_pred": 99.9,
+        "static_pred": 98.4
+      },
+      {
+        "time": "02-21 06:29",
+        "actual": 105.0,
+        "twin_pred": 101.3,
+        "static_pred": 100.2
+      },
+      {
+        "time": "02-21 06:44",
+        "actual": 102.0,
+        "twin_pred": 101.6,
+        "static_pred": 100.6
+      },
+      {
+        "time": "02-21 06:59",
+        "actual": 105.0,
+        "twin_pred": 102.8,
+        "static_pred": 101.9
+      },
+      {
+        "time": "02-21 07:14",
+        "actual": 110.0,
+        "twin_pred": 102.9,
+        "static_pred": 102.0
+      },
+      {
+        "time": "02-21 07:29",
+        "actual": 108.0,
+        "twin_pred": 105.3,
+        "static_pred": 104.5
+      },
+      {
+        "time": "02-21 07:44",
+        "actual": 107.0,
+        "twin_pred": 102.5,
+        "static_pred": 102.2
+      },
+      {
+        "time": "02-21 07:59",
+        "actual": 104.0,
+        "twin_pred": 103.7,
+        "static_pred": 104.0
+      },
+      {
+        "time": "02-21 08:14",
+        "actual": 95.0,
+        "twin_pred": 104.2,
+        "static_pred": 104.4
+      },
+      {
+        "time": "02-21 08:29",
+        "actual": 110.0,
+        "twin_pred": 100.7,
+        "static_pred": 101.8
+      },
+      {
+        "time": "02-21 08:44",
+        "actual": 124.0,
+        "twin_pred": 103.2,
+        "static_pred": 103.7
+      },
+      {
+        "time": "02-21 08:59",
+        "actual": 130.0,
+        "twin_pred": 110.3,
+        "static_pred": 126.8
+      },
+      {
+        "time": "02-21 09:14",
+        "actual": 131.0,
+        "twin_pred": 135.0,
+        "static_pred": 138.8
+      },
+      {
+        "time": "02-21 09:29",
+        "actual": 121.0,
+        "twin_pred": 148.9,
+        "static_pred": 152.3
+      },
+      {
+        "time": "02-21 09:44",
+        "actual": 110.0,
+        "twin_pred": 124.9,
+        "static_pred": 132.9
+      },
+      {
+        "time": "02-21 09:59",
+        "actual": 103.0,
+        "twin_pred": 119.9,
+        "static_pred": 119.6
+      },
+      {
+        "time": "02-21 10:14",
+        "actual": 100.0,
+        "twin_pred": 105.1,
+        "static_pred": 105.7
+      },
+      {
+        "time": "02-21 10:29",
+        "actual": 93.0,
+        "twin_pred": 98.6,
+        "static_pred": 100.8
+      },
+      {
+        "time": "02-21 10:44",
+        "actual": 92.0,
+        "twin_pred": 100.0,
+        "static_pred": 108.4
+      },
+      {
+        "time": "02-21 10:59",
+        "actual": 89.0,
+        "twin_pred": 98.5,
+        "static_pred": 103.3
+      },
+      {
+        "time": "02-21 11:14",
+        "actual": 91.0,
+        "twin_pred": 91.9,
+        "static_pred": 101.3
+      },
+      {
+        "time": "02-21 11:29",
+        "actual": 88.0,
+        "twin_pred": 90.7,
+        "static_pred": 100.3
+      },
+      {
+        "time": "02-21 11:44",
+        "actual": 86.0,
+        "twin_pred": 97.7,
+        "static_pred": 99.2
+      },
+      {
+        "time": "02-21 11:59",
+        "actual": 85.0,
+        "twin_pred": 97.6,
+        "static_pred": 99.1
+      },
+      {
+        "time": "02-21 12:14",
+        "actual": 84.0,
+        "twin_pred": 100.0,
+        "static_pred": 106.4
+      },
+      {
+        "time": "02-21 12:29",
+        "actual": 83.0,
+        "twin_pred": 99.3,
+        "static_pred": 105.3
+      },
+      {
+        "time": "02-21 12:44",
+        "actual": 86.0,
+        "twin_pred": 100.2,
+        "static_pred": 106.5
+      },
+      {
+        "time": "02-21 12:59",
+        "actual": 87.0,
+        "twin_pred": 102.8,
+        "static_pred": 105.9
+      },
+      {
+        "time": "02-21 13:14",
+        "actual": 93.0,
+        "twin_pred": 102.6,
+        "static_pred": 106.4
+      },
+      {
+        "time": "02-21 13:29",
+        "actual": 120.0,
+        "twin_pred": 103.5,
+        "static_pred": 107.3
+      },
+      {
+        "time": "02-21 13:44",
+        "actual": 162.0,
+        "twin_pred": 122.9,
+        "static_pred": 126.3
+      },
+      {
+        "time": "02-21 13:59",
+        "actual": 185.0,
+        "twin_pred": 122.4,
+        "static_pred": 126.3
+      },
+      {
+        "time": "02-21 14:14",
+        "actual": 200.0,
+        "twin_pred": 171.7,
+        "static_pred": 158.1
+      },
+      {
+        "time": "02-21 14:29",
+        "actual": 202.0,
+        "twin_pred": 182.0,
+        "static_pred": 168.5
+      },
+      {
+        "time": "02-21 14:44",
+        "actual": 198.0,
+        "twin_pred": 189.5,
+        "static_pred": 177.0
+      },
+      {
+        "time": "02-21 14:59",
+        "actual": 192.0,
+        "twin_pred": 186.8,
+        "static_pred": 173.4
+      },
+      {
+        "time": "02-21 15:14",
+        "actual": 177.0,
+        "twin_pred": 162.2,
+        "static_pred": 146.9
+      },
+      {
+        "time": "02-21 15:29",
+        "actual": 163.0,
+        "twin_pred": 158.9,
+        "static_pred": 141.1
+      },
+      {
+        "time": "02-21 15:44",
+        "actual": 153.0,
+        "twin_pred": 151.8,
+        "static_pred": 135.2
+      },
+      {
+        "time": "02-21 15:59",
+        "actual": 141.0,
+        "twin_pred": 149.5,
+        "static_pred": 132.5
+      },
+      {
+        "time": "02-21 16:14",
+        "actual": 134.0,
+        "twin_pred": 131.2,
+        "static_pred": 119.9
+      },
+      {
+        "time": "02-21 16:29",
+        "actual": 125.0,
+        "twin_pred": 129.7,
+        "static_pred": 118.7
+      },
+      {
+        "time": "02-21 16:44",
+        "actual": 119.0,
+        "twin_pred": 129.9,
+        "static_pred": 118.9
+      },
+      {
+        "time": "02-21 16:59",
+        "actual": 125.0,
+        "twin_pred": 126.6,
+        "static_pred": 116.4
+      },
+      {
+        "time": "02-21 17:14",
+        "actual": 133.0,
+        "twin_pred": 123.8,
+        "static_pred": 123.2
+      },
+      {
+        "time": "02-21 17:29",
+        "actual": 136.0,
+        "twin_pred": 123.5,
+        "static_pred": 122.0
+      },
+      {
+        "time": "02-21 17:44",
+        "actual": 134.0,
+        "twin_pred": 127.6,
+        "static_pred": 126.7
+      },
+      {
+        "time": "02-21 17:59",
+        "actual": 126.0,
+        "twin_pred": 131.3,
+        "static_pred": 130.6
+      },
+      {
+        "time": "02-21 18:14",
+        "actual": 117.0,
+        "twin_pred": 130.2,
+        "static_pred": 130.6
+      },
+      {
+        "time": "02-21 18:29",
+        "actual": 116.0,
+        "twin_pred": 127.5,
+        "static_pred": 128.3
+      },
+      {
+        "time": "02-21 18:44",
+        "actual": 114.0,
+        "twin_pred": 119.1,
+        "static_pred": 120.0
+      },
+      {
+        "time": "02-21 18:59",
+        "actual": 111.0,
+        "twin_pred": 113.0,
+        "static_pred": 114.8
+      },
+      {
+        "time": "02-21 19:14",
+        "actual": 109.0,
+        "twin_pred": 109.0,
+        "static_pred": 111.5
+      },
+      {
+        "time": "02-21 19:29",
+        "actual": 104.0,
+        "twin_pred": 109.8,
+        "static_pred": 112.8
+      },
+      {
+        "time": "02-21 19:44",
+        "actual": 97.0,
+        "twin_pred": 106.0,
+        "static_pred": 110.1
+      },
+      {
+        "time": "02-21 19:59",
+        "actual": 89.0,
+        "twin_pred": 105.5,
+        "static_pred": 109.1
+      },
+      {
+        "time": "02-21 20:14",
+        "actual": 83.0,
+        "twin_pred": 106.8,
+        "static_pred": 109.1
+      },
+      {
+        "time": "02-21 20:29",
+        "actual": 94.0,
+        "twin_pred": 104.4,
+        "static_pred": 106.6
+      },
+      {
+        "time": "02-21 20:44",
+        "actual": 109.0,
+        "twin_pred": 109.7,
+        "static_pred": 132.3
+      },
+      {
+        "time": "02-21 20:59",
+        "actual": 123.0,
+        "twin_pred": 107.2,
+        "static_pred": 129.6
+      },
+      {
+        "time": "02-21 21:14",
+        "actual": 128.0,
+        "twin_pred": 141.6,
+        "static_pred": 146.5
+      },
+      {
+        "time": "02-21 21:29",
+        "actual": 127.0,
+        "twin_pred": 123.4,
+        "static_pred": 132.3
+      },
+      {
+        "time": "02-21 21:44",
+        "actual": 122.0,
+        "twin_pred": 120.5,
+        "static_pred": 119.4
+      },
+      {
+        "time": "02-21 21:59",
+        "actual": 116.0,
+        "twin_pred": 123.6,
+        "static_pred": 121.8
+      },
+      {
+        "time": "02-21 22:14",
+        "actual": 112.0,
+        "twin_pred": 101.2,
+        "static_pred": 98.7
+      },
+      {
+        "time": "02-21 22:29",
+        "actual": 111.0,
+        "twin_pred": 104.7,
+        "static_pred": 105.6
+      },
+      {
+        "time": "02-21 22:44",
+        "actual": 109.0,
+        "twin_pred": 100.5,
+        "static_pred": 95.9
+      },
+      {
+        "time": "02-21 22:59",
+        "actual": 103.0,
+        "twin_pred": 95.1,
+        "static_pred": 91.4
+      },
+      {
+        "time": "02-21 23:14",
+        "actual": 99.0,
+        "twin_pred": 84.9,
+        "static_pred": 86.5
+      },
+      {
+        "time": "02-21 23:29",
+        "actual": 98.0,
+        "twin_pred": 87.2,
+        "static_pred": 80.7
+      },
+      {
+        "time": "02-21 23:44",
+        "actual": 94.0,
+        "twin_pred": 86.1,
+        "static_pred": 79.1
+      },
+      {
+        "time": "02-21 23:59",
+        "actual": 89.0,
+        "twin_pred": 84.2,
+        "static_pred": 76.5
+      }
+    ],
+    "hourly_telemetry": [
+      {
+        "timestamp": "2024-02-21 15:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 141.0,
+        "predicted": 126.6,
+        "actual": 125.0,
+        "residual": -1.6,
+        "kg_bias": 0.39
+      },
+      {
+        "timestamp": "2024-02-21 16:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 125.0,
+        "predicted": 131.3,
+        "actual": 126.0,
+        "residual": -5.3,
+        "kg_bias": -0.19
+      },
+      {
+        "timestamp": "2024-02-21 17:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 126.0,
+        "predicted": 113.0,
+        "actual": 111.0,
+        "residual": -2.0,
+        "kg_bias": -0.14
+      },
+      {
+        "timestamp": "2024-02-21 18:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 111.0,
+        "predicted": 105.5,
+        "actual": 89.0,
+        "residual": -16.5,
+        "kg_bias": -0.79
+      },
+      {
+        "timestamp": "2024-02-21 19:59",
+        "kg_regime": "Insulinotropic_Active",
+        "start_glucose": 89.0,
+        "predicted": 107.2,
+        "actual": 123.0,
+        "residual": 15.8,
+        "kg_bias": -0.06
+      },
+      {
+        "timestamp": "2024-02-21 20:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 123.0,
+        "predicted": 123.6,
+        "actual": 116.0,
+        "residual": -7.6,
+        "kg_bias": -2.0
+      },
+      {
+        "timestamp": "2024-02-21 21:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 116.0,
+        "predicted": 95.1,
+        "actual": 103.0,
+        "residual": 7.9,
+        "kg_bias": -1.43
+      },
+      {
+        "timestamp": "2024-02-21 22:59",
+        "kg_regime": "Normal_Postprandial",
+        "start_glucose": 103.0,
+        "predicted": 84.2,
+        "actual": 89.0,
+        "residual": 4.8,
+        "kg_bias": 0.12
+      }
+    ],
+    "kg_calibration_events_count": 431,
+    "kg_primary_factor_counts": {
+      "Unexplained_Latent_Factor_Spike": 128,
+      "Sulfonylurea_Or_Bolus_Potency_Overestimation": 93,
+      "Activity_Glucose_Uptake_Drop": 85,
+      "Postprandial_Delayed_Absorption": 58,
+      "Unexplained_Latent_Factor_Drop": 36,
+      "Postprandial_HighCarb_Underestimation": 14,
+      "Hypoglycemia_Rebound_Overshoot": 9,
+      "LowFiber_RapidAbsorption_Spike": 6,
+      "Medication_Potency_Overestimation": 2
+    },
+    "representative_kg_diagnoses": [
+      {
+        "timestamp": "2024-02-10 14:14",
+        "predicted_mg_dl": 136.8,
+        "actual_mg_dl": 163.0,
+        "residual_mg_dl": 26.2,
+        "kg_regime": "Normal_Postprandial",
+        "has_logged_causal_context": true,
+        "primary_factor": "Postprandial_Delayed_Absorption",
+        "explanation": "Delayed carbohydrate/macronutrient absorption beyond nominal window.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-10 16:14",
+        "predicted_mg_dl": 121.1,
+        "actual_mg_dl": 133.0,
+        "residual_mg_dl": 11.9,
+        "kg_regime": "Fasting_Latent",
+        "has_logged_causal_context": false,
+        "primary_factor": "Unexplained_Latent_Factor_Spike",
+        "explanation": "No logged meal/rebound in PHKG -> likely circadian dawn/cortisol/stress or unlogged snack.",
+        "sample_weight_assigned": 0.55
+      },
+      {
+        "timestamp": "2024-02-10 17:14",
+        "predicted_mg_dl": 131.7,
+        "actual_mg_dl": 121.0,
+        "residual_mg_dl": -10.7,
+        "kg_regime": "Normal_Postprandial",
+        "has_logged_causal_context": true,
+        "primary_factor": "Activity_Glucose_Uptake_Drop",
+        "explanation": "Enhanced skeletal-muscle glucose clearance following elevated physical activity.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-10 19:44",
+        "predicted_mg_dl": 126.0,
+        "actual_mg_dl": 106.0,
+        "residual_mg_dl": -20.0,
+        "kg_regime": "Insulinotropic_Active",
+        "has_logged_causal_context": true,
+        "primary_factor": "Sulfonylurea_Or_Bolus_Potency_Overestimation",
+        "explanation": "Stronger-than-expected glucose lowering from active Sulfonylurea or Rapid Insulin.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-11 08:44",
+        "predicted_mg_dl": 109.9,
+        "actual_mg_dl": 124.0,
+        "residual_mg_dl": 14.1,
+        "kg_regime": "LowFiber_Postprandial",
+        "has_logged_causal_context": true,
+        "primary_factor": "LowFiber_RapidAbsorption_Spike",
+        "explanation": "Rapid glycemic spike after Low_Fiber_Risk_Meal (<8g fiber).",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-02-11 11:59",
+        "predicted_mg_dl": 106.2,
+        "actual_mg_dl": 87.0,
+        "residual_mg_dl": -19.2,
+        "kg_regime": "OtherMed_Active",
+        "has_logged_causal_context": true,
+        "primary_factor": "Medication_Potency_Overestimation",
+        "explanation": "Stronger-than-expected oral medication glucose lowering.",
+        "sample_weight_assigned": 1.3
+      }
+    ]
+  },
+  "live_next_60m_forecast": [
+    {
+      "minutes": 0,
+      "glucose": 89.0
+    },
+    {
+      "minutes": 15,
+      "glucose": 86.2
+    },
+    {
+      "minutes": 30,
+      "glucose": 85.2
+    },
+    {
+      "minutes": 45,
+      "glucose": 85.0
+    },
+    {
+      "minutes": 60,
+      "glucose": 84.9
+    }
+  ],
+  "trend_mg_dl_per_15m": -5.0
+}

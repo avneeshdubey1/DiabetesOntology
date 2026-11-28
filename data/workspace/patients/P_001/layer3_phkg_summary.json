@@ -1,0 +1,13 @@
+{
+  "ontology_iri": "http://dikw-diabetes.org/phkg_P_001.owl#",
+  "classes_count": 58,
+  "object_properties_count": 15,
+  "data_properties_count": 23,
+  "individuals_total": 2877,
+  "observations_count": 1385,
+  "meals_count": 1385,
+  "med_events_count": 99,
+  "conditions_count": 2,
+  "allergies_count": 0,
+  "file_size_kb": 2106.6
+}

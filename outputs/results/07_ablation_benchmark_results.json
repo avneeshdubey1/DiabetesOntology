@@ -1,6 +1,8 @@
 {
   "protocol": {
-    "warm_start": "Days 1-3 (first 288 readings)",
+    "data_source": "ontology/diabetes_phkg_inferred.owl",
+    "raw_excel_used": false,
+    "warm_start": "Days 1-3 (first 288 readings from PHKG)",
     "evaluation": "Days 4-14 (chronological walk-forward, hourly recalibration, zero leakage)",
     "literature_benchmark_60m_rmse_mg_dl": 19.83,
     "literature_reference": "Sarani Rad et al. (2024)"
@@ -15,8 +17,8 @@
         "rmse_mg_dl": 11.51,
         "mae_mg_dl": 7.63,
         "r2": 0.8553,
-        "avg_update_ms": 3.65,
-        "total_recal_sec": 1.0
+        "avg_update_ms": 2.47,
+        "total_recal_sec": 0.68
       },
       "horizon_60m": {
         "feature_count": 9,
@@ -25,12 +27,12 @@
         "rmse_mg_dl": 20.35,
         "mae_mg_dl": 14.13,
         "r2": 0.544,
-        "avg_update_ms": 4.0,
-        "total_recal_sec": 1.09
+        "avg_update_ms": 2.38,
+        "total_recal_sec": 0.65
       }
     },
     "config_b_cgm_meals": {
-      "label": "Config B (CGM + PHKG Meals)",
+      "label": "Config B (CGM + KG Meals)",
       "horizon_30m": {
         "feature_count": 24,
         "eval_samples": 1095,
@@ -38,8 +40,8 @@
         "rmse_mg_dl": 8.23,
         "mae_mg_dl": 6.01,
         "r2": 0.9261,
-        "avg_update_ms": 8.64,
-        "total_recal_sec": 2.36
+        "avg_update_ms": 2.5,
+        "total_recal_sec": 0.68
       },
       "horizon_60m": {
         "feature_count": 24,
@@ -48,12 +50,12 @@
         "rmse_mg_dl": 17.11,
         "mae_mg_dl": 12.1,
         "r2": 0.6777,
-        "avg_update_ms": 7.84,
-        "total_recal_sec": 2.14
+        "avg_update_ms": 2.55,
+        "total_recal_sec": 0.7
       }
     },
     "config_c_full_phkg": {
-      "label": "Config C (Full PHKG Digital Twin)",
+      "label": "Config C (KG Physiological + Drugs)",
       "horizon_30m": {
         "feature_count": 33,
         "eval_samples": 1095,
@@ -61,8 +63,8 @@
         "rmse_mg_dl": 6.89,
         "mae_mg_dl": 5.16,
         "r2": 0.9482,
-        "avg_update_ms": 8.14,
-        "total_recal_sec": 2.22
+        "avg_update_ms": 2.69,
+        "total_recal_sec": 0.73
       },
       "horizon_60m": {
         "feature_count": 33,
@@ -71,57 +73,80 @@
         "rmse_mg_dl": 15.21,
         "mae_mg_dl": 10.68,
         "r2": 0.7452,
-        "avg_update_ms": 8.64,
-        "total_recal_sec": 2.36
+        "avg_update_ms": 2.79,
+        "total_recal_sec": 0.76
+      }
+    },
+    "config_d_neuro_symbolic": {
+      "label": "Config D (Full Neuro-Symbolic PHKG)",
+      "horizon_30m": {
+        "feature_count": 38,
+        "eval_samples": 1095,
+        "recalibrations": 273,
+        "rmse_mg_dl": 6.77,
+        "mae_mg_dl": 5.06,
+        "r2": 0.9499,
+        "avg_update_ms": 3.03,
+        "total_recal_sec": 0.83
+      },
+      "horizon_60m": {
+        "feature_count": 38,
+        "eval_samples": 1093,
+        "recalibrations": 273,
+        "rmse_mg_dl": 15.03,
+        "mae_mg_dl": 10.62,
+        "r2": 0.7512,
+        "avg_update_ms": 2.86,
+        "total_recal_sec": 0.78
       }
     }
   },
   "multi_model_benchmark_60m": [
     {
-      "feature_count": 33,
+      "feature_count": 38,
       "eval_samples": 1093,
       "recalibrations": 273,
-      "rmse_mg_dl": 15.21,
-      "mae_mg_dl": 10.68,
-      "r2": 0.7452,
-      "avg_update_ms": 7.52,
-      "total_recal_sec": 2.05,
+      "rmse_mg_dl": 15.03,
+      "mae_mg_dl": 10.62,
+      "r2": 0.7512,
+      "avg_update_ms": 2.78,
+      "total_recal_sec": 0.76,
       "model_name": "Ridge(alpha=10.0) [Linear Regularized]",
       "short_label": "Ridge\n(alpha=10)"
     },
     {
-      "feature_count": 33,
+      "feature_count": 38,
       "eval_samples": 1093,
       "recalibrations": 273,
-      "rmse_mg_dl": 11.56,
-      "mae_mg_dl": 6.85,
-      "r2": 0.8528,
-      "avg_update_ms": 288.8,
-      "total_recal_sec": 78.84,
+      "rmse_mg_dl": 11.57,
+      "mae_mg_dl": 6.83,
+      "r2": 0.8525,
+      "avg_update_ms": 255.95,
+      "total_recal_sec": 69.87,
       "model_name": "RandomForestRegressor [Tree Ensemble]",
       "short_label": "Random\nForest"
     },
     {
-      "feature_count": 33,
+      "feature_count": 38,
       "eval_samples": 1093,
       "recalibrations": 273,
-      "rmse_mg_dl": 11.84,
-      "mae_mg_dl": 7.84,
-      "r2": 0.8456,
-      "avg_update_ms": 179.88,
-      "total_recal_sec": 49.11,
+      "rmse_mg_dl": 11.86,
+      "mae_mg_dl": 7.81,
+      "r2": 0.845,
+      "avg_update_ms": 179.76,
+      "total_recal_sec": 49.07,
       "model_name": "GradientBoostingRegressor [Boosted Trees]",
       "short_label": "Gradient\nBoosting"
     },
     {
-      "feature_count": 33,
+      "feature_count": 38,
       "eval_samples": 1093,
       "recalibrations": 273,
-      "rmse_mg_dl": 14.68,
-      "mae_mg_dl": 9.83,
-      "r2": 0.7625,
-      "avg_update_ms": 1102.19,
-      "total_recal_sec": 300.9,
+      "rmse_mg_dl": 14.55,
+      "mae_mg_dl": 9.6,
+      "r2": 0.7668,
+      "avg_update_ms": 827.61,
+      "total_recal_sec": 225.94,
       "model_name": "MLPRegressor [Neural Network]",
       "short_label": "MLP\nNeural Net"
     }
