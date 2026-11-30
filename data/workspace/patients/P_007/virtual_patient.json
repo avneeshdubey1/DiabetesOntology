@@ -8,6 +8,19 @@
     "body_type": "obese",
     "insulin_sensitivity": "Low"
   },
+  "vitals": {
+    "body_temp_c": 36.9,
+    "body_temp_f": 98.4,
+    "body_temp_status": "healthy",
+    "body_temp_label": "Afebrile",
+    "body_temp_loinc": "8310-5",
+    "spo2_pct": 94.0,
+    "spo2_status": "warning",
+    "spo2_label": "Borderline",
+    "spo2_loinc": "59408-5",
+    "bp_systolic": 152,
+    "bp_diastolic": 92
+  },
   "glycemic_pulse": {
     "current_glucose": 136.0,
     "predicted_60m": 120.5,
@@ -36,6 +49,17 @@
       "notes": [
         "Heart Failure NYHA III \u2014 TZDs (Pioglitazone) blocked",
         "Hydrochlorothiazide mild hyperglycemic effect active"
+      ]
+    },
+    "lungs": {
+      "name": "Lungs & Oxygenation (SpO\u2082)",
+      "status": "warning",
+      "metric_label": "SpO\u2082 / Body Temp",
+      "metric_value": "94.0% \u00b7 36.9\u00b0C",
+      "notes": [
+        "Oxygen Saturation (SpO\u2082): 94.0% (Borderline \u00b7 LOINC 59408-5)",
+        "Core Body Temperature: 36.9\u00b0C / 98.4\u00b0F (Afebrile \u00b7 LOINC 8310-5)",
+        "NYHA III heart failure \u2014 watch SpO\u2082 for pulmonary congestion"
       ]
     },
     "pancreas": {

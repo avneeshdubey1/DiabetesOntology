@@ -17,6 +17,8 @@
   "ALT_U_L": 21.0,
   "Systolic_BP_mmHg": 122.0,
   "Diastolic_BP_mmHg": 78.0,
+  "Body_Temperature_C": 36.3,
+  "SpO2_pct": 98.0,
   "LDL_Cholesterol_mg_dL": 98.0,
   "Triglycerides_mg_dL": 128.0,
   "Comorbidities": "Hypothyroidism",

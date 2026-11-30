@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://dikw-diabetes.org/ontology/tbox.owl" uri="diabetes_tbox.owl"/>
+    <uri name="http://dikw-diabetes.org/ontology/reference.owl" uri="diabetes_reference.owl"/>
+</catalog>

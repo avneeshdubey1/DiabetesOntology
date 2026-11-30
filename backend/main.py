@@ -16,7 +16,7 @@ from typing import Any
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 
 from backend.auth import (
     assert_patient_access,
@@ -26,13 +26,33 @@ from backend.auth import (
     get_current_user,
     require_doctor,
 )
+from backend.cohort_kg import (
+    get_cohort_kg_summary,
+    run_cohort_sparql,
+    run_preset_cohort_query,
+)
 from backend.dikw_pipeline import run_comorbidity_sandbox, simulate_patient_what_if
+from backend.explainer import (
+    answer_why_question,
+    get_patient_explainable_events,
+    run_patient_sparql,
+)
+from backend.ontology_manager import (
+    REFERENCE_OWL_PATH,
+    TBOX_OWL_PATH,
+    build_protege_zip_bundle,
+    ensure_shared_ontologies,
+)
 from backend.schemas import (
     CareNoteRequest,
+    CohortSparqlRequest,
     ComorbiditySandboxRequest,
+    ExplainQuestionRequest,
     LoginRequest,
     LoginResponse,
     PatientProfileUpdate,
+    PatientSparqlRequest,
+    RecommendationOverrideRequest,
     RegisterPatientRequest,
     UploadStatusResponse,
     UserInfo,
@@ -49,6 +69,8 @@ from backend.storage import (
     load_registry,
     patient_dir,
     patient_exists,
+    reset_recommendation_overrides,
+    save_recommendation_overrides,
     update_patient_profile_and_rerun,
 )
 from backend.terminology import sanitize_iri
@@ -177,6 +199,129 @@ def get_patient_dashboard(
             detail=f"No DIKW workspace data found for '{patient_id}'. Upload a CGM CSV/XLSX to initialize.",
         )
     return load_patient_artifacts(patient_id)
+
+
+@app.get("/api/patients/{patient_id}/recommendations")
+def get_patient_recommendations(
+    patient_id: str,
+    user: UserInfo = Depends(get_current_user),
+) -> dict[str, Any]:
+    assert_patient_access(user, patient_id)
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    return load_patient_artifacts(patient_id)["recommendations"]
+
+
+@app.put("/api/patients/{patient_id}/recommendations")
+def update_patient_recommendations(
+    patient_id: str,
+    req: RecommendationOverrideRequest,
+    user: UserInfo = Depends(require_doctor),
+) -> dict[str, Any]:
+    """Doctor-only endpoint to customize food, activity, medication, sleep, hydration & custom recommendations."""
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+
+    payload = req.model_dump(exclude_none=True)
+    merged = save_recommendation_overrides(patient_id, payload, author=user.display_name)
+
+    if req.notify_patient:
+        dt = merged["nutrition"]["daily_targets"]
+        act = merged["physical_activity"]
+        pmw = act["post_meal_walk"]
+        summary_parts = [
+            req.doctor_summary_note.strip() if req.doctor_summary_note else "",
+            f"Nutrition: {dt['carbs_g_min']}–{dt['carbs_g_max']}g carbs/day (≤{dt['carbs_per_meal_max_g']}g/meal), ≥{dt['fiber_g_min']}g fiber/day.",
+            f"Activity: {act['target_daily_steps']:,} steps/day + {pmw['duration_minutes']}-min post-{pmw['trigger_session'].lower()} walk.",
+        ]
+        if merged.get("doctor_custom_items"):
+            summary_parts.append(
+                "Doctor Orders: " + "; ".join(f"{it['title']}: {it['instruction']}" for it in merged["doctor_custom_items"][:3])
+            )
+        add_patient_note(
+            patient_id=patient_id,
+            author=user.display_name,
+            title=f"Updated Physician Recommendations ({patient_id})",
+            body=" ".join(p for p in summary_parts if p),
+            category="lifestyle",
+        )
+
+    return {
+        "status": "updated",
+        "recommendations": merged,
+        "safety_warnings": merged.get("customization", {}).get("safety_warnings", []),
+        "dashboard": load_patient_artifacts(patient_id),
+    }
+
+
+@app.delete("/api/patients/{patient_id}/recommendations/overrides")
+def reset_patient_recommendations(
+    patient_id: str,
+    user: UserInfo = Depends(require_doctor),
+) -> dict[str, Any]:
+    """Doctor-only endpoint to reset recommendations back to baseline DIKW/SWRL defaults."""
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    base_recs = reset_recommendation_overrides(patient_id)
+    return {
+        "status": "reset",
+        "recommendations": base_recs,
+        "dashboard": load_patient_artifacts(patient_id),
+    }
+
+
+# =============================================================================
+# NEURO-SYMBOLIC EXPLANATION ENGINE (NL "WHY?" -> LIVE PATIENT SPARQL)
+# =============================================================================
+@app.get("/api/patients/{patient_id}/explain/events")
+def get_explainable_events(
+    patient_id: str,
+    user: UserInfo = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Return SPARQL-extracted hyper/hypo events and tailored 'Why?' prompts for a patient."""
+    assert_patient_access(user, patient_id)
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    return get_patient_explainable_events(patient_id)
+
+
+@app.post("/api/patients/{patient_id}/explain/ask")
+def ask_why_explanation(
+    patient_id: str,
+    req: ExplainQuestionRequest,
+    user: UserInfo = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Translate any plain-English 'Why?' question (or clicked event) into a live SPARQL causal proof."""
+    assert_patient_access(user, patient_id)
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    try:
+        return answer_why_question(
+            patient_id=patient_id,
+            question=req.question,
+            event_obs_id=req.event_obs_id,
+            is_doctor=(user.role == "doctor"),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/patients/{patient_id}/explain/sparql")
+def run_scoped_patient_sparql(
+    patient_id: str,
+    req: PatientSparqlRequest,
+    user: UserInfo = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Run a custom read-only SPARQL SELECT/ASK query strictly isolated to this patient's Named Graph."""
+    assert_patient_access(user, patient_id)
+    if not patient_exists(patient_id):
+        raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    try:
+        return run_patient_sparql(patient_id=patient_id, query=req.query, limit=req.limit)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"SPARQL syntax/execution error: {exc}") from exc
 
 
 @app.get("/api/patients/{patient_id}/timeseries")
@@ -360,6 +505,8 @@ def run_what_if(
         proposed_food_tags=req.proposed_food_tags,
         proposed_drug=req.proposed_drug,
         horizon_minutes=req.horizon_minutes,
+        insulin_dose_delta_u=req.insulin_dose_delta_u,
+        proposed_drug_dose_mg=req.proposed_drug_dose_mg,
     )
 
 
@@ -417,6 +564,74 @@ def create_note(
 
 
 # =============================================================================
+# SHARED MODULAR ONTOLOGY (TBOX + REFERENCE) & COHORT SPARQL ENDPOINTS
+# =============================================================================
+@app.get("/api/ontology/summary")
+def get_shared_ontology_summary(user: UserInfo = Depends(get_current_user)) -> dict[str, Any]:
+    """Return canonical shared TBox + Reference ABox manifest."""
+    return ensure_shared_ontologies()
+
+
+@app.get("/api/ontology/tbox")
+def download_shared_tbox(user: UserInfo = Depends(get_current_user)):
+    """Download the single canonical OWL 2 TBox + 16 Clinical SWRL rules."""
+    ensure_shared_ontologies()
+    return FileResponse(
+        path=str(TBOX_OWL_PATH),
+        media_type="application/rdf+xml",
+        filename="diabetes_tbox.owl",
+    )
+
+
+@app.get("/api/ontology/reference")
+def download_shared_reference(user: UserInfo = Depends(get_current_user)):
+    """Download the single canonical Clinical Reference ABox (RxNorm Drugs, SNOMED Diseases/Allergies)."""
+    ensure_shared_ontologies()
+    return FileResponse(
+        path=str(REFERENCE_OWL_PATH),
+        media_type="application/rdf+xml",
+        filename="diabetes_reference.owl",
+    )
+
+
+@app.get("/api/cohort/kg")
+def get_cohort_kg_info(user: UserInfo = Depends(require_doctor)) -> dict[str, Any]:
+    """Doctor-only summary of the unified Named-Graph Cohort KG and preset SPARQL queries."""
+    return get_cohort_kg_summary()
+
+
+@app.post("/api/cohort/sparql")
+def execute_cohort_sparql(
+    req: CohortSparqlRequest,
+    user: UserInfo = Depends(require_doctor),
+) -> dict[str, Any]:
+    """Doctor-only cross-patient SPARQL query engine over shared TBox + Reference + Patient ABoxes."""
+    try:
+        if req.preset:
+            return run_preset_cohort_query(
+                preset_id=req.preset,
+                patient_ids=req.patient_ids,
+                limit=req.limit,
+            )
+        if not req.query:
+            raise HTTPException(
+                status_code=400,
+                detail="Provide either a 'query' SPARQL string or a 'preset' query id.",
+            )
+        return run_cohort_sparql(
+            query=req.query,
+            patient_ids=req.patient_ids,
+            limit=req.limit,
+        )
+    except HTTPException:
+        raise
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"SPARQL execution error: {exc}") from exc
+
+
+# =============================================================================
 # FHIR R5 / PROTÉGÉ OWL EXPORTS & SAMPLE CSV TEMPLATE & BENCHMARKS
 # =============================================================================
 @app.get("/api/patients/{patient_id}/export/{artifact}")
@@ -427,6 +642,21 @@ def export_artifact(
 ):
     assert_patient_access(user, patient_id)
     pdir = patient_dir(patient_id)
+
+    if artifact in {"protege_bundle", "protege_bundle_asserted"}:
+        variant = "inferred" if artifact == "protege_bundle" else "asserted"
+        try:
+            zip_bytes = build_protege_zip_bundle(patient_id, pdir, variant=variant)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return Response(
+            content=zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": f"attachment; filename={patient_id}_protege_modular_phkg_{variant}.zip"
+            },
+        )
+
     mapping = {
         "fhir": (pdir / "fhir_bundle.json", "application/fhir+json", f"{patient_id}_fhir_r5_bundle.json"),
         "owl_asserted": (pdir / "phkg_asserted.owl", "application/rdf+xml", f"{patient_id}_phkg_asserted.owl"),

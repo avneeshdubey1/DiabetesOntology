@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0.0-modular-tbox",
+  "fingerprint": "4acb15ac787f8639",
+  "architecture": "modular_shared_tbox_reference_patient_abox",
+  "tbox": {
+    "iri": "http://dikw-diabetes.org/ontology/tbox.owl",
+    "file": "ontology/diabetes_tbox.owl",
+    "file_size_kb": 58.43,
+    "classes_count": 58,
+    "object_properties_count": 15,
+    "data_properties_count": 23,
+    "swrl_rules_count": 16
+  },
+  "reference_abox": {
+    "iri": "http://dikw-diabetes.org/ontology/reference.owl",
+    "imports": [
+      "http://dikw-diabetes.org/ontology/tbox.owl"
+    ],
+    "file": "ontology/diabetes_reference.owl",
+    "file_size_kb": 10.98,
+    "individuals_count": 32,
+    "conditions_count": 14,
+    "allergies_count": 5,
+    "drugs_count": 13
+  },
+  "protege_catalog": "ontology/catalog-v001.xml"
+}

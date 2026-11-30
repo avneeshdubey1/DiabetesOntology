@@ -17,6 +17,8 @@
   "ALT_U_L": 28.0,
   "Systolic_BP_mmHg": 134.0,
   "Diastolic_BP_mmHg": 84.0,
+  "Body_Temperature_C": 36.8,
+  "SpO2_pct": 98.0,
   "LDL_Cholesterol_mg_dL": 112.0,
   "Triglycerides_mg_dL": 164.0,
   "Comorbidities": "Hypertension",

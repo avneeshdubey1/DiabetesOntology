@@ -19,7 +19,9 @@ import {
   Activity,
   AlertTriangle,
   ArrowLeft,
+  Bot,
   CheckCircle2,
+  ClipboardCheck,
   Database,
   Download,
   FileCode2,
@@ -35,7 +37,9 @@ import {
   Users,
 } from 'lucide-react';
 import { api } from '../api';
+import ExplainabilityPanel from './ExplainabilityPanel';
 import PhkgGraphExplorer from './PhkgGraphExplorer';
+import RecommendationsPanel from './RecommendationsPanel';
 import UploadModal from './UploadModal';
 import VirtualPatientModel from './VirtualPatientModel';
 import WhatIfSimulator from './WhatIfSimulator';
@@ -53,6 +57,8 @@ export default function DoctorPortal({ user, onLogout }) {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [loadingDash, setLoadingDash] = useState(false);
   const [simPreview, setSimPreview] = useState(null);
+  const [whatIfMealId, setWhatIfMealId] = useState(null);
+  const [whatIfPreset, setWhatIfPreset] = useState(null);
 
   // Doctor Care Note form
   const [noteTitle, setNoteTitle] = useState('');
@@ -132,6 +138,8 @@ export default function DoctorPortal({ user, onLogout }) {
         ALT_U_L: Number(editProf.ALT_U_L),
         Systolic_BP_mmHg: Number(editProf.Systolic_BP_mmHg),
         Diastolic_BP_mmHg: Number(editProf.Diastolic_BP_mmHg),
+        Body_Temperature_C: Number(editProf.Body_Temperature_C),
+        SpO2_pct: Number(editProf.SpO2_pct),
         Comorbidities: editProf.Comorbidities,
         Drug_Allergies: editProf.Drug_Allergies,
         Food_Allergies_Restrictions: editProf.Food_Allergies_Restrictions,
@@ -468,6 +476,8 @@ export default function DoctorPortal({ user, onLogout }) {
                   {[
                     ['overview', 'Overview, CGM & AGP', Activity],
                     ['virtual', 'Virtual Patient & Care Notes', Sparkles],
+                    ['recommendations', 'Recommendations', ClipboardCheck],
+                    ['explain', 'Why? & SPARQL Explanation', Bot],
                     ['phkg', 'Knowledge Graph & SWRL Sandbox', Network],
                     ['twin', 'Digital Twin & Calibration', Database],
                     ['whatif', 'What-If Simulator', ShieldAlert],
@@ -759,6 +769,39 @@ export default function DoctorPortal({ user, onLogout }) {
                   </div>
                 )}
 
+                {/* TAB: RECOMMENDATIONS */}
+                {activeTab === 'recommendations' && (
+                  <RecommendationsPanel
+                    key={selectedPid}
+                    patientId={selectedPid}
+                    recommendations={dashboard.recommendations}
+                    isDoctor={true}
+                    onOpenWhatIf={(preset = null) => {
+                      setWhatIfPreset(preset);
+                      setWhatIfMealId(preset?.mealId || null);
+                      setActiveTab('whatif');
+                    }}
+                    onDashboardUpdated={(nextDash) => setDashboard(nextDash)}
+                    onNotePublished={() => {
+                      api.patientDashboard(selectedPid).then(setDashboard).catch(() => {});
+                    }}
+                  />
+                )}
+
+                {/* TAB: EXPLAINABILITY (WHY? CHATBOT + LIVE SPARQL) */}
+                {activeTab === 'explain' && (
+                  <ExplainabilityPanel
+                    key={selectedPid}
+                    patientId={selectedPid}
+                    isDoctor={true}
+                    onSimulateMeal={(mealId) => {
+                      setWhatIfPreset(null);
+                      setWhatIfMealId(mealId);
+                      setActiveTab('whatif');
+                    }}
+                  />
+                )}
+
                 {/* TAB: PHKG & SWRL SANDBOX */}
                 {activeTab === 'phkg' && (
                   <PhkgGraphExplorer
@@ -784,6 +827,74 @@ export default function DoctorPortal({ user, onLogout }) {
                           <div className="text-xs text-teal-700 mt-0.5">{sub}</div>
                         </div>
                       ))}
+                    </div>
+
+                    {/* Live 60-Min Forecast with ±RMSE Confidence Band & Time-to-Threshold Alert */}
+                    <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <div className="text-[10px] font-mono uppercase text-teal-700 font-semibold">
+                            Live Forward Horizon · Shaded ±RMSE Confidence Band
+                          </div>
+                          <h3 className="text-sm font-bold text-slate-900">
+                            Next 60-Minute Predictive Trajectory &amp; Proactive Threshold Alert
+                          </h3>
+                        </div>
+                        {dashboard.layer4b_twin.threshold_alert && (
+                          <div
+                            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
+                              dashboard.layer4b_twin.threshold_alert.severity === 'critical'
+                                ? 'bg-rose-50 border-rose-200 text-rose-800'
+                                : dashboard.layer4b_twin.threshold_alert.severity === 'warning'
+                                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                            }`}
+                          >
+                            {dashboard.layer4b_twin.threshold_alert.severity === 'critical' ? (
+                              <ShieldAlert className="w-4 h-4 shrink-0" />
+                            ) : dashboard.layer4b_twin.threshold_alert.severity === 'warning' ? (
+                              <AlertTriangle className="w-4 h-4 shrink-0" />
+                            ) : (
+                              <CheckCircle2 className="w-4 h-4 shrink-0" />
+                            )}
+                            <span>{dashboard.layer4b_twin.threshold_alert.headline}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="h-56">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <ComposedChart data={dashboard.layer4b_twin.live_next_60m_forecast || []}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="minutes" tickFormatter={(m) => (m === 0 ? 'Now' : `+${m}m`)} tick={{ fontSize: 11 }} />
+                            <YAxis domain={[50, 'auto']} tick={{ fontSize: 11 }} unit=" mg/dL" width={68} />
+                            <Tooltip
+                              formatter={(v, name) =>
+                                Array.isArray(v)
+                                  ? [`${v[0]} – ${v[1]} mg/dL`, '±RMSE Confidence Band']
+                                  : [`${v} mg/dL`, name]
+                              }
+                            />
+                            <Legend />
+                            <ReferenceArea
+                              y1={dashboard.profile.Target_Glucose_Min}
+                              y2={dashboard.profile.Target_Glucose_Max}
+                              fill="#10b981"
+                              fillOpacity={0.08}
+                            />
+                            <ReferenceLine y={dashboard.profile.Target_Glucose_Max} stroke="#be123c" strokeDasharray="4 4" />
+                            <ReferenceLine y={dashboard.profile.Target_Glucose_Min} stroke="#d97706" strokeDasharray="4 4" />
+                            <Area
+                              type="monotone"
+                              dataKey="ci_range"
+                              name="±RMSE Confidence Band"
+                              fill="#0ea5e9"
+                              fillOpacity={0.22}
+                              stroke="none"
+                            />
+                            <Line type="monotone" dataKey="glucose" name="60-Min Forecast" stroke="#0f766e" strokeWidth={2.8} dot={{ r: 4 }} />
+                          </ComposedChart>
+                        </ResponsiveContainer>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -886,10 +997,13 @@ export default function DoctorPortal({ user, onLogout }) {
                 {activeTab === 'whatif' && (
                   <div className="space-y-5">
                     <WhatIfSimulator
+                      key={`${selectedPid}_${whatIfMealId || 'default'}_${whatIfPreset?.key || 'base'}`}
                       patientId={selectedPid}
                       profile={dashboard.profile}
                       layer4a={dashboard.layer4a_deductive}
                       isDoctor={true}
+                      initialMealId={whatIfMealId}
+                      initialPreset={whatIfPreset}
                       onSimulationUpdate={setSimPreview}
                     />
                     <VirtualPatientModel
@@ -926,6 +1040,8 @@ export default function DoctorPortal({ user, onLogout }) {
                         ['ALT_U_L', 'ALT (U/L)'],
                         ['Systolic_BP_mmHg', 'Systolic BP'],
                         ['Diastolic_BP_mmHg', 'Diastolic BP'],
+                        ['Body_Temperature_C', 'Body Temp (°C)'],
+                        ['SpO2_pct', 'SpO₂ (%)'],
                         ['Target_Glucose_Min', 'Target Min (mg/dL)'],
                         ['Target_Glucose_Max', 'Target Max (mg/dL)'],
                       ].map(([k, lbl]) => (

@@ -8,6 +8,19 @@
     "body_type": "obese",
     "insulin_sensitivity": "Very_Low"
   },
+  "vitals": {
+    "body_temp_c": 36.8,
+    "body_temp_f": 98.2,
+    "body_temp_status": "healthy",
+    "body_temp_label": "Afebrile",
+    "body_temp_loinc": "8310-5",
+    "spo2_pct": 93.5,
+    "spo2_status": "warning",
+    "spo2_label": "Borderline",
+    "spo2_loinc": "59408-5",
+    "bp_systolic": 146,
+    "bp_diastolic": 92
+  },
   "glycemic_pulse": {
     "current_glucose": 154.0,
     "predicted_60m": 135.0,
@@ -35,6 +48,17 @@
       "metric_value": "146/92 mmHg",
       "notes": [
         "BP 146/92 mmHg; elevated cardiovascular risk tier"
+      ]
+    },
+    "lungs": {
+      "name": "Lungs & Oxygenation (SpO\u2082)",
+      "status": "warning",
+      "metric_label": "SpO\u2082 / Body Temp",
+      "metric_value": "93.5% \u00b7 36.8\u00b0C",
+      "notes": [
+        "Oxygen Saturation (SpO\u2082): 93.5% (Borderline \u00b7 LOINC 59408-5)",
+        "Core Body Temperature: 36.8\u00b0C / 98.2\u00b0F (Afebrile \u00b7 LOINC 8310-5)",
+        "OSA predisposes to nocturnal SpO\u2082 dips and morning cortisol surges"
       ]
     },
     "pancreas": {

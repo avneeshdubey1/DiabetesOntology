@@ -78,6 +78,29 @@ export const api = {
   me: () => apiFetch('/api/auth/me'),
   cohort: () => apiFetch('/api/cohort'),
   patientDashboard: (patientId) => apiFetch(`/api/patients/${encodeURIComponent(patientId)}/dashboard`),
+  patientRecommendations: (patientId) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/recommendations`),
+  updateRecommendations: (patientId, payload) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/recommendations`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  resetRecommendations: (patientId) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/recommendations/overrides`, {
+      method: 'DELETE',
+    }),
+  explainEvents: (patientId) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/explain/events`),
+  explainAsk: (patientId, { question, eventObsId = null }) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/explain/ask`, {
+      method: 'POST',
+      body: JSON.stringify({ question, event_obs_id: eventObsId }),
+    }),
+  explainSparql: (patientId, { query, limit = 80 }) =>
+    apiFetch(`/api/patients/${encodeURIComponent(patientId)}/explain/sparql`, {
+      method: 'POST',
+      body: JSON.stringify({ query, limit }),
+    }),
   patientTimeseries: (patientId, dayStart = 1, dayEnd = 14) =>
     apiFetch(`/api/patients/${encodeURIComponent(patientId)}/timeseries?day_start=${dayStart}&day_end=${dayEnd}`),
   runWhatIf: (patientId, payload) =>

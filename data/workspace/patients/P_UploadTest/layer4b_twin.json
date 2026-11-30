@@ -1,0 +1,506 @@
+{
+  "model_architecture": "Closed-Loop Neuro-Symbolic KG-Calibrated Ridge Digital Twin",
+  "feature_count": 44,
+  "horizon_30min": {
+    "horizon_minutes": 30,
+    "warm_start_samples": 31,
+    "eval_samples": 22,
+    "recalibration_iterations": 5,
+    "static_model": {
+      "rmse_mg_dl": 25.4,
+      "mae_mg_dl": 22.35,
+      "r2": 0.0397
+    },
+    "unweighted_online_twin": {
+      "rmse_mg_dl": 30.47,
+      "mae_mg_dl": 26.5,
+      "r2": -0.3816
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 31.03,
+      "mae_mg_dl": 26.44,
+      "r2": -0.4332
+    },
+    "rmse_reduction_pct": -22.17,
+    "daily_calibration": [
+      {
+        "day": 1,
+        "n_samples": 22,
+        "static_rmse": 25.4,
+        "twin_rmse": 31.03,
+        "rmse_improvement": -5.63
+      }
+    ],
+    "recent_forecast_overlay": [
+      {
+        "time": "05-01 16:30",
+        "actual": 131.0,
+        "twin_pred": 161.2,
+        "static_pred": 161.2
+      },
+      {
+        "time": "05-01 16:45",
+        "actual": 139.0,
+        "twin_pred": 171.1,
+        "static_pred": 171.1
+      },
+      {
+        "time": "05-01 17:00",
+        "actual": 147.0,
+        "twin_pred": 180.3,
+        "static_pred": 180.3
+      },
+      {
+        "time": "05-01 17:15",
+        "actual": 155.0,
+        "twin_pred": 186.2,
+        "static_pred": 186.2
+      },
+      {
+        "time": "05-01 17:30",
+        "actual": 163.0,
+        "twin_pred": 149.4,
+        "static_pred": 171.3
+      },
+      {
+        "time": "05-01 17:45",
+        "actual": 171.0,
+        "twin_pred": 144.4,
+        "static_pred": 168.5
+      },
+      {
+        "time": "05-01 18:00",
+        "actual": 179.0,
+        "twin_pred": 139.4,
+        "static_pred": 165.8
+      },
+      {
+        "time": "05-01 18:15",
+        "actual": 187.0,
+        "twin_pred": 134.4,
+        "static_pred": 163.1
+      },
+      {
+        "time": "05-01 18:30",
+        "actual": 195.0,
+        "twin_pred": 152.2,
+        "static_pred": 160.3
+      },
+      {
+        "time": "05-01 18:45",
+        "actual": 203.0,
+        "twin_pred": 149.1,
+        "static_pred": 157.6
+      },
+      {
+        "time": "05-01 19:00",
+        "actual": 115.0,
+        "twin_pred": 145.5,
+        "static_pred": 154.8
+      },
+      {
+        "time": "05-01 19:15",
+        "actual": 123.0,
+        "twin_pred": 142.2,
+        "static_pred": 152.0
+      },
+      {
+        "time": "05-01 19:30",
+        "actual": 131.0,
+        "twin_pred": 136.3,
+        "static_pred": 144.4
+      },
+      {
+        "time": "05-01 19:45",
+        "actual": 139.0,
+        "twin_pred": 144.2,
+        "static_pred": 154.3
+      },
+      {
+        "time": "05-01 20:00",
+        "actual": 147.0,
+        "twin_pred": 153.2,
+        "static_pred": 163.3
+      },
+      {
+        "time": "05-01 20:15",
+        "actual": 155.0,
+        "twin_pred": 159.7,
+        "static_pred": 169.1
+      },
+      {
+        "time": "05-01 20:30",
+        "actual": 163.0,
+        "twin_pred": 172.7,
+        "static_pred": 180.3
+      },
+      {
+        "time": "05-01 20:45",
+        "actual": 171.0,
+        "twin_pred": 167.3,
+        "static_pred": 177.3
+      },
+      {
+        "time": "05-01 21:00",
+        "actual": 179.0,
+        "twin_pred": 161.7,
+        "static_pred": 174.3
+      },
+      {
+        "time": "05-01 21:15",
+        "actual": 187.0,
+        "twin_pred": 156.7,
+        "static_pred": 171.2
+      },
+      {
+        "time": "05-01 21:30",
+        "actual": 195.0,
+        "twin_pred": 154.2,
+        "static_pred": 168.1
+      },
+      {
+        "time": "05-01 21:45",
+        "actual": 203.0,
+        "twin_pred": 150.2,
+        "static_pred": 164.9
+      }
+    ],
+    "hourly_telemetry": [
+      {
+        "timestamp": "2024-05-01 16:00",
+        "kg_regime": "OtherMed_Active",
+        "start_glucose": 115.0,
+        "predicted": 161.2,
+        "actual": 131.0,
+        "residual": -30.2,
+        "kg_bias": 0.0
+      },
+      {
+        "timestamp": "2024-05-01 17:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 147.0,
+        "predicted": 149.4,
+        "actual": 163.0,
+        "residual": 13.6,
+        "kg_bias": 0.0
+      },
+      {
+        "timestamp": "2024-05-01 18:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 179.0,
+        "predicted": 152.2,
+        "actual": 195.0,
+        "residual": 42.8,
+        "kg_bias": 2.5
+      },
+      {
+        "timestamp": "2024-05-01 19:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 115.0,
+        "predicted": 136.3,
+        "actual": 131.0,
+        "residual": -5.3,
+        "kg_bias": 3.78
+      },
+      {
+        "timestamp": "2024-05-01 20:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 147.0,
+        "predicted": 172.7,
+        "actual": 163.0,
+        "residual": -9.7,
+        "kg_bias": 1.04
+      },
+      {
+        "timestamp": "2024-05-01 21:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 179.0,
+        "predicted": 154.2,
+        "actual": 195.0,
+        "residual": 40.8,
+        "kg_bias": 0.93
+      }
+    ],
+    "kg_calibration_events_count": 14,
+    "kg_primary_factor_counts": {
+      "Unexplained_Latent_Factor_Spike": 8,
+      "Activity_Glucose_Uptake_Drop": 6
+    },
+    "representative_kg_diagnoses": [
+      {
+        "timestamp": "2024-05-01 16:00",
+        "predicted_mg_dl": 161.2,
+        "actual_mg_dl": 131.0,
+        "residual_mg_dl": -30.2,
+        "kg_regime": "OtherMed_Active",
+        "has_logged_causal_context": true,
+        "primary_factor": "Activity_Glucose_Uptake_Drop",
+        "explanation": "Enhanced skeletal-muscle glucose clearance following elevated physical activity.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-05-01 17:00",
+        "predicted_mg_dl": 149.4,
+        "actual_mg_dl": 163.0,
+        "residual_mg_dl": 13.6,
+        "kg_regime": "Fasting_Latent",
+        "has_logged_causal_context": false,
+        "primary_factor": "Unexplained_Latent_Factor_Spike",
+        "explanation": "No logged meal/rebound in PHKG -> likely circadian dawn/cortisol/stress or unlogged snack.",
+        "sample_weight_assigned": 0.55
+      }
+    ]
+  },
+  "horizon_60min": {
+    "horizon_minutes": 60,
+    "warm_start_samples": 29,
+    "eval_samples": 20,
+    "recalibration_iterations": 5,
+    "static_model": {
+      "rmse_mg_dl": 31.55,
+      "mae_mg_dl": 27.24,
+      "r2": -0.5232
+    },
+    "unweighted_online_twin": {
+      "rmse_mg_dl": 19.3,
+      "mae_mg_dl": 16.53,
+      "r2": 0.43
+    },
+    "self_calibrating_twin": {
+      "rmse_mg_dl": 19.75,
+      "mae_mg_dl": 15.99,
+      "r2": 0.403
+    },
+    "rmse_reduction_pct": 37.4,
+    "daily_calibration": [
+      {
+        "day": 1,
+        "n_samples": 20,
+        "static_rmse": 31.55,
+        "twin_rmse": 19.75,
+        "rmse_improvement": 11.8
+      }
+    ],
+    "recent_forecast_overlay": [
+      {
+        "time": "05-01 17:00",
+        "actual": 147.0,
+        "twin_pred": 162.8,
+        "static_pred": 162.8
+      },
+      {
+        "time": "05-01 17:15",
+        "actual": 155.0,
+        "twin_pred": 167.8,
+        "static_pred": 167.8
+      },
+      {
+        "time": "05-01 17:30",
+        "actual": 163.0,
+        "twin_pred": 177.9,
+        "static_pred": 177.9
+      },
+      {
+        "time": "05-01 17:45",
+        "actual": 171.0,
+        "twin_pred": 187.8,
+        "static_pred": 187.8
+      },
+      {
+        "time": "05-01 18:00",
+        "actual": 179.0,
+        "twin_pred": 198.9,
+        "static_pred": 204.2
+      },
+      {
+        "time": "05-01 18:15",
+        "actual": 187.0,
+        "twin_pred": 192.1,
+        "static_pred": 197.6
+      },
+      {
+        "time": "05-01 18:30",
+        "actual": 195.0,
+        "twin_pred": 185.3,
+        "static_pred": 191.0
+      },
+      {
+        "time": "05-01 18:45",
+        "actual": 203.0,
+        "twin_pred": 178.6,
+        "static_pred": 184.4
+      },
+      {
+        "time": "05-01 19:00",
+        "actual": 115.0,
+        "twin_pred": 157.6,
+        "static_pred": 177.9
+      },
+      {
+        "time": "05-01 19:15",
+        "actual": 123.0,
+        "twin_pred": 150.5,
+        "static_pred": 171.4
+      },
+      {
+        "time": "05-01 19:30",
+        "actual": 131.0,
+        "twin_pred": 143.2,
+        "static_pred": 165.0
+      },
+      {
+        "time": "05-01 19:45",
+        "actual": 139.0,
+        "twin_pred": 137.0,
+        "static_pred": 158.5
+      },
+      {
+        "time": "05-01 20:00",
+        "actual": 147.0,
+        "twin_pred": 155.9,
+        "static_pred": 187.1
+      },
+      {
+        "time": "05-01 20:15",
+        "actual": 155.0,
+        "twin_pred": 160.4,
+        "static_pred": 192.7
+      },
+      {
+        "time": "05-01 20:30",
+        "actual": 163.0,
+        "twin_pred": 169.4,
+        "static_pred": 203.1
+      },
+      {
+        "time": "05-01 20:45",
+        "actual": 171.0,
+        "twin_pred": 178.7,
+        "static_pred": 213.4
+      },
+      {
+        "time": "05-01 21:00",
+        "actual": 179.0,
+        "twin_pred": 184.0,
+        "static_pred": 226.1
+      },
+      {
+        "time": "05-01 21:15",
+        "actual": 187.0,
+        "twin_pred": 175.7,
+        "static_pred": 219.5
+      },
+      {
+        "time": "05-01 21:30",
+        "actual": 195.0,
+        "twin_pred": 167.4,
+        "static_pred": 213.0
+      },
+      {
+        "time": "05-01 21:45",
+        "actual": 203.0,
+        "twin_pred": 159.1,
+        "static_pred": 206.4
+      }
+    ],
+    "hourly_telemetry": [
+      {
+        "timestamp": "2024-05-01 16:00",
+        "kg_regime": "OtherMed_Active",
+        "start_glucose": 115.0,
+        "predicted": 162.8,
+        "actual": 147.0,
+        "residual": -15.8,
+        "kg_bias": 0.0
+      },
+      {
+        "timestamp": "2024-05-01 17:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 147.0,
+        "predicted": 198.9,
+        "actual": 179.0,
+        "residual": -19.9,
+        "kg_bias": 0.0
+      },
+      {
+        "timestamp": "2024-05-01 18:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 179.0,
+        "predicted": 157.6,
+        "actual": 115.0,
+        "residual": -42.6,
+        "kg_bias": 0.0
+      },
+      {
+        "timestamp": "2024-05-01 19:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 115.0,
+        "predicted": 155.9,
+        "actual": 147.0,
+        "residual": -8.9,
+        "kg_bias": -1.0
+      },
+      {
+        "timestamp": "2024-05-01 20:00",
+        "kg_regime": "Fasting_Latent",
+        "start_glucose": 147.0,
+        "predicted": 184.0,
+        "actual": 179.0,
+        "residual": -5.0,
+        "kg_bias": -1.48
+      }
+    ],
+    "kg_calibration_events_count": 9,
+    "kg_primary_factor_counts": {
+      "Activity_Glucose_Uptake_Drop": 8,
+      "Unexplained_Latent_Factor_Spike": 1
+    },
+    "representative_kg_diagnoses": [
+      {
+        "timestamp": "2024-05-01 16:00",
+        "predicted_mg_dl": 162.8,
+        "actual_mg_dl": 147.0,
+        "residual_mg_dl": -15.8,
+        "kg_regime": "OtherMed_Active",
+        "has_logged_causal_context": true,
+        "primary_factor": "Activity_Glucose_Uptake_Drop",
+        "explanation": "Enhanced skeletal-muscle glucose clearance following elevated physical activity.",
+        "sample_weight_assigned": 1.3
+      },
+      {
+        "timestamp": "2024-05-01 17:45",
+        "predicted_mg_dl": 178.6,
+        "actual_mg_dl": 203.0,
+        "residual_mg_dl": 24.4,
+        "kg_regime": "Fasting_Latent",
+        "has_logged_causal_context": false,
+        "primary_factor": "Unexplained_Latent_Factor_Spike",
+        "explanation": "No logged meal/rebound in PHKG -> likely circadian dawn/cortisol/stress or unlogged snack.",
+        "sample_weight_assigned": 0.55
+      }
+    ]
+  },
+  "live_next_60m_forecast": [
+    {
+      "minutes": 0,
+      "glucose": 203.0
+    },
+    {
+      "minutes": 15,
+      "glucose": 179.3
+    },
+    {
+      "minutes": 30,
+      "glucose": 164.2
+    },
+    {
+      "minutes": 45,
+      "glucose": 156.0
+    },
+    {
+      "minutes": 60,
+      "glucose": 153.0
+    }
+  ],
+  "trend_mg_dl_per_15m": 8.0
+}

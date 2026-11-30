@@ -14,6 +14,8 @@ import {
   Scan,
   ShieldAlert,
   Sparkles,
+  Thermometer,
+  Wind,
   ZoomIn,
 } from 'lucide-react';
 
@@ -46,6 +48,7 @@ const ANATOMY_COORDS = {
     organs: {
       brain: { x: 50.0, y: 8.8 },
       heart: { x: 52.5, y: 31.2 },
+      lungs: { x: 43.2, y: 30.0 },
       liver: { x: 45.2, y: 38.8 },
       pancreas: { x: 51.0, y: 42.6 },
       kidneys: { x: 45.0, y: 46.2 },
@@ -59,6 +62,7 @@ const ANATOMY_COORDS = {
     organs: {
       brain: { x: 50.0, y: 9.8 },
       heart: { x: 52.8, y: 39.2 },
+      lungs: { x: 42.2, y: 37.5 },
       liver: { x: 44.2, y: 47.8 },
       pancreas: { x: 50.5, y: 54.0 },
       kidneys: { x: 43.2, y: 55.2 },
@@ -68,11 +72,12 @@ const ANATOMY_COORDS = {
   },
 };
 
-const ORGAN_ORDER = ['brain', 'heart', 'liver', 'pancreas', 'kidneys', 'gi', 'muscle'];
+const ORGAN_ORDER = ['brain', 'heart', 'lungs', 'liver', 'pancreas', 'kidneys', 'gi', 'muscle'];
 
 const ORGAN_SHORT = {
   brain: 'Brain / CNS',
   heart: 'Heart & Vascular',
+  lungs: 'Lungs / SpO₂',
   liver: 'Liver',
   pancreas: 'Pancreas',
   kidneys: 'Kidneys',
@@ -100,6 +105,42 @@ export default function VirtualPatientModel({
   const { organs, glycemic_pulse: pulse, phenotype, health_score: score } = virtualPatient;
   const isFemale = String(phenotype?.sex || '').toUpperCase().startsWith('F');
   const rig = isFemale ? ANATOMY_COORDS.female : ANATOMY_COORDS.male;
+
+  // Core vitals (Body Temperature & Oxygen Saturation SpO2) with safe fallback
+  const rawTempC = Number(virtualPatient.vitals?.body_temp_c ?? profile?.Body_Temperature_C ?? 36.8);
+  const bodyTempC = Number.isFinite(rawTempC) ? rawTempC : 36.8;
+  const bodyTempF = Number(virtualPatient.vitals?.body_temp_f ?? (bodyTempC * 9) / 5 + 32);
+  const tempStatus =
+    virtualPatient.vitals?.body_temp_status ||
+    (bodyTempC >= 38.0 || bodyTempC < 35.5
+      ? 'critical'
+      : bodyTempC >= 37.3 || bodyTempC < 36.1
+      ? 'warning'
+      : 'healthy');
+  const tempLabel =
+    virtualPatient.vitals?.body_temp_label ||
+    (bodyTempC >= 38.0
+      ? 'Fever'
+      : bodyTempC < 35.5
+      ? 'Hypothermia'
+      : bodyTempC >= 37.3
+      ? 'Low-Grade'
+      : bodyTempC < 36.1
+      ? 'Cool'
+      : 'Afebrile');
+
+  const rawSpo2 = Number(virtualPatient.vitals?.spo2_pct ?? profile?.SpO2_pct ?? 98.0);
+  const spo2Pct = Number.isFinite(rawSpo2) ? rawSpo2 : 98.0;
+  const spo2Status =
+    virtualPatient.vitals?.spo2_status ||
+    (spo2Pct < 92 ? 'critical' : spo2Pct < 95 ? 'warning' : 'healthy');
+  const spo2Label =
+    virtualPatient.vitals?.spo2_label ||
+    (spo2Pct < 92 ? 'Hypoxemia' : spo2Pct < 95 ? 'Borderline' : 'Normal');
+
+  const tempStyle = STATUS_STYLE[tempStatus] || STATUS_STYLE.healthy;
+  const spo2Style = STATUS_STYLE[spo2Status] || STATUS_STYLE.healthy;
+  const availableOrgans = ORGAN_ORDER.filter((k) => Boolean(organs[k]));
 
   // Live simulation override when What-If sliders are active
   const displayGlucose = simulationPreview?.simulatedPeak ?? pulse.current_glucose;
@@ -146,8 +187,8 @@ export default function VirtualPatientModel({
   }
 
   // Count critical & warning organ systems for top summary
-  const criticalCount = ORGAN_ORDER.filter((k) => organs[k]?.status === 'critical').length;
-  const warningCount = ORGAN_ORDER.filter((k) => organs[k]?.status === 'warning').length;
+  const criticalCount = availableOrgans.filter((k) => organs[k]?.status === 'critical').length;
+  const warningCount = availableOrgans.filter((k) => organs[k]?.status === 'warning').length;
 
   return (
     <div className="bg-[#020817] text-slate-100 rounded-2xl border border-cyan-500/25 shadow-2xl overflow-hidden">
@@ -372,9 +413,10 @@ export default function VirtualPatientModel({
             </button>
 
             {/* Precision Clickable Anatomical Organ Hotspots */}
-            {ORGAN_ORDER.map((key) => {
+            {availableOrgans.map((key) => {
               const coord = rig.organs[key];
               const org = organs[key];
+              if (!coord || !org) return null;
               const st = STATUS_STYLE[org.status] || STATUS_STYLE.healthy;
               const isSelected = selectedOrgan === key;
               return (
@@ -425,34 +467,99 @@ export default function VirtualPatientModel({
           {/* FLOATING GLASSMORPHIC BIOMEDICAL HUD OVERLAYS (Reference Image Style!) */}
           {showHud && !zoomToOrgan && (
             <>
-              {/* Top-Left HUD: Live Cardiac & ECG Telemetry */}
-              <div className="hidden sm:block absolute top-4 left-4 z-20 w-44 p-3 rounded-xl bg-slate-950/70 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_24px_rgba(6,182,212,0.12)]">
-                <div className="flex items-center justify-between text-[10px] font-mono uppercase text-cyan-300 mb-1">
-                  <span className="inline-flex items-center gap-1">
-                    <HeartPulse className="w-3 h-3 text-rose-400" /> Cardio HUD
-                  </span>
-                  <span className="text-[9px] text-slate-400">LOINC</span>
+              {/* Top-Left HUD Stack: Cardiac/ECG + Core Vitals (Body Temp & SpO2) */}
+              <div className="hidden sm:flex flex-col gap-2.5 absolute top-4 left-4 z-20 w-48">
+                {/* Live Cardiac & ECG Telemetry */}
+                <div className="p-3 rounded-xl bg-slate-950/70 backdrop-blur-md border border-cyan-500/30 shadow-[0_0_24px_rgba(6,182,212,0.12)]">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase text-cyan-300 mb-1">
+                    <span className="inline-flex items-center gap-1">
+                      <HeartPulse className="w-3 h-3 text-rose-400" /> Cardio HUD
+                    </span>
+                    <span className="text-[9px] text-slate-400">LOINC</span>
+                  </div>
+                  <svg viewBox="0 0 120 26" className="w-full h-6 my-1">
+                    <path
+                      d="M0 14 L22 14 L28 14 L33 5 L39 23 L45 2 L51 19 L56 14 L78 14 L84 8 L90 14 L120 14"
+                      fill="none"
+                      stroke={organs.heart.status === 'critical' ? '#fb7185' : '#22d3ee'}
+                      strokeWidth="1.6"
+                      className="animate-ecg"
+                    />
+                  </svg>
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-xs font-mono font-bold text-white">{organs.heart.metric_value}</span>
+                    <span
+                      className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded"
+                      style={{
+                        color: STATUS_STYLE[organs.heart.status].color,
+                        backgroundColor: `${STATUS_STYLE[organs.heart.status].color}20`,
+                      }}
+                    >
+                      {STATUS_STYLE[organs.heart.status].label}
+                    </span>
+                  </div>
                 </div>
-                <svg viewBox="0 0 120 26" className="w-full h-6 my-1">
-                  <path
-                    d="M0 14 L22 14 L28 14 L33 5 L39 23 L45 2 L51 19 L56 14 L78 14 L84 8 L90 14 L120 14"
-                    fill="none"
-                    stroke={organs.heart.status === 'critical' ? '#fb7185' : '#22d3ee'}
-                    strokeWidth="1.6"
-                    className="animate-ecg"
-                  />
-                </svg>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-mono font-bold text-white">{organs.heart.metric_value}</span>
-                  <span
-                    className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded"
-                    style={{
-                      color: STATUS_STYLE[organs.heart.status].color,
-                      backgroundColor: `${STATUS_STYLE[organs.heart.status].color}20`,
-                    }}
-                  >
-                    {STATUS_STYLE[organs.heart.status].label}
-                  </span>
+
+                {/* Thermal & SpO2 Oximetry Telemetry */}
+                <div className="p-3 rounded-xl bg-slate-950/70 backdrop-blur-md border border-cyan-500/25 shadow-[0_0_24px_rgba(6,182,212,0.1)] space-y-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase text-cyan-300">
+                    <span className="inline-flex items-center gap-1">
+                      <Thermometer className="w-3 h-3 text-amber-300" /> Vitals HUD
+                    </span>
+                    <span className="text-[9px] text-slate-400">TEMP · SpO₂</span>
+                  </div>
+
+                  {/* Body Temperature */}
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div>
+                      <div className="text-[9px] font-mono uppercase text-slate-400">Body Temp</div>
+                      <div className="text-xs font-mono font-bold text-white leading-tight">
+                        {bodyTempC.toFixed(1)}°C{' '}
+                        <span className="text-[10px] font-normal text-slate-400">({bodyTempF.toFixed(1)}°F)</span>
+                      </div>
+                    </div>
+                    <span
+                      className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded shrink-0"
+                      style={{
+                        color: tempStyle.color,
+                        backgroundColor: `${tempStyle.color}20`,
+                      }}
+                    >
+                      {tempLabel}
+                    </span>
+                  </div>
+
+                  {/* Oxygen Saturation (SpO2) */}
+                  <div className="pt-1.5 border-t border-cyan-500/15">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[9px] font-mono uppercase text-slate-400 inline-flex items-center gap-1">
+                        <Wind className="w-2.5 h-2.5 text-cyan-400" /> SpO₂ Level
+                      </span>
+                      <span
+                        className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded"
+                        style={{
+                          color: spo2Style.color,
+                          backgroundColor: `${spo2Style.color}20`,
+                        }}
+                      >
+                        {spo2Label}
+                      </span>
+                    </div>
+                    <div className="flex items-baseline justify-between mt-0.5">
+                      <span className="text-sm font-mono font-bold text-white">{spo2Pct.toFixed(1)}%</span>
+                      <span className="text-[9px] font-mono text-slate-400">LOINC 59408-5</span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-slate-800/90 mt-1 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${Math.max(0, Math.min(100, spo2Pct))}%`,
+                          backgroundColor: spo2Status === 'healthy' ? '#22d3ee' : spo2Style.color,
+                          boxShadow: `0 0 8px ${spo2Style.glow}`,
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -572,7 +679,7 @@ export default function VirtualPatientModel({
           <div>
             <div className="flex items-center justify-between mb-3">
               <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 font-semibold">
-                Anatomical System Selector (7 Organs)
+                Anatomical System Selector ({availableOrgans.length} Organs)
               </div>
               <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${auraBadge}`}>
                 {auraLabel}
@@ -581,7 +688,7 @@ export default function VirtualPatientModel({
 
             {/* Interactive Organ Grid Selector */}
             <div className="grid grid-cols-2 gap-1.5 mb-4">
-              {ORGAN_ORDER.map((key) => {
+              {availableOrgans.map((key) => {
                 const org = organs[key];
                 const st = STATUS_STYLE[org.status] || STATUS_STYLE.healthy;
                 const active = selectedOrgan === key;
@@ -644,6 +751,61 @@ export default function VirtualPatientModel({
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* Core Biometric Vitals: Body Temperature & Oxygen Saturation (SpO2) */}
+            <div className="grid grid-cols-2 gap-2 mb-2">
+              <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div className="flex items-center justify-between gap-1">
+                  <div className="text-[9px] font-mono uppercase text-slate-400 flex items-center gap-1">
+                    <Thermometer className="w-3 h-3 text-amber-400" /> Body Temp
+                  </div>
+                  <span
+                    className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded"
+                    style={{
+                      color: tempStyle.color,
+                      backgroundColor: `${tempStyle.color}20`,
+                    }}
+                  >
+                    {tempLabel}
+                  </span>
+                </div>
+                <div className="text-sm font-bold font-mono text-white mt-1">
+                  {bodyTempC.toFixed(1)} °C{' '}
+                  <span className="text-[11px] font-normal text-slate-400">/ {bodyTempF.toFixed(1)} °F</span>
+                </div>
+                <div className="text-[10px] text-slate-400 mt-0.5">LOINC 8310-5 · Core Thermal</div>
+              </div>
+
+              <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div className="flex items-center justify-between gap-1">
+                  <div className="text-[9px] font-mono uppercase text-slate-400 flex items-center gap-1">
+                    <Wind className="w-3 h-3 text-cyan-400" /> Oxygen (SpO₂)
+                  </div>
+                  <span
+                    className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded"
+                    style={{
+                      color: spo2Style.color,
+                      backgroundColor: `${spo2Style.color}20`,
+                    }}
+                  >
+                    {spo2Label}
+                  </span>
+                </div>
+                <div className="text-sm font-bold font-mono text-cyan-300 mt-1">
+                  {spo2Pct.toFixed(1)}%
+                  <span className="text-[10px] font-normal text-slate-400 ml-1.5">Pulse Ox</span>
+                </div>
+                <div className="w-full h-1 rounded-full bg-slate-800 mt-1.5 overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{
+                      width: `${Math.max(0, Math.min(100, spo2Pct))}%`,
+                      backgroundColor: spo2Status === 'healthy' ? '#22d3ee' : spo2Style.color,
+                    }}
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Live Glycemic Pulse Mini-Metrics (synced with Arm CGM ON/OFF toggle) */}

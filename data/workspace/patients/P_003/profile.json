@@ -17,6 +17,8 @@
   "ALT_U_L": 24.0,
   "Systolic_BP_mmHg": 148.0,
   "Diastolic_BP_mmHg": 86.0,
+  "Body_Temperature_C": 37.1,
+  "SpO2_pct": 98.0,
   "LDL_Cholesterol_mg_dL": 105.0,
   "Triglycerides_mg_dL": 172.0,
   "Comorbidities": "CKD_Stage_4; Hypertension",

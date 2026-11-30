@@ -17,6 +17,8 @@
   "ALT_U_L": 25.0,
   "Systolic_BP_mmHg": 118.0,
   "Diastolic_BP_mmHg": 76.0,
+  "Body_Temperature_C": 36.8,
+  "SpO2_pct": 98.0,
   "LDL_Cholesterol_mg_dL": 116.0,
   "Triglycerides_mg_dL": 154.0,
   "Comorbidities": "PCOS",

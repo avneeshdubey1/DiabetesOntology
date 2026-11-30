@@ -8,6 +8,19 @@
     "body_type": "overweight",
     "insulin_sensitivity": "High"
   },
+  "vitals": {
+    "body_temp_c": 36.3,
+    "body_temp_f": 97.3,
+    "body_temp_status": "healthy",
+    "body_temp_label": "Afebrile",
+    "body_temp_loinc": "8310-5",
+    "spo2_pct": 98.0,
+    "spo2_status": "healthy",
+    "spo2_label": "Normal",
+    "spo2_loinc": "59408-5",
+    "bp_systolic": 122,
+    "bp_diastolic": 78
+  },
   "glycemic_pulse": {
     "current_glucose": 90.0,
     "predicted_60m": 83.0,
@@ -35,6 +48,17 @@
       "metric_value": "122/78 mmHg",
       "notes": [
         "BP 122/78 mmHg | LDL 98 mg/dL"
+      ]
+    },
+    "lungs": {
+      "name": "Lungs & Oxygenation (SpO\u2082)",
+      "status": "healthy",
+      "metric_label": "SpO\u2082 / Body Temp",
+      "metric_value": "98.0% \u00b7 36.3\u00b0C",
+      "notes": [
+        "Oxygen Saturation (SpO\u2082): 98.0% (Normal \u00b7 LOINC 59408-5)",
+        "Core Body Temperature: 36.3\u00b0C / 97.3\u00b0F (Afebrile \u00b7 LOINC 8310-5)",
+        "Lower basal thermogenesis consistent with hypothyroidism"
       ]
     },
     "pancreas": {

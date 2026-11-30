@@ -17,6 +17,8 @@
   "ALT_U_L": 22.0,
   "Systolic_BP_mmHg": 138.0,
   "Diastolic_BP_mmHg": 80.0,
+  "Body_Temperature_C": 36.5,
+  "SpO2_pct": 96.0,
   "LDL_Cholesterol_mg_dL": 92.0,
   "Triglycerides_mg_dL": 138.0,
   "Comorbidities": "Coronary_Artery_Disease; Hypertension",

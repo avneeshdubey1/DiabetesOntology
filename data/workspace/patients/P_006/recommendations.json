@@ -1,0 +1,371 @@
+{
+  "patient_id": "P_006",
+  "summary": {
+    "current_tir_pct": 99.8,
+    "projected_tir_pct": 96.0,
+    "projected_tir_gain_pct": -3.8,
+    "urgent_med_alerts": 0,
+    "active_safety_shields": [],
+    "top_priorities": [
+      {
+        "pillar": "Physical Activity",
+        "urgency": "medium",
+        "headline": "Add +751 steps/day (target 10,000) + 18-min post-lunch walk"
+      }
+    ]
+  },
+  "nutrition": {
+    "daily_targets": {
+      "calories_kcal": 1700,
+      "carbs_g_min": 140,
+      "carbs_g_max": 185,
+      "carbs_per_meal_max_g": 55,
+      "fiber_g_min": 30,
+      "fiber_per_meal_min_g": 8,
+      "protein_g_min": 67,
+      "protein_g_max": 84,
+      "protein_note": "Lean protein (1.0\u20131.25 g/kg) slows gastric emptying, preserves muscle GLUT4 mass, and blunts glucose spikes.",
+      "healthy_fat_g_max": 57,
+      "preferred_gi": "Low-to-Moderate GI (<60)",
+      "carb_cap_reason": "Balanced \u226455g/meal glycemic budget keeping every meal safely below SWRL Rule 3A (75g limit)."
+    },
+    "meal_plan_by_session": [
+      {
+        "code": "B",
+        "session": "Breakfast",
+        "logged_count": 14,
+        "actual_avg_carbs_g": 39.0,
+        "target_carbs_g": 46,
+        "actual_avg_fiber_g": 9.7,
+        "target_fiber_g": 8,
+        "status": "on_target",
+        "action_tip": "Well aligned with target (\u226446g carbs). Keep pairing with lean protein & low-GI fiber.",
+        "suggested_plate": "Vegetable moong-dal chilla / besan omelette + flaxseed chutney (Low GI)"
+      },
+      {
+        "code": "L",
+        "session": "Lunch",
+        "logged_count": 14,
+        "actual_avg_carbs_g": 56.5,
+        "target_carbs_g": 55,
+        "actual_avg_fiber_g": 14.8,
+        "target_fiber_g": 8,
+        "status": "on_target",
+        "action_tip": "Well aligned with target (\u226455g carbs). Keep pairing with lean protein & low-GI fiber.",
+        "suggested_plate": "1 cup quinoa or barley + grilled chicken/tofu + roasted broccoli & olive-oil salad"
+      },
+      {
+        "code": "E",
+        "session": "Evening Snack",
+        "logged_count": 14,
+        "actual_avg_carbs_g": 15.5,
+        "target_carbs_g": 22,
+        "actual_avg_fiber_g": 4.9,
+        "target_fiber_g": 5,
+        "status": "on_target",
+        "action_tip": "Well aligned with target (\u226422g carbs). Keep pairing with lean protein & low-GI fiber.",
+        "suggested_plate": "Roasted chana (chickpeas) + sliced cucumber with lemon & black pepper"
+      },
+      {
+        "code": "D",
+        "session": "Dinner",
+        "logged_count": 14,
+        "actual_avg_carbs_g": 46.3,
+        "target_carbs_g": 52,
+        "actual_avg_fiber_g": 14.3,
+        "target_fiber_g": 8,
+        "status": "on_target",
+        "action_tip": "Well aligned with target (\u226452g carbs). Keep pairing with lean protein & low-GI fiber.",
+        "suggested_plate": "Clear vegetable-lentil soup + grilled fish or paneer/tofu tikka + saut\u00e9ed zucchini & greens"
+      }
+    ],
+    "smart_swaps": [
+      {
+        "replace": "White rice, maida flatbreads, sugary breakfast cereals (High GI)",
+        "with_item": "Barley, quinoa, steel-cut oats, or multigrain roti + lentils (Low GI)",
+        "benefit": "Flattens 60-min postprandial glucose peak by ~18\u201330 mg/dL & adds soluble fiber"
+      },
+      {
+        "replace": "Fruit juices, sweetened tea/coffee, soda",
+        "with_item": "Infused lemon-mint water, unsweetened green tea, or whole berries/apple",
+        "benefit": "Eliminates rapid liquid-sugar spikes without triggering SWRL Rule 3B"
+      },
+      {
+        "replace": "Creamy dairy gravies & sweetened yogurt",
+        "with_item": "Unsweetened soy/oat-based bowls or olive-oil herb dressings",
+        "benefit": "Lactose-safe & lower saturated fat for cardiovascular/lipid protection"
+      },
+      {
+        "replace": "Fried snacks, chips, packaged biscuits",
+        "with_item": "Roasted chickpeas (chana), cucumber-hummus, or pumpkin seeds",
+        "benefit": "High-fiber, low-sodium crunch that stabilizes afternoon glycemia"
+      }
+    ],
+    "foods_to_prioritize": [
+      {
+        "name": "Non-starchy greens (broccoli, cauliflower, zucchini, green beans, cucumber)",
+        "reason": "Virtually zero glycemic load + high prebiotic fiber",
+        "tags": []
+      },
+      {
+        "name": "Low-GI legumes (moong dal, chickpeas, lentils) in portioned \u00bd-cup servings",
+        "reason": "Slow-release carbs + resistant starch",
+        "tags": []
+      },
+      {
+        "name": "Omega-3 rich fish (salmon, mackerel) or extra-virgin olive oil & flax/chia seeds",
+        "reason": "Improves insulin sensitivity, NAFLD liver fat, and triglycerides",
+        "tags": []
+      },
+      {
+        "name": "Low-GI berries, apples, pears (whole fruit with skin)",
+        "reason": "Antioxidants + pectin fiber without sharp glucose spikes",
+        "tags": []
+      },
+      {
+        "name": "Unsalted almonds, walnuts & pistachios",
+        "reason": "Healthy monounsaturated fats blunt meal glycemic excursion",
+        "tags": [
+          "nuts"
+        ]
+      },
+      {
+        "name": "Plain unsweetened Greek yogurt / probiotic curd",
+        "reason": "High protein + gut microbiome glycemic support",
+        "tags": [
+          "dairy"
+        ]
+      }
+    ],
+    "foods_to_avoid": [
+      {
+        "name": "Any single meal exceeding 55g carbs (Hard SWRL Rule 3A limit: 75g)",
+        "reason": "Triggers postprandial hyperglycemia (>180 mg/dL)"
+      },
+      {
+        "name": "Refined High-GI carbs paired with <8g fiber (white bread, pastries, sugary drinks)",
+        "reason": "Flagged by SWRL Rule 3B (Low_Fiber_Risk_Meal)"
+      }
+    ]
+  },
+  "physical_activity": {
+    "current_daily_steps": 9249,
+    "target_daily_steps": 10000,
+    "step_delta": 751,
+    "weekly_aerobic_minutes": 150,
+    "strength_sessions_per_week": 3,
+    "intensity_level": "Moderate-to-Brisk (50\u201370% max HR)",
+    "post_meal_walk": {
+      "trigger_session": "Lunch",
+      "start_after_minutes": 15,
+      "duration_minutes": 18,
+      "target_steps": 1800,
+      "estimated_peak_drop_mg_dl": 21
+    },
+    "exercise_types": [
+      {
+        "name": "Post-Meal GLUT4 Walk (18 min after Lunch)",
+        "frequency": "Daily (1\u20132x after largest meals)",
+        "benefit": "Activates non-insulin muscle glucose uptake, cutting post-meal peak by ~21 mg/dL"
+      },
+      {
+        "name": "Resistance / Strength Training (bands, light weights, bodyweight squats)",
+        "frequency": "3x / week (non-consecutive days)",
+        "benefit": "Increases skeletal muscle glycogen storage and raises 24\u201348h insulin sensitivity"
+      },
+      {
+        "name": "Brisk Aerobic Walking / Cycling",
+        "frequency": "150 min / week total",
+        "benefit": "Lowers HbA1c by ~0.5\u20130.7%, reduces systolic BP and visceral/hepatic fat"
+      },
+      {
+        "name": "Mobility, Balance & Core Flexibility (Tai Chi / gentle yoga)",
+        "frequency": "2\u20133x / week (10\u201315 min)",
+        "benefit": "Improves autonomic tone, balance, and joint range (essential for long-term adherence)"
+      }
+    ],
+    "safety_guardrails": [
+      "Break up prolonged sitting every 30\u201345 minutes with 2\u20133 minutes of light walking or calf raises."
+    ]
+  },
+  "medication": {
+    "urgent_actions": [],
+    "caution_adjustments": [],
+    "cross_disease_interactions": [],
+    "active_regimen_guidance": [
+      {
+        "drug": "Metformin (500mg)",
+        "rxnorm": "6809",
+        "category": "Antidiabetic (Biguanide)",
+        "timing_tip": "Take WITH meals (or switch to extended-release) to minimize GI upset; check Vitamin B12 annually."
+      },
+      {
+        "drug": "Vildagliptin (Vilda 50mg)",
+        "rxnorm": "596554",
+        "category": "Antidiabetic (DPP-4 Inhibitor)",
+        "timing_tip": "Can be taken with or without food at consistent morning/evening intervals."
+      },
+      {
+        "drug": "Levothyroxine",
+        "rxnorm": "10582",
+        "category": "Endocrine (Thyroid)",
+        "timing_tip": "Take on an empty stomach with plain water 30\u201360 min before breakfast; separate from calcium/iron by 4h."
+      }
+    ],
+    "clinical_disclaimer": "Generated from Pellet OWL 2 SWRL clinical safety rules and patient labs. Always confirm medication changes or dose adjustments with the prescribing physician."
+  },
+  "sleep_and_stress": {
+    "current_sleep_h": 7.4,
+    "target_sleep_range": "7.0\u20138.0 hours",
+    "dawn_rise_mg_dl": 13.3,
+    "nocturnal_hypo_count": 0,
+    "status": "healthy",
+    "recommendations": [
+      "Maintain your healthy 7.4h sleep duration with consistent bed/wake times (\u00b130 min) to stabilize circadian insulin sensitivity.",
+      "Stress & Cortisol Down-Regulation: Practice 5\u201310 minutes of slow diaphragmatic breathing (4s inhale / 6s exhale) in the evening to blunt sympathetic cortisol glucose release."
+    ]
+  },
+  "hydration_and_monitoring": {
+    "hydration": {
+      "target": "2.1 L/day",
+      "fluid_restricted": false,
+      "guidance": "Steady plain-water hydration supports renal glucose clearance and prevents dehydration-driven blood glucose concentration."
+    },
+    "vitals_targets": [
+      {
+        "metric": "Blood Pressure",
+        "current": "122/78 mmHg",
+        "target": "<130/80 mmHg",
+        "status": "healthy",
+        "tip": "Maintain balanced sodium & regular aerobic activity"
+      },
+      {
+        "metric": "Oxygen Saturation (SpO\u2082)",
+        "current": "98.0%",
+        "target": "\u226595% (alert if <92%)",
+        "status": "healthy",
+        "tip": "Healthy cardiopulmonary oxygenation; recheck if respiratory symptoms occur"
+      },
+      {
+        "metric": "Body Temperature & Sick-Day Rule",
+        "current": "36.3\u00b0C",
+        "target": "36.1\u201337.2\u00b0C",
+        "status": "healthy",
+        "tip": "Diabetes Sick-Day Protocol: if temp \u226538.0\u00b0C, monitor CGM every 2\u20133h, hydrate, check ketones if glucose >250 mg/dL, and hold Metformin/SGLT2i if vomiting."
+      },
+      {
+        "metric": "LDL Cholesterol & Triglycerides",
+        "current": "LDL 98 \u00b7 TG 128 mg/dL",
+        "target": "LDL <100 \u00b7 TG <150 mg/dL",
+        "status": "healthy",
+        "tip": "Pair statin adherence with omega-3 rich foods and lower refined carbs to drop triglycerides."
+      }
+    ],
+    "preventive_schedule": [
+      {
+        "item": "HbA1c Lab Check",
+        "cadence": "Every 6 months",
+        "priority": "routine",
+        "reason": "Current HbA1c 6.0% (CGM GMI 5.86%)"
+      },
+      {
+        "item": "Renal Panel (eGFR + Urine ACR)",
+        "cadence": "Annually",
+        "priority": "routine",
+        "reason": "Current eGFR 91 mL/min"
+      },
+      {
+        "item": "Hepatic Panel (ALT / AST)",
+        "cadence": "Annually",
+        "priority": "routine",
+        "reason": "Current ALT 21 U/L"
+      },
+      {
+        "item": "Dilated Retinal Eye Exam",
+        "cadence": "Annually",
+        "priority": "routine",
+        "reason": "Early diabetic retinopathy screening"
+      },
+      {
+        "item": "Comprehensive Monofilament Foot Exam",
+        "cadence": "Annually",
+        "priority": "routine",
+        "reason": "Preventive neurovascular check"
+      }
+    ]
+  },
+  "daily_routine": [
+    {
+      "window": "Morning (06:30 \u2013 09:30)",
+      "focus": "Dawn Stabilization & Protein-First Start",
+      "actions": [
+        "Check fasting CGM & morning vitals (BP / SpO\u2082 98% / Temp).",
+        "Breakfast \u226446g Low-GI carbs + \u22658g fiber + lean protein.",
+        "Take morning medications per schedule."
+      ]
+    },
+    {
+      "window": "Midday (12:30 \u2013 15:30)",
+      "focus": "Post-Lunch Peak Control",
+      "actions": [
+        "Lunch \u226455g carbs; eat vegetables & protein before starch (food-order trick cuts peaks ~20%).",
+        "Walk 18 min (1,800 steps) starting 15\u201320 min after lunch.",
+        "Hydrate steadily (aim for half your daily water target by 3 PM)."
+      ]
+    },
+    {
+      "window": "Evening (18:30 \u2013 21:00)",
+      "focus": "Lighter Dinner & GLUT4 Clearance",
+      "actions": [
+        "Dinner \u226452g carbs + \u22658g fiber, finished \u22653 hours before bedtime.",
+        "Take a relaxed 10\u201315 min post-dinner stroll to flatten overnight baseline glucose.",
+        "Avoid late-night refined snacks or alcohol on an empty stomach."
+      ]
+    },
+    {
+      "window": "Bedtime (21:30 \u2013 23:00)",
+      "focus": "Overnight Safety & Recovery",
+      "actions": [
+        "Review CGM trend arrow before sleep.",
+        "5-min slow breathing wind-down for 7\u20138h restorative sleep."
+      ]
+    }
+  ],
+  "daily_checklist": [
+    {
+      "id": "carb_cap",
+      "category": "food",
+      "label": "Keep every meal \u2264 55g carbs (Low-GI, vegetables/protein first)"
+    },
+    {
+      "id": "fiber_goal",
+      "category": "food",
+      "label": "Hit \u2265 30g daily dietary fiber (\u2265 8g at main meals)"
+    },
+    {
+      "id": "post_meal_walk",
+      "category": "activity",
+      "label": "Complete 18-min post-lunch walk (~1,800 steps)"
+    },
+    {
+      "id": "step_target",
+      "category": "activity",
+      "label": "Reach 10,000 daily steps (Moderate-to-Brisk)"
+    },
+    {
+      "id": "med_check",
+      "category": "medication",
+      "label": "Take prescribed medications on time & log with CGM"
+    },
+    {
+      "id": "hydration_vitals",
+      "category": "monitoring",
+      "label": "Hydration (2.1 L/day) + log BP, SpO\u2082 & Temp"
+    },
+    {
+      "id": "sleep_hygiene",
+      "category": "sleep",
+      "label": "Finish dinner \u22653h before bed & aim for 7\u20138h sleep"
+    }
+  ]
+}

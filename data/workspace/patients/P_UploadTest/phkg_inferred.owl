@@ -1,0 +1,1427 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://dikw-diabetes.org/patients/P_UploadTest/abox.owl"
+         xmlns="http://dikw-diabetes.org/patients/P_UploadTest/abox.owl#"
+         xmlns:tbox="http://dikw-diabetes.org/ontology/tbox.owl#">
+
+<owl:Ontology rdf:about="http://dikw-diabetes.org/patients/P_UploadTest/abox.owl">
+  <owl:imports rdf:resource="http://dikw-diabetes.org/ontology/reference.owl"/>
+</owl:Ontology>
+
+<owl:NamedIndividual rdf:about="#P_UploadTest">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Patient"/>
+  <tbox:hasCondition rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Cond_Type2_Diabetes"/>
+  <tbox:hasCondition rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Cond_CKD_Stage_4"/>
+  <tbox:hasAllergy rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Allergy_Lactose_Intolerant"/>
+  <tbox:tookDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Metformin_500mg"/>
+  <tbox:tookDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Vildagliptin_50mg"/>
+  <tbox:hasObservation rdf:resource="#Obs_0001"/>
+  <tbox:consumedMeal rdf:resource="#Meal_001"/>
+  <tbox:hasObservation rdf:resource="#Obs_0002"/>
+  <tbox:consumedMeal rdf:resource="#Meal_002"/>
+  <tbox:hasObservation rdf:resource="#Obs_0003"/>
+  <tbox:consumedMeal rdf:resource="#Meal_003"/>
+  <tbox:hasObservation rdf:resource="#Obs_0004"/>
+  <tbox:consumedMeal rdf:resource="#Meal_004"/>
+  <tbox:hasObservation rdf:resource="#Obs_0005"/>
+  <tbox:consumedMeal rdf:resource="#Meal_005"/>
+  <tbox:hasObservation rdf:resource="#Obs_0006"/>
+  <tbox:consumedMeal rdf:resource="#Meal_006"/>
+  <tbox:hasObservation rdf:resource="#Obs_0007"/>
+  <tbox:consumedMeal rdf:resource="#Meal_007"/>
+  <tbox:hadMedicationEvent rdf:resource="#MedEvent_0001"/>
+  <tbox:hadMedicationEvent rdf:resource="#MedEvent_0002"/>
+  <tbox:hasObservation rdf:resource="#Obs_0008"/>
+  <tbox:consumedMeal rdf:resource="#Meal_008"/>
+  <tbox:hasObservation rdf:resource="#Obs_0009"/>
+  <tbox:consumedMeal rdf:resource="#Meal_009"/>
+  <tbox:hasObservation rdf:resource="#Obs_0010"/>
+  <tbox:consumedMeal rdf:resource="#Meal_010"/>
+  <tbox:hasObservation rdf:resource="#Obs_0011"/>
+  <tbox:consumedMeal rdf:resource="#Meal_011"/>
+  <tbox:hasObservation rdf:resource="#Obs_0012"/>
+  <tbox:consumedMeal rdf:resource="#Meal_012"/>
+  <tbox:hasObservation rdf:resource="#Obs_0013"/>
+  <tbox:consumedMeal rdf:resource="#Meal_013"/>
+  <tbox:hasObservation rdf:resource="#Obs_0014"/>
+  <tbox:consumedMeal rdf:resource="#Meal_014"/>
+  <tbox:hasObservation rdf:resource="#Obs_0015"/>
+  <tbox:consumedMeal rdf:resource="#Meal_015"/>
+  <tbox:hasObservation rdf:resource="#Obs_0016"/>
+  <tbox:consumedMeal rdf:resource="#Meal_016"/>
+  <tbox:hasObservation rdf:resource="#Obs_0017"/>
+  <tbox:consumedMeal rdf:resource="#Meal_017"/>
+  <tbox:hasObservation rdf:resource="#Obs_0018"/>
+  <tbox:consumedMeal rdf:resource="#Meal_018"/>
+  <tbox:hasObservation rdf:resource="#Obs_0019"/>
+  <tbox:consumedMeal rdf:resource="#Meal_019"/>
+  <tbox:hasObservation rdf:resource="#Obs_0020"/>
+  <tbox:consumedMeal rdf:resource="#Meal_020"/>
+  <tbox:hasObservation rdf:resource="#Obs_0021"/>
+  <tbox:consumedMeal rdf:resource="#Meal_021"/>
+  <tbox:hasObservation rdf:resource="#Obs_0022"/>
+  <tbox:consumedMeal rdf:resource="#Meal_022"/>
+  <tbox:hasObservation rdf:resource="#Obs_0023"/>
+  <tbox:consumedMeal rdf:resource="#Meal_023"/>
+  <tbox:hasObservation rdf:resource="#Obs_0024"/>
+  <tbox:consumedMeal rdf:resource="#Meal_024"/>
+  <tbox:hasObservation rdf:resource="#Obs_0025"/>
+  <tbox:consumedMeal rdf:resource="#Meal_025"/>
+  <tbox:hadMedicationEvent rdf:resource="#MedEvent_0003"/>
+  <tbox:hasObservation rdf:resource="#Obs_0026"/>
+  <tbox:consumedMeal rdf:resource="#Meal_026"/>
+  <tbox:hasObservation rdf:resource="#Obs_0027"/>
+  <tbox:consumedMeal rdf:resource="#Meal_027"/>
+  <tbox:hasObservation rdf:resource="#Obs_0028"/>
+  <tbox:consumedMeal rdf:resource="#Meal_028"/>
+  <tbox:hasObservation rdf:resource="#Obs_0029"/>
+  <tbox:consumedMeal rdf:resource="#Meal_029"/>
+  <tbox:hasObservation rdf:resource="#Obs_0030"/>
+  <tbox:consumedMeal rdf:resource="#Meal_030"/>
+  <tbox:hasObservation rdf:resource="#Obs_0031"/>
+  <tbox:consumedMeal rdf:resource="#Meal_031"/>
+  <tbox:hasObservation rdf:resource="#Obs_0032"/>
+  <tbox:consumedMeal rdf:resource="#Meal_032"/>
+  <tbox:hasObservation rdf:resource="#Obs_0033"/>
+  <tbox:consumedMeal rdf:resource="#Meal_033"/>
+  <tbox:hasObservation rdf:resource="#Obs_0034"/>
+  <tbox:consumedMeal rdf:resource="#Meal_034"/>
+  <tbox:hasObservation rdf:resource="#Obs_0035"/>
+  <tbox:consumedMeal rdf:resource="#Meal_035"/>
+  <tbox:hasObservation rdf:resource="#Obs_0036"/>
+  <tbox:consumedMeal rdf:resource="#Meal_036"/>
+  <tbox:hasObservation rdf:resource="#Obs_0037"/>
+  <tbox:consumedMeal rdf:resource="#Meal_037"/>
+  <tbox:hasObservation rdf:resource="#Obs_0038"/>
+  <tbox:consumedMeal rdf:resource="#Meal_038"/>
+  <tbox:hasObservation rdf:resource="#Obs_0039"/>
+  <tbox:consumedMeal rdf:resource="#Meal_039"/>
+  <tbox:hasObservation rdf:resource="#Obs_0040"/>
+  <tbox:consumedMeal rdf:resource="#Meal_040"/>
+  <tbox:hasObservation rdf:resource="#Obs_0041"/>
+  <tbox:consumedMeal rdf:resource="#Meal_041"/>
+  <tbox:hasObservation rdf:resource="#Obs_0042"/>
+  <tbox:consumedMeal rdf:resource="#Meal_042"/>
+  <tbox:hasObservation rdf:resource="#Obs_0043"/>
+  <tbox:consumedMeal rdf:resource="#Meal_043"/>
+  <tbox:hasObservation rdf:resource="#Obs_0044"/>
+  <tbox:consumedMeal rdf:resource="#Meal_044"/>
+  <tbox:hasObservation rdf:resource="#Obs_0045"/>
+  <tbox:consumedMeal rdf:resource="#Meal_045"/>
+  <tbox:hasObservation rdf:resource="#Obs_0046"/>
+  <tbox:consumedMeal rdf:resource="#Meal_046"/>
+  <tbox:hasObservation rdf:resource="#Obs_0047"/>
+  <tbox:consumedMeal rdf:resource="#Meal_047"/>
+  <tbox:hasObservation rdf:resource="#Obs_0048"/>
+  <tbox:consumedMeal rdf:resource="#Meal_048"/>
+  <tbox:hasObservation rdf:resource="#Obs_0049"/>
+  <tbox:consumedMeal rdf:resource="#Meal_049"/>
+  <tbox:hasObservation rdf:resource="#Obs_0050"/>
+  <tbox:consumedMeal rdf:resource="#Meal_050"/>
+  <tbox:hasObservation rdf:resource="#Obs_0051"/>
+  <tbox:consumedMeal rdf:resource="#Meal_051"/>
+  <tbox:hasObservation rdf:resource="#Obs_0052"/>
+  <tbox:consumedMeal rdf:resource="#Meal_052"/>
+  <tbox:hasObservation rdf:resource="#Obs_0053"/>
+  <tbox:consumedMeal rdf:resource="#Meal_053"/>
+  <tbox:hasObservation rdf:resource="#Obs_0054"/>
+  <tbox:consumedMeal rdf:resource="#Meal_054"/>
+  <tbox:hasObservation rdf:resource="#Obs_0055"/>
+  <tbox:consumedMeal rdf:resource="#Meal_055"/>
+  <tbox:hasObservation rdf:resource="#Obs_0056"/>
+  <tbox:consumedMeal rdf:resource="#Meal_056"/>
+  <tbox:hasObservation rdf:resource="#Obs_0057"/>
+  <tbox:consumedMeal rdf:resource="#Meal_057"/>
+  <tbox:hasObservation rdf:resource="#Obs_0058"/>
+  <tbox:consumedMeal rdf:resource="#Meal_058"/>
+  <tbox:hasObservation rdf:resource="#Obs_0059"/>
+  <tbox:consumedMeal rdf:resource="#Meal_059"/>
+  <tbox:hasObservation rdf:resource="#Obs_0060"/>
+  <tbox:consumedMeal rdf:resource="#Meal_060"/>
+  <tbox:hasForbiddenFood rdf:resource="#Meal_007"/>
+  <tbox:hasForbiddenDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Metformin_500mg"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient P_UploadTest | DIKW Personal Health Knowledge Graph</rdfs:label>
+  <tbox:hasAgeYears rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">66.0</tbox:hasAgeYears>
+  <tbox:hasBMI rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">27.4</tbox:hasBMI>
+  <tbox:hasHbA1cValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.1</tbox:hasHbA1cValue>
+  <tbox:hasEGFRValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">26.0</tbox:hasEGFRValue>
+  <tbox:hasALTValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</tbox:hasALTValue>
+  <tbox:hasSleepHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.0</tbox:hasSleepHours>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0001">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">115.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_001">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T07:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0002">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">123.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_002">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T07:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0003">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">131.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_003">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T07:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0004">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">139.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_004">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T07:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T07:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0005">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">147.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_005">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T08:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0006">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">155.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_006">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T08:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0007">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">163.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">90.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_007">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#High_GI_Meal"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#High_Carb_Meal"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Low_Fiber_Risk_Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">86.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">580.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High_GI</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:B (Breakfast) | High_GI | 2024-05-01T08:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_0001">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Medication_Event"/>
+  <tbox:administeredDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Metformin_500mg"/>
+  <tbox:hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</tbox:hasAdminDoseMg>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_0002">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Medication_Event"/>
+  <tbox:administeredDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Vildagliptin_50mg"/>
+  <tbox:hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</tbox:hasAdminDoseMg>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0008">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_008">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T08:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T08:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0009">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">209.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_009">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T09:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0010">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">217.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_010">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T09:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0011">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">225.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_011">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T09:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0012">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">203.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_012">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T09:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T09:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0013">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">115.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_013">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T10:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0014">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">123.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_014">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T10:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0015">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">131.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_015">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T10:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0016">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">139.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_016">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T10:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T10:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0017">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">147.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_017">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T11:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0018">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">155.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_018">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T11:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0019">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">163.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_019">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T11:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0020">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_020">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T11:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T11:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0021">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">179.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_021">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T12:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0022">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">187.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_022">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T12:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0023">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">195.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_023">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T12:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0024">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">203.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_024">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T12:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T12:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0025">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">115.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_025">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">44.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">420.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low_GI</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:L (Lunch) | Low_GI | 2024-05-01T13:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedEvent_0003">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Medication_Event"/>
+  <tbox:administeredDrug rdf:resource="http://dikw-diabetes.org/ontology/reference.owl#Metformin_500mg"/>
+  <tbox:hasAdminDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</tbox:hasAdminDoseMg>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0026">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">123.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_026">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T13:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0027">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">131.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_027">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T13:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0028">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">139.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_028">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T13:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T13:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0029">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">147.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_029">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T14:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0030">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">155.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_030">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T14:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0031">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">163.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_031">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T14:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0032">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_032">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T14:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T14:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0033">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">179.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_033">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T15:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0034">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">187.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_034">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T15:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0035">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">195.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_035">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T15:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0036">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">203.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_036">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T15:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T15:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0037">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">115.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_037">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T16:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0038">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">123.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_038">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T16:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0039">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">131.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_039">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T16:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0040">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">139.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_040">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T16:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T16:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0041">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">147.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_041">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T17:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0042">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">155.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_042">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T17:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0043">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">163.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_043">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T17:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0044">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_044">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T17:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T17:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0045">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">179.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_045">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T18:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0046">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">187.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_046">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T18:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0047">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">195.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_047">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T18:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0048">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">203.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_048">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T18:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T18:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0049">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">115.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_049">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T19:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0050">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">123.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_050">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T19:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0051">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">131.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_051">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T19:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0052">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">139.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_052">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T19:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T19:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0053">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">147.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_053">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T20:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0054">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">155.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_054">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T20:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0055">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">163.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_055">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T20:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0056">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">171.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_056">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T20:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T20:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0057">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">179.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:00:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_057">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:00:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T21:00:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0058">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">187.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:15:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_058">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:15:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T21:15:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0059">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">195.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:30:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_059">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:30:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T21:30:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_0060">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Observation"/>
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hyperglycemic_Episode"/>
+  <tbox:hasGlucoseValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">203.0</tbox:hasGlucoseValue>
+  <tbox:hasStepCount15Min rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">110.0</tbox:hasStepCount15Min>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:45:00+05:30</tbox:hasTimestamp>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meal_060">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Meal"/>
+  <tbox:hasCarbsGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasCarbsGrams>
+  <tbox:hasProteinGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasProteinGrams>
+  <tbox:hasFatGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFatGrams>
+  <tbox:hasFiberGrams rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasFiberGrams>
+  <tbox:hasEnergyKcal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</tbox:hasEnergyKcal>
+  <tbox:hasMealSession rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasMealSession>
+  <tbox:hasGICategory rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nan</tbox:hasGICategory>
+  <tbox:hasTimestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024-05-01T21:45:00+05:30</tbox:hasTimestamp>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Session:nan (nan) | nan | 2024-05-01T21:45:00+05:30</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_1_Hyperglycemia"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_2_Hypoglycemia"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_3A_HighCarb_ForbiddenMeal"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_3B_LowFiber_CarbRisk"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_3C_Steroid_HighGI_Spike"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_4_Sulfonylurea_HypoGuardrail"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_5A_SevereRenal_eGFR_MetforminBlock"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_5B_CKD4_MetforminBlock"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_5C_ModerateRenal_MetforminCaution"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_6A_Hepatic_ALT_VildaBlock"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_6B_NAFLD_VildaCaution"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_7A_MaskedHypo_BetaBlocker"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_7B_Elderly_RelaxedTarget"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_8A_HeartFailure_TZDBlock"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_8B_Thiazide_Hyperglycemia"/>
+
+<owl:Thing rdf:about="http://dikw-diabetes.org/ontology/tbox.owl#Rule_9_SulfaAllergy_SUBlock"/>
+
+
+</rdf:RDF>

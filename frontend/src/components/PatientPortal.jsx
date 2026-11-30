@@ -16,7 +16,9 @@ import {
 import {
   Activity,
   AlertTriangle,
+  Bot,
   CheckCircle2,
+  ClipboardCheck,
   Download,
   HeartPulse,
   LogOut,
@@ -28,6 +30,8 @@ import {
   Utensils,
 } from 'lucide-react';
 import { api } from '../api';
+import ExplainabilityPanel from './ExplainabilityPanel';
+import RecommendationsPanel from './RecommendationsPanel';
 import UploadModal from './UploadModal';
 import VirtualPatientModel from './VirtualPatientModel';
 import WhatIfSimulator from './WhatIfSimulator';
@@ -41,6 +45,8 @@ export default function PatientPortal({ user, onLogout }) {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('twin');
   const [simPreview, setSimPreview] = useState(null);
+  const [whatIfMealId, setWhatIfMealId] = useState(null);
+  const [whatIfPreset, setWhatIfPreset] = useState(null);
 
   async function loadMyData() {
     setLoading(true);
@@ -146,6 +152,8 @@ export default function PatientPortal({ user, onLogout }) {
               <div className="flex flex-wrap gap-2">
                 {[
                   ['twin', 'My Virtual Patient & Forecast', Sparkles],
+                  ['recommendations', 'My Recommendations', ClipboardCheck],
+                  ['explain', 'Ask "Why?" (SPARQL Explain)', Bot],
                   ['whatif', 'Meal & Walk What-If Planner', Utensils],
                   ['trends', 'My Glucose & 24h Pattern', Activity],
                   ['care', 'Medications & Doctor Notes', Pill],
@@ -184,11 +192,11 @@ export default function PatientPortal({ user, onLogout }) {
 
                 {/* Next 60-Min Forecast + Plain-Language Personal Safety Guidance */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5">
-                    <div className="flex items-center justify-between mb-3">
+                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+                    <div className="flex items-center justify-between">
                       <div>
                         <div className="text-[10px] font-mono uppercase text-teal-700 font-semibold">
-                          Digital Twin Live Prediction
+                          Digital Twin Live Prediction (±RMSE Band)
                         </div>
                         <h3 className="text-sm font-bold text-slate-900">Your Next 60-Minute Glucose Forecast</h3>
                       </div>
@@ -196,21 +204,65 @@ export default function PatientPortal({ user, onLogout }) {
                         {dashboard.layer4b_twin.live_next_60m_forecast?.[4]?.glucose} mg/dL
                       </span>
                     </div>
+
+                    {/* Time-to-Threshold Proactive Alert */}
+                    {dashboard.layer4b_twin.threshold_alert && (
+                      <div
+                        className={`px-3 py-2 rounded-xl border text-xs flex items-start gap-2 ${
+                          dashboard.layer4b_twin.threshold_alert.severity === 'critical'
+                            ? 'bg-rose-50 border-rose-200 text-rose-900'
+                            : dashboard.layer4b_twin.threshold_alert.severity === 'warning'
+                            ? 'bg-amber-50 border-amber-200 text-amber-900'
+                            : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                        }`}
+                      >
+                        {dashboard.layer4b_twin.threshold_alert.severity === 'critical' ? (
+                          <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                        ) : dashboard.layer4b_twin.threshold_alert.severity === 'warning' ? (
+                          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                        ) : (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        )}
+                        <div>
+                          <div className="font-bold">{dashboard.layer4b_twin.threshold_alert.headline}</div>
+                          <div className="text-[11px] opacity-85 mt-0.5">
+                            {dashboard.layer4b_twin.threshold_alert.detail}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     <div className="h-52">
                       <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={dashboard.layer4b_twin.live_next_60m_forecast || []}>
+                        <ComposedChart data={dashboard.layer4b_twin.live_next_60m_forecast || []}>
                           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                           <XAxis dataKey="minutes" tickFormatter={(m) => (m === 0 ? 'Now' : `+${m}m`)} tick={{ fontSize: 11 }} />
-                          <YAxis domain={[55, 'auto']} tick={{ fontSize: 11 }} />
-                          <Tooltip formatter={(v) => [`${v} mg/dL`, 'Forecast']} />
+                          <YAxis domain={[50, 'auto']} tick={{ fontSize: 11 }} />
+                          <Tooltip
+                            formatter={(v, name) =>
+                              Array.isArray(v)
+                                ? [`${v[0]} – ${v[1]} mg/dL`, '±RMSE Confidence Band']
+                                : [`${v} mg/dL`, name]
+                            }
+                          />
                           <ReferenceArea
                             y1={dashboard.profile.Target_Glucose_Min}
                             y2={dashboard.profile.Target_Glucose_Max}
                             fill="#10b981"
-                            fillOpacity={0.1}
+                            fillOpacity={0.09}
                           />
-                          <Line type="monotone" dataKey="glucose" stroke="#0f766e" strokeWidth={3} dot={{ r: 4 }} />
-                        </LineChart>
+                          <ReferenceLine y={dashboard.profile.Target_Glucose_Max} stroke="#be123c" strokeDasharray="4 4" />
+                          <ReferenceLine y={dashboard.profile.Target_Glucose_Min} stroke="#d97706" strokeDasharray="4 4" />
+                          <Area
+                            type="monotone"
+                            dataKey="ci_range"
+                            name="±RMSE Band"
+                            fill="#0ea5e9"
+                            fillOpacity={0.22}
+                            stroke="none"
+                          />
+                          <Line type="monotone" dataKey="glucose" name="Forecast" stroke="#0f766e" strokeWidth={3} dot={{ r: 4 }} />
+                        </ComposedChart>
                       </ResponsiveContainer>
                     </div>
                   </div>
@@ -253,14 +305,45 @@ export default function PatientPortal({ user, onLogout }) {
               </div>
             )}
 
-            {/* TAB 2: MEAL & WALK WHAT-IF PLANNER (COUPLED TO VIRTUAL PATIENT!) */}
+            {/* TAB 2: PERSONALIZED RECOMMENDATIONS */}
+            {activeTab === 'recommendations' && (
+              <RecommendationsPanel
+                patientId={pid}
+                recommendations={dashboard.recommendations}
+                isDoctor={false}
+                onOpenWhatIf={(preset = null) => {
+                  setWhatIfPreset(preset);
+                  setWhatIfMealId(preset?.mealId || null);
+                  setActiveTab('whatif');
+                }}
+              />
+            )}
+
+            {/* TAB 3: ASK "WHY?" EXPLANATION CHATBOT + LIVE SPARQL */}
+            {activeTab === 'explain' && (
+              <ExplainabilityPanel
+                key={pid}
+                patientId={pid}
+                isDoctor={false}
+                onSimulateMeal={(mealId) => {
+                  setWhatIfPreset(null);
+                  setWhatIfMealId(mealId);
+                  setActiveTab('whatif');
+                }}
+              />
+            )}
+
+            {/* TAB 4: MEAL & WALK WHAT-IF PLANNER (COUPLED TO VIRTUAL PATIENT!) */}
             {activeTab === 'whatif' && (
               <div className="space-y-5">
                 <WhatIfSimulator
+                  key={`${pid}_${whatIfMealId || 'default'}_${whatIfPreset?.key || 'base'}`}
                   patientId={pid}
                   profile={dashboard.profile}
                   layer4a={dashboard.layer4a_deductive}
                   isDoctor={false}
+                  initialMealId={whatIfMealId}
+                  initialPreset={whatIfPreset}
                   onSimulationUpdate={setSimPreview}
                 />
                 <VirtualPatientModel

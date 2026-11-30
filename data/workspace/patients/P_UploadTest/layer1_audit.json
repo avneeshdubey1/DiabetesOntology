@@ -1,0 +1,256 @@
+{
+  "patient_id": "P_UploadTest",
+  "total_readings": 60,
+  "date_range": {
+    "start": "2024-05-01 07:00",
+    "end": "2024-05-01 21:45",
+    "duration_days": 0.61,
+    "num_days": 1
+  },
+  "data_quality": {
+    "non_15min_intervals": 0,
+    "max_gap_minutes": 15.0,
+    "completeness_pct": 100.0
+  },
+  "target_range": {
+    "min": 70.0,
+    "max": 180.0
+  },
+  "glucose_metrics": {
+    "min": 115.0,
+    "max": 225.0,
+    "mean": 160.5,
+    "median": 159.0,
+    "std_dev": 30.1,
+    "cv_pct": 18.74,
+    "gmi_pct": 7.15,
+    "tir_pct": 73.3,
+    "tir_count": 44,
+    "std_tir_70_180_pct": 73.3,
+    "hyper_pct": 26.7,
+    "hyper_count": 16,
+    "hyper_gt180_count": 16,
+    "level2_hyper_gt250_count": 0,
+    "hypo_pct": 0.0,
+    "hypo_count": 0,
+    "level2_hypo_lt54_count": 0,
+    "nocturnal_hypo_count": 0,
+    "nocturnal_severe_lt65_count": 0,
+    "dawn_rise_mg_dl": -17.5,
+    "latest_glucose": 203.0,
+    "latest_timestamp": "2024-05-01 21:45"
+  },
+  "agp_hourly": [
+    {
+      "hour": 7,
+      "label": "07:00",
+      "p10": 117.4,
+      "p25": 121.0,
+      "p50": 127.0,
+      "p75": 133.0,
+      "p90": 136.6,
+      "mean": 127.0
+    },
+    {
+      "hour": 8,
+      "label": "08:00",
+      "p10": 149.4,
+      "p25": 153.0,
+      "p50": 159.0,
+      "p75": 165.0,
+      "p90": 168.6,
+      "mean": 159.0
+    },
+    {
+      "hour": 9,
+      "label": "09:00",
+      "p10": 204.8,
+      "p25": 207.5,
+      "p50": 213.0,
+      "p75": 219.0,
+      "p90": 222.6,
+      "mean": 213.5
+    },
+    {
+      "hour": 10,
+      "label": "10:00",
+      "p10": 117.4,
+      "p25": 121.0,
+      "p50": 127.0,
+      "p75": 133.0,
+      "p90": 136.6,
+      "mean": 127.0
+    },
+    {
+      "hour": 11,
+      "label": "11:00",
+      "p10": 149.4,
+      "p25": 153.0,
+      "p50": 159.0,
+      "p75": 165.0,
+      "p90": 168.6,
+      "mean": 159.0
+    },
+    {
+      "hour": 12,
+      "label": "12:00",
+      "p10": 181.4,
+      "p25": 185.0,
+      "p50": 191.0,
+      "p75": 197.0,
+      "p90": 200.6,
+      "mean": 191.0
+    },
+    {
+      "hour": 13,
+      "label": "13:00",
+      "p10": 117.4,
+      "p25": 121.0,
+      "p50": 127.0,
+      "p75": 133.0,
+      "p90": 136.6,
+      "mean": 127.0
+    },
+    {
+      "hour": 14,
+      "label": "14:00",
+      "p10": 149.4,
+      "p25": 153.0,
+      "p50": 159.0,
+      "p75": 165.0,
+      "p90": 168.6,
+      "mean": 159.0
+    },
+    {
+      "hour": 15,
+      "label": "15:00",
+      "p10": 181.4,
+      "p25": 185.0,
+      "p50": 191.0,
+      "p75": 197.0,
+      "p90": 200.6,
+      "mean": 191.0
+    },
+    {
+      "hour": 16,
+      "label": "16:00",
+      "p10": 117.4,
+      "p25": 121.0,
+      "p50": 127.0,
+      "p75": 133.0,
+      "p90": 136.6,
+      "mean": 127.0
+    },
+    {
+      "hour": 17,
+      "label": "17:00",
+      "p10": 149.4,
+      "p25": 153.0,
+      "p50": 159.0,
+      "p75": 165.0,
+      "p90": 168.6,
+      "mean": 159.0
+    },
+    {
+      "hour": 18,
+      "label": "18:00",
+      "p10": 181.4,
+      "p25": 185.0,
+      "p50": 191.0,
+      "p75": 197.0,
+      "p90": 200.6,
+      "mean": 191.0
+    },
+    {
+      "hour": 19,
+      "label": "19:00",
+      "p10": 117.4,
+      "p25": 121.0,
+      "p50": 127.0,
+      "p75": 133.0,
+      "p90": 136.6,
+      "mean": 127.0
+    },
+    {
+      "hour": 20,
+      "label": "20:00",
+      "p10": 149.4,
+      "p25": 153.0,
+      "p50": 159.0,
+      "p75": 165.0,
+      "p90": 168.6,
+      "mean": 159.0
+    },
+    {
+      "hour": 21,
+      "label": "21:00",
+      "p10": 181.4,
+      "p25": 185.0,
+      "p50": 191.0,
+      "p75": 197.0,
+      "p90": 200.6,
+      "mean": 191.0
+    }
+  ],
+  "meals": {
+    "total_meals": 2,
+    "by_session": {
+      "B": {
+        "label": "Breakfast",
+        "count": 1,
+        "avg_energy_kcal": 580.0,
+        "avg_carbs_g": 86.0,
+        "avg_protein_g": 18.0,
+        "avg_fat_g": 16.0,
+        "avg_fiber_g": 5.0
+      },
+      "L": {
+        "label": "Lunch",
+        "count": 1,
+        "avg_energy_kcal": 420.0,
+        "avg_carbs_g": 44.0,
+        "avg_protein_g": 24.0,
+        "avg_fat_g": 12.0,
+        "avg_fiber_g": 13.0
+      },
+      "E": {
+        "label": "Evening Snack",
+        "count": 0,
+        "avg_energy_kcal": 0.0,
+        "avg_carbs_g": 0.0,
+        "avg_protein_g": 0.0,
+        "avg_fat_g": 0.0,
+        "avg_fiber_g": 0.0
+      },
+      "D": {
+        "label": "Dinner",
+        "count": 0,
+        "avg_energy_kcal": 0.0,
+        "avg_carbs_g": 0.0,
+        "avg_protein_g": 0.0,
+        "avg_fat_g": 0.0,
+        "avg_fiber_g": 0.0
+      }
+    },
+    "gi_breakdown": {
+      "High_GI": 1,
+      "Low_GI": 1
+    },
+    "avg_carbs_g": 65.0,
+    "avg_fiber_g": 9.0
+  },
+  "medications": {
+    "Metformin (500mg)": {
+      "doses": 2,
+      "total_mg": 1000.0
+    },
+    "Vildagliptin (50mg)": {
+      "doses": 1,
+      "total_mg": 50.0
+    }
+  },
+  "activity": {
+    "total_steps": 6820,
+    "avg_daily_steps": 6820.0
+  }
+}

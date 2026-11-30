@@ -322,6 +322,60 @@
       }
     },
     {
+      "fullUrl": "urn:dikw:fhir:P-002:Observation:lab-P-002-body-temperature",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-P-002-body-temperature",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/P-002",
+          "display": "P_002"
+        },
+        "effectiveDateTime": "2024-02-08T00:00:00+05:30",
+        "valueQuantity": {
+          "value": 37.1,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:dikw:fhir:P-002:Observation:lab-P-002-spo2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "lab-P-002-spo2",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/P-002",
+          "display": "P_002"
+        },
+        "effectiveDateTime": "2024-02-08T00:00:00+05:30",
+        "valueQuantity": {
+          "value": 95.5,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org"
+        }
+      }
+    },
+    {
       "fullUrl": "urn:dikw:fhir:P-002:Observation:lab-P-002-ldl",
       "resource": {
         "resourceType": "Observation",

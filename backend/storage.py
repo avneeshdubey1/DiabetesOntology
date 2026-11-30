@@ -16,11 +16,15 @@ import joblib
 import pandas as pd
 
 from backend.auth import ensure_patient_user
+from backend.cohort_kg import invalidate_cohort_kg_cache
 from backend.dikw_pipeline import (
+    build_virtual_patient_state,
+    enrich_forecast_uncertainty_and_alerts,
     normalize_profile,
     parse_uploaded_dataset,
     run_full_patient_pipeline,
 )
+from backend.recommendations import apply_recommendation_overrides, build_patient_recommendations
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE_DIR = PROJECT_ROOT / "data" / "workspace"
@@ -63,15 +67,36 @@ def load_patient_artifacts(patient_id: str) -> dict[str, Any]:
     pdir = patient_dir(patient_id)
     if not (pdir / "layer1_audit.json").exists():
         raise FileNotFoundError(f"Patient '{patient_id}' not found in workspace.")
+    profile = _read_json(pdir / "profile.json")
+    if "Body_Temperature_C" not in profile or "SpO2_pct" not in profile:
+        profile = normalize_profile(profile, patient_id)
+    layer1 = _read_json(pdir / "layer1_audit.json")
+    layer4a = _read_json(pdir / "layer4a_deductive.json")
+    layer4b = _read_json(pdir / "layer4b_twin.json")
+    if "threshold_alert" not in layer4b or (
+        layer4b.get("live_next_60m_forecast") and "ci_range" not in layer4b["live_next_60m_forecast"][0]
+    ):
+        layer4b = enrich_forecast_uncertainty_and_alerts(layer4b, profile)
+    vp = _read_json(pdir / "virtual_patient.json")
+    if "vitals" not in vp or "lungs" not in vp.get("organs", {}):
+        vp = build_virtual_patient_state(patient_id, profile, layer1, layer4a, layer4b)
+    rec_path = pdir / "recommendations.json"
+    ov_path = pdir / "recommendation_overrides.json"
+    recs = _read_json(rec_path) if rec_path.exists() else None
+    if recs is None or "customization" not in recs:
+        base_recs = build_patient_recommendations(patient_id, profile, layer1, layer4a, layer4b, vp)
+        saved_ov = _read_json(ov_path) if ov_path.exists() else None
+        recs = apply_recommendation_overrides(base_recs, saved_ov, layer4a) if saved_ov else base_recs
     return {
         "patient_id": patient_id,
-        "profile": _read_json(pdir / "profile.json"),
-        "layer1_audit": _read_json(pdir / "layer1_audit.json"),
+        "profile": profile,
+        "layer1_audit": layer1,
         "layer2_fhir": _read_json(pdir / "layer2_fhir_summary.json"),
         "layer3_phkg": _read_json(pdir / "layer3_phkg_summary.json"),
-        "layer4a_deductive": _read_json(pdir / "layer4a_deductive.json"),
-        "layer4b_twin": _read_json(pdir / "layer4b_twin.json"),
-        "virtual_patient": _read_json(pdir / "virtual_patient.json"),
+        "layer4a_deductive": layer4a,
+        "layer4b_twin": layer4b,
+        "virtual_patient": vp,
+        "recommendations": recs,
         "notes": load_patient_notes(patient_id),
     }
 
@@ -123,6 +148,71 @@ def add_patient_note(
     return note
 
 
+def save_recommendation_overrides(
+    patient_id: str,
+    overrides_payload: dict[str, Any],
+    author: str,
+) -> dict[str, Any]:
+    """Persist doctor-customized recommendation overrides, validate via Pellet SWRL, and rebuild recommendations.json."""
+    pdir = patient_dir(patient_id)
+    if not (pdir / "layer1_audit.json").exists():
+        raise FileNotFoundError(f"Patient '{patient_id}' not found in workspace.")
+
+    profile = _read_json(pdir / "profile.json")
+    if "Body_Temperature_C" not in profile or "SpO2_pct" not in profile:
+        profile = normalize_profile(profile, patient_id)
+    layer1 = _read_json(pdir / "layer1_audit.json")
+    layer4a = _read_json(pdir / "layer4a_deductive.json")
+    layer4b = _read_json(pdir / "layer4b_twin.json")
+    if "threshold_alert" not in layer4b or (
+        layer4b.get("live_next_60m_forecast") and "ci_range" not in layer4b["live_next_60m_forecast"][0]
+    ):
+        layer4b = enrich_forecast_uncertainty_and_alerts(layer4b, profile)
+    vp = _read_json(pdir / "virtual_patient.json")
+    if "vitals" not in vp or "lungs" not in vp.get("organs", {}):
+        vp = build_virtual_patient_state(patient_id, profile, layer1, layer4a, layer4b)
+
+    ov_to_save = dict(overrides_payload)
+    ov_to_save.pop("notify_patient", None)
+    ov_to_save["customized_by"] = author
+    ov_to_save["updated_at"] = datetime.now(timezone.utc).isoformat()
+    _write_json(pdir / "recommendation_overrides.json", ov_to_save)
+
+    base_recs = build_patient_recommendations(patient_id, profile, layer1, layer4a, layer4b, vp)
+    merged = apply_recommendation_overrides(base_recs, ov_to_save, layer4a)
+    _write_json(pdir / "recommendations.json", merged)
+    return merged
+
+
+def reset_recommendation_overrides(patient_id: str) -> dict[str, Any]:
+    """Clear doctor overrides and restore baseline DIKW/SWRL recommendations for a patient."""
+    pdir = patient_dir(patient_id)
+    if not (pdir / "layer1_audit.json").exists():
+        raise FileNotFoundError(f"Patient '{patient_id}' not found in workspace.")
+
+    ov_path = pdir / "recommendation_overrides.json"
+    if ov_path.exists():
+        ov_path.unlink()
+
+    profile = _read_json(pdir / "profile.json")
+    if "Body_Temperature_C" not in profile or "SpO2_pct" not in profile:
+        profile = normalize_profile(profile, patient_id)
+    layer1 = _read_json(pdir / "layer1_audit.json")
+    layer4a = _read_json(pdir / "layer4a_deductive.json")
+    layer4b = _read_json(pdir / "layer4b_twin.json")
+    if "threshold_alert" not in layer4b or (
+        layer4b.get("live_next_60m_forecast") and "ci_range" not in layer4b["live_next_60m_forecast"][0]
+    ):
+        layer4b = enrich_forecast_uncertainty_and_alerts(layer4b, profile)
+    vp = _read_json(pdir / "virtual_patient.json")
+    if "vitals" not in vp or "lungs" not in vp.get("organs", {}):
+        vp = build_virtual_patient_state(patient_id, profile, layer1, layer4a, layer4b)
+
+    base_recs = build_patient_recommendations(patient_id, profile, layer1, layer4a, layer4b, vp)
+    _write_json(pdir / "recommendations.json", base_recs)
+    return base_recs
+
+
 def ingest_uploaded_file(
     file_bytes: bytes,
     filename: str,
@@ -159,6 +249,7 @@ def ingest_uploaded_file(
         created_logins.append(login_info)
 
     save_registry(registry)
+    invalidate_cohort_kg_cache()
     return summaries, created_logins
 
 
@@ -190,6 +281,7 @@ def update_patient_profile_and_rerun(
     registry = load_registry()
     registry[patient_id] = summary
     save_registry(registry)
+    invalidate_cohort_kg_cache()
     return summary
 
 

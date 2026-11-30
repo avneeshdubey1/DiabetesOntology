@@ -17,6 +17,8 @@
   "ALT_U_L": 36.0,
   "Systolic_BP_mmHg": 152.0,
   "Diastolic_BP_mmHg": 92.0,
+  "Body_Temperature_C": 36.9,
+  "SpO2_pct": 94.0,
   "LDL_Cholesterol_mg_dL": 144.0,
   "Triglycerides_mg_dL": 226.0,
   "Comorbidities": "Heart_Failure_NYHA_III; Hypertension",

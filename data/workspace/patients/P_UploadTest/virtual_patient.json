@@ -1,0 +1,111 @@
+{
+  "patient_id": "P_UploadTest",
+  "health_score": 78,
+  "phenotype": {
+    "sex": "F",
+    "age": 66,
+    "bmi": 27.4,
+    "body_type": "overweight",
+    "insulin_sensitivity": "Moderate"
+  },
+  "vitals": {
+    "body_temp_c": 37.1,
+    "body_temp_f": 98.8,
+    "body_temp_status": "healthy",
+    "body_temp_label": "Afebrile",
+    "body_temp_loinc": "8310-5",
+    "spo2_pct": 98.0,
+    "spo2_status": "healthy",
+    "spo2_label": "Normal",
+    "spo2_loinc": "59408-5",
+    "bp_systolic": 126,
+    "bp_diastolic": 80
+  },
+  "glycemic_pulse": {
+    "current_glucose": 203.0,
+    "predicted_60m": 153.0,
+    "trend_15m": 8.0,
+    "state": "hyper",
+    "target_min": 70.0,
+    "target_max": 180.0,
+    "tir_pct": 73.3,
+    "gmi_pct": 7.15
+  },
+  "organs": {
+    "brain": {
+      "name": "Brain & Circadian CNS",
+      "status": "healthy",
+      "metric_label": "Sleep / Dawn Rise",
+      "metric_value": "7.0h / -18 mg/dL",
+      "notes": [
+        "Circadian sleep 7.0h/night; intact hypoglycemia awareness"
+      ]
+    },
+    "heart": {
+      "name": "Heart & Vasculature",
+      "status": "healthy",
+      "metric_label": "Blood Pressure",
+      "metric_value": "126/80 mmHg",
+      "notes": [
+        "BP 126/80 mmHg | LDL 105 mg/dL"
+      ]
+    },
+    "lungs": {
+      "name": "Lungs & Oxygenation (SpO\u2082)",
+      "status": "healthy",
+      "metric_label": "SpO\u2082 / Body Temp",
+      "metric_value": "98.0% \u00b7 37.1\u00b0C",
+      "notes": [
+        "Oxygen Saturation (SpO\u2082): 98.0% (Normal \u00b7 LOINC 59408-5)",
+        "Core Body Temperature: 37.1\u00b0C / 98.8\u00b0F (Afebrile \u00b7 LOINC 8310-5)"
+      ]
+    },
+    "pancreas": {
+      "name": "Pancreas & Endocrine",
+      "status": "healthy",
+      "metric_label": "HbA1c / Sensitivity",
+      "metric_value": "7.1% \u00b7 Moderate",
+      "notes": [
+        "Insulin Sensitivity: Moderate | HbA1c 7.1% | GMI 7.2%"
+      ]
+    },
+    "liver": {
+      "name": "Liver (Hepatic Clearance)",
+      "status": "healthy",
+      "metric_label": "ALT Enzyme",
+      "metric_value": "30 U/L",
+      "notes": [
+        "ALT 30 U/L \u2014 normal hepatic drug clearance"
+      ]
+    },
+    "kidneys": {
+      "name": "Kidneys (Renal Filtration)",
+      "status": "critical",
+      "metric_label": "eGFR",
+      "metric_value": "26 mL/min",
+      "notes": [
+        "eGFR 26 mL/min (CKD 4) \u2014 Metformin HARD BLOCKED"
+      ]
+    },
+    "gi": {
+      "name": "GI Tract & Absorption",
+      "status": "warning",
+      "metric_label": "Avg Meal Carbs",
+      "metric_value": "65g C / 9g F",
+      "notes": [
+        "1 High-Carb meals (>75g) flagged by SWRL Rule 3A",
+        "Dietary shields: Lactose Intolerant"
+      ]
+    },
+    "muscle": {
+      "name": "Skeletal Muscle & Activity",
+      "status": "healthy",
+      "metric_label": "Daily Steps",
+      "metric_value": "6,820 / day",
+      "notes": [
+        "Avg 6,820 steps/day (Moderate activity)",
+        "Post-meal walking boosts non-insulin GLUT4 glucose uptake"
+      ]
+    }
+  }
+}

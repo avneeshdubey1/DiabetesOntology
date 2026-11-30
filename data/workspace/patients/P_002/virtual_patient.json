@@ -8,6 +8,19 @@
     "body_type": "overweight",
     "insulin_sensitivity": "Low"
   },
+  "vitals": {
+    "body_temp_c": 37.1,
+    "body_temp_f": 98.8,
+    "body_temp_status": "healthy",
+    "body_temp_label": "Afebrile",
+    "body_temp_loinc": "8310-5",
+    "spo2_pct": 95.5,
+    "spo2_status": "healthy",
+    "spo2_label": "Normal",
+    "spo2_loinc": "59408-5",
+    "bp_systolic": 142,
+    "bp_diastolic": 88
+  },
   "glycemic_pulse": {
     "current_glucose": 133.0,
     "predicted_60m": 122.2,
@@ -35,6 +48,17 @@
       "metric_value": "142/88 mmHg",
       "notes": [
         "BP 142/88 mmHg; elevated cardiovascular risk tier"
+      ]
+    },
+    "lungs": {
+      "name": "Lungs & Oxygenation (SpO\u2082)",
+      "status": "warning",
+      "metric_label": "SpO\u2082 / Body Temp",
+      "metric_value": "95.5% \u00b7 37.1\u00b0C",
+      "notes": [
+        "Oxygen Saturation (SpO\u2082): 95.5% (Normal \u00b7 LOINC 59408-5)",
+        "Core Body Temperature: 37.1\u00b0C / 98.8\u00b0F (Afebrile \u00b7 LOINC 8310-5)",
+        "Asthma documented \u2014 monitor airway oxygenation and steroid-related glycemic load"
       ]
     },
     "pancreas": {

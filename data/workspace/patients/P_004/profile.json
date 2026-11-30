@@ -17,6 +17,8 @@
   "ALT_U_L": 94.0,
   "Systolic_BP_mmHg": 136.0,
   "Diastolic_BP_mmHg": 88.0,
+  "Body_Temperature_C": 36.9,
+  "SpO2_pct": 97.0,
   "LDL_Cholesterol_mg_dL": 158.0,
   "Triglycerides_mg_dL": 265.0,
   "Comorbidities": "NAFLD_Hepatic_Impairment; Dyslipidemia",

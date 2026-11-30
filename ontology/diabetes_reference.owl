@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://dikw-diabetes.org/ontology/reference.owl"
+         xmlns="http://dikw-diabetes.org/ontology/reference.owl#"
+         xmlns:tbox="http://dikw-diabetes.org/ontology/tbox.owl#">
+
+<owl:Ontology rdf:about="http://dikw-diabetes.org/ontology/reference.owl">
+  <owl:imports rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl"/>
+</owl:Ontology>
+
+<owl:NamedIndividual rdf:about="#Cond_Type2_Diabetes">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Type2_Diabetes"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:44054006 | Type 2 Diabetes Mellitus</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_CKD_Stage_3b">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#CKD_Stage_3b"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:700379002 | Chronic Kidney Disease Stage 3b</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_CKD_Stage_4">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#CKD_Stage_4"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:431857002 | Chronic Kidney Disease Stage 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Kidney_Disease">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Kidney_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:236423003 | Renal Impairment / Kidney Disease</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Heart_Failure_NYHA_III">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Heart_Failure_NYHA_III"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:84114007 | Heart Failure (NYHA Class III)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_NAFLD_Hepatic_Impairment">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Hepatic_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:197315008 | NAFLD / Hepatic Impairment</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Asthma">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Respiratory_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:195967001 | Asthma</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_PCOS">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Endocrine_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:237055002 | Polycystic Ovary Syndrome (PCOS)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Hypothyroidism">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Endocrine_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:40930008 | Hypothyroidism</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Obstructive_Sleep_Apnea">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Sleep_Disorder"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:78275009 | Obstructive Sleep Apnea (OSA)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Hypertension">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Cardiovascular_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:38341003 | Hypertension</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Dyslipidemia">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Metabolic_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:370992007 | Dyslipidemia</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Coronary_Artery_Disease">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Cardiovascular_Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:53741008 | Coronary Artery Disease</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cond_Diabetic_Neuropathy">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Neuropathy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:230572002 | Diabetic Neuropathy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Allergy_Sulfa_Allergy">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Sulfa_Allergy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:387406002 | Sulfonamide / Sulfa Drug Allergy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Allergy_Lactose_Intolerant">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Lactose_Intolerant"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:267425008 | Lactose Intolerance (Dairy Restriction)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Allergy_Nut_Allergy">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Nut_Allergy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:91934008 | Tree Nut / Peanut Allergy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Allergy_Low_Potassium">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Low_Potassium_Restriction"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:182955007 | Renal Low-Potassium Dietary Restriction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Allergy_Low_Sodium">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Low_Sodium_Restriction"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED:386619000 | Cardiac Low-Sodium Dietary Restriction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Glynase_5mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Sulfonylurea"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:4821 | Glipizide (Glynase 5mg)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Metformin_500mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Biguanide"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:6809 | Metformin (500mg)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vildagliptin_50mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#DPP4_Inhibitor"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:596554 | Vildagliptin (Vilda 50mg)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Insulin_Lispro">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Rapid_Acting_Insulin"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:86009 | Insulin Lispro (Rapid-Acting)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Insulin_Glargine">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Basal_Insulin"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:274783 | Insulin Glargine (Basal)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pioglitazone_15mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Thiazolidinedione"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:33738 | Pioglitazone (TZD 15mg)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Prednisone_10mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Corticosteroid"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:8640 | Prednisone (Corticosteroid)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hydrochlorothiazide_25mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Thiazide_Diuretic"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:5487 | Hydrochlorothiazide (Thiazide Diuretic)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Propranolol_40mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#NonSelective_BetaBlocker"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:8787 | Propranolol (Non-Selective Beta-Blocker)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Amlodipine_5mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Antihypertensive"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:17767 | Amlodipine 5mg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Telmisartan_40mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Antihypertensive"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:73494 | Telmisartan 40mg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Atorvastatin_20mg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Statin"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:83367 | Atorvastatin</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Levothyroxine_50mcg">
+  <rdf:type rdf:resource="http://dikw-diabetes.org/ontology/tbox.owl#Thyroid_Hormone"/>
+  <tbox:hasDoseMg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</tbox:hasDoseMg>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RxNorm:10582 | Levothyroxine</rdfs:label>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

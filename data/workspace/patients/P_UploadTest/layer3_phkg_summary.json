@@ -1,0 +1,25 @@
+{
+  "architecture": "modular_shared_tbox_reference_abox",
+  "ontology_iri": "http://dikw-diabetes.org/patients/P_UploadTest/abox.owl#",
+  "abox_iri": "http://dikw-diabetes.org/patients/P_UploadTest/abox.owl",
+  "tbox_iri": "http://dikw-diabetes.org/ontology/tbox.owl",
+  "reference_iri": "http://dikw-diabetes.org/ontology/reference.owl",
+  "imports": [
+    "http://dikw-diabetes.org/ontology/reference.owl",
+    "http://dikw-diabetes.org/ontology/tbox.owl"
+  ],
+  "classes_count": 58,
+  "object_properties_count": 15,
+  "data_properties_count": 23,
+  "abox_classes_duplicated": 0,
+  "individuals_total": 124,
+  "shared_reference_individuals_count": 32,
+  "observations_count": 60,
+  "meals_count": 60,
+  "med_events_count": 3,
+  "conditions_count": 2,
+  "allergies_count": 1,
+  "file_size_kb": 104.2,
+  "tbox_file_size_kb": 58.43,
+  "reference_file_size_kb": 10.98
+}

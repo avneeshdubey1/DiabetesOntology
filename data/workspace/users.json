@@ -82,5 +82,12 @@
     "role": "patient",
     "display_name": "Patient P_010 (51M)",
     "patient_id": "P_010"
+  },
+  "p_uploadtest": {
+    "username": "p_uploadtest",
+    "password_hash": "75b5ab17d31bb63741d86911949b31586dfbecf7de2bc646e64e809f382565f8",
+    "role": "patient",
+    "display_name": "Test Upload Patient",
+    "patient_id": "P_UploadTest"
   }
 }

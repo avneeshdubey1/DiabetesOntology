@@ -20,6 +20,8 @@ LOINC_CODES: dict[str, dict[str, str]] = {
     "alt": {"code": "1742-6", "display": "Alanine aminotransferase [Enzymatic activity/volume]", "unit": "U/L"},
     "sbp": {"code": "8480-6", "display": "Systolic blood pressure", "unit": "mmHg"},
     "dbp": {"code": "8462-4", "display": "Diastolic blood pressure", "unit": "mmHg"},
+    "body_temperature": {"code": "8310-5", "display": "Body temperature", "unit": "Cel"},
+    "spo2": {"code": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "unit": "%"},
     "ldl": {"code": "2089-1", "display": "Cholesterol in LDL [Mass/volume]", "unit": "mg/dL"},
     "triglycerides": {"code": "2571-8", "display": "Triglyceride [Mass/volume]", "unit": "mg/dL"},
     "cgm_glucose": {"code": "14749-6", "display": "Glucose [Mass/volume] in Serum or Plasma (CGM)", "unit": "mg/dL"},
@@ -68,7 +70,7 @@ CONDITION_REGISTRY: dict[str, dict[str, str]] = {
         "snomed": "195967001",
         "display": "Asthma",
         "owl_class": "Respiratory_Disease",
-        "organ": "heart",
+        "organ": "lungs",
     },
     "PCOS": {
         "snomed": "237055002",

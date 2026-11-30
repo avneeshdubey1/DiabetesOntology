@@ -29,6 +29,8 @@ export default function UploadModal({
     Baseline_HbA1c_pct: '',
     eGFR_mL_min: '',
     ALT_U_L: '',
+    Body_Temperature_C: '',
+    SpO2_pct: '',
     Comorbidities: '',
     Drug_Allergies: '',
     Food_Allergies_Restrictions: '',
@@ -180,6 +182,8 @@ export default function UploadModal({
                   ['Baseline_HbA1c_pct', 'HbA1c (%)', '6.8'],
                   ['eGFR_mL_min', 'eGFR (mL/min)', '82'],
                   ['ALT_U_L', 'ALT (U/L)', '28'],
+                  ['Body_Temperature_C', 'Body Temp (°C)', '36.8'],
+                  ['SpO2_pct', 'SpO₂ (%)', '98'],
                 ].map(([key, lbl, ph]) => (
                   <div key={key}>
                     <label className="block text-[11px] font-medium text-slate-600 mb-1">{lbl}</label>

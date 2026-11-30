@@ -38,13 +38,7 @@ from fhir.resources.nutritionintake import (
 from fhir.resources.observation import Observation
 from fhir.resources.patient import Patient as FHIRPatient
 from owlready2 import (
-    AllDisjoint,
-    DataProperty,
-    FunctionalProperty,
     Imp,
-    ObjectProperty,
-    Thing,
-    World,
     sync_reasoner_pellet,
 )
 from sklearn.linear_model import Ridge
@@ -52,6 +46,13 @@ from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_err
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from backend.ontology_manager import (
+    CLINICAL_SWRL_RULES,
+    REFERENCE_IRI,
+    TBOX_IRI,
+    create_patient_abox_context,
+    write_patient_protege_catalog,
+)
 from backend.terminology import (
     ALLERGY_REGISTRY,
     CONDITION_REGISTRY,
@@ -65,7 +66,6 @@ from backend.terminology import (
     split_semicolon_field,
 )
 
-ONTOLOGY_IRI_BASE = "http://dikw-diabetes.org/phkg"
 LOCAL_TZ = timezone(timedelta(hours=5, minutes=30))
 RESIDUAL_TRIGGER_MG_DL = 10.0
 
@@ -88,6 +88,8 @@ DEFAULT_PROFILE: dict[str, Any] = {
     "ALT_U_L": 28.0,
     "Systolic_BP_mmHg": 126.0,
     "Diastolic_BP_mmHg": 80.0,
+    "Body_Temperature_C": 36.8,
+    "SpO2_pct": 98.0,
     "LDL_Cholesterol_mg_dL": 105.0,
     "Triglycerides_mg_dL": 145.0,
     "Comorbidities": "",
@@ -131,6 +133,42 @@ def _safe_str(val: Any, default: str = "") -> str:
     return default if s.lower() in {"nan", "none", "null"} else s
 
 
+def _infer_baseline_vitals(prof: dict[str, Any]) -> tuple[float, float]:
+    """Derive deterministic, clinically plausible baseline Body Temp (°C) and SpO2 (%) when omitted."""
+    conds = {match_condition_key(c) for c in split_semicolon_field(prof.get("Comorbidities"))}
+    meds_low = str(prof.get("Non_Diabetes_Meds", "")).lower()
+    age = _safe_float(prof.get("Age_Years"), 52.0)
+    bmi = _safe_float(prof.get("BMI_kg_m2"), 26.0)
+
+    # Oxygen saturation (SpO2 %) baseline
+    if "Obstructive_Sleep_Apnea" in conds:
+        spo2 = 93.5
+    elif "Heart_Failure_NYHA_III" in conds:
+        spo2 = 94.0
+    elif "Asthma" in conds:
+        spo2 = 95.5
+    elif "Coronary_Artery_Disease" in conds or age >= 70:
+        spo2 = 96.0
+    elif bmi >= 30.0:
+        spo2 = 97.0
+    else:
+        spo2 = 98.0
+
+    # Body temperature (°C) baseline
+    if "Hypothyroidism" in conds:
+        temp_c = 36.3
+    elif "CKD_Stage_4" in conds or ("Asthma" in conds and "prednisone" in meds_low):
+        temp_c = 37.1
+    elif age >= 70:
+        temp_c = 36.5
+    elif "Heart_Failure_NYHA_III" in conds or "NAFLD_Hepatic_Impairment" in conds:
+        temp_c = 36.9
+    else:
+        temp_c = 36.8
+
+    return round(temp_c, 1), round(spo2, 1)
+
+
 def normalize_profile(raw_profile: dict[str, Any], patient_id: str) -> dict[str, Any]:
     prof = dict(DEFAULT_PROFILE)
     for k, v in raw_profile.items():
@@ -146,8 +184,9 @@ def normalize_profile(raw_profile: dict[str, Any], patient_id: str) -> dict[str,
         "Age_Years", "Height_cm", "Weight_kg", "Waist_Circumference_cm",
         "Duration_of_Diabetes_Years", "Baseline_HbA1c_pct", "Fasting_Glucose_mg_dL",
         "eGFR_mL_min", "Serum_Creatinine_mg_dL", "ALT_U_L",
-        "Systolic_BP_mmHg", "Diastolic_BP_mmHg", "LDL_Cholesterol_mg_dL",
-        "Triglycerides_mg_dL", "Sleep_Avg_Hours", "Target_Glucose_Min", "Target_Glucose_Max",
+        "Systolic_BP_mmHg", "Diastolic_BP_mmHg", "Body_Temperature_C", "SpO2_pct",
+        "LDL_Cholesterol_mg_dL", "Triglycerides_mg_dL", "Sleep_Avg_Hours",
+        "Target_Glucose_Min", "Target_Glucose_Max",
     ]
     for k in numeric_keys:
         prof[k] = _safe_float(prof.get(k), DEFAULT_PROFILE[k])
@@ -169,6 +208,13 @@ def normalize_profile(raw_profile: dict[str, Any], patient_id: str) -> dict[str,
     ]
     for k in str_keys:
         prof[k] = _safe_str(prof.get(k), str(DEFAULT_PROFILE.get(k, "")))
+
+    # Derive clinically plausible Body Temperature & SpO2 if omitted from raw input
+    inferred_temp, inferred_spo2 = _infer_baseline_vitals(prof)
+    raw_temp = _safe_float(raw_profile.get("Body_Temperature_C"), 0.0)
+    raw_spo2 = _safe_float(raw_profile.get("SpO2_pct"), 0.0)
+    prof["Body_Temperature_C"] = round(max(32.0, min(43.0, raw_temp if raw_temp > 0 else inferred_temp)), 1)
+    prof["SpO2_pct"] = round(max(60.0, min(100.0, raw_spo2 if raw_spo2 > 0 else inferred_spo2)), 1)
 
     return prof
 
@@ -619,6 +665,8 @@ def build_layer2_fhir_bundle(
         ("alt", "ALT_U_L"),
         ("sbp", "Systolic_BP_mmHg"),
         ("dbp", "Diastolic_BP_mmHg"),
+        ("body_temperature", "Body_Temperature_C"),
+        ("spo2", "SpO2_pct"),
         ("ldl", "LDL_Cholesterol_mg_dL"),
         ("triglycerides", "Triglycerides_mg_dL"),
     ]
@@ -794,284 +842,8 @@ def build_layer2_fhir_bundle(
 
 # =============================================================================
 # 4. LAYER 3 (KNOWLEDGE) + LAYER 4A (DEDUCTIVE PELLET SWRL REASONING)
+#    Modular Architecture: 1 Shared TBox + 1 Shared Reference ABox + N Patient ABoxes
 # =============================================================================
-CLINICAL_SWRL_RULES: list[tuple[str, str]] = [
-    (
-        "Rule_1_Hyperglycemia",
-        "Patient(?p), hasObservation(?p, ?obs), hasGlucoseValue(?obs, ?g), greaterThan(?g, 180.0) -> Hyperglycemic_Episode(?obs)",
-    ),
-    (
-        "Rule_2_Hypoglycemia",
-        "Patient(?p), hasObservation(?p, ?obs), hasGlucoseValue(?obs, ?g), lessThan(?g, 70.0) -> Hypoglycemic_Episode(?obs)",
-    ),
-    (
-        "Rule_3A_HighCarb_ForbiddenMeal",
-        "Patient(?p), consumedMeal(?p, ?m), hasCarbsGrams(?m, ?c), greaterThan(?c, 75.0) -> High_Carb_Meal(?m), hasForbiddenFood(?p, ?m)",
-    ),
-    (
-        "Rule_3B_LowFiber_CarbRisk",
-        "Patient(?p), consumedMeal(?p, ?m), hasCarbsGrams(?m, ?c), greaterThan(?c, 50.0), hasFiberGrams(?m, ?f), lessThan(?f, 8.0) -> Low_Fiber_Risk_Meal(?m)",
-    ),
-    (
-        "Rule_3C_Steroid_HighGI_Spike",
-        "Patient(?p), tookDrug(?p, ?st), Corticosteroid(?st), consumedMeal(?p, ?m), High_GI_Meal(?m) -> Steroid_HighGI_Spike_Risk_Patient(?p)",
-    ),
-    (
-        "Rule_4_Sulfonylurea_HypoGuardrail",
-        "Patient(?p), tookDrug(?p, ?d), Sulfonylurea(?d), hasObservation(?p, ?obs), Hypoglycemic_Episode(?obs) -> High_Hypoglycemia_Risk_Patient(?p)",
-    ),
-    (
-        "Rule_5A_SevereRenal_eGFR_MetforminBlock",
-        "Patient(?p), hasEGFRValue(?p, ?egfr), lessThan(?egfr, 30.0), Biguanide(?d) -> hasForbiddenDrug(?p, ?d)",
-    ),
-    (
-        "Rule_5B_CKD4_MetforminBlock",
-        "Patient(?p), hasCondition(?p, ?c), CKD_Stage_4(?c), Biguanide(?d) -> hasForbiddenDrug(?p, ?d)",
-    ),
-    (
-        "Rule_5C_ModerateRenal_MetforminCaution",
-        "Patient(?p), hasEGFRValue(?p, ?egfr), greaterThanOrEqual(?egfr, 30.0), lessThan(?egfr, 45.0), Biguanide(?d) -> hasCautionDrug(?p, ?d)",
-    ),
-    (
-        "Rule_6A_Hepatic_ALT_VildaBlock",
-        "Patient(?p), hasALTValue(?p, ?alt), greaterThan(?alt, 80.0), DPP4_Inhibitor(?d) -> hasForbiddenDrug(?p, ?d)",
-    ),
-    (
-        "Rule_6B_NAFLD_VildaCaution",
-        "Patient(?p), hasCondition(?p, ?c), Hepatic_Disease(?c), DPP4_Inhibitor(?d) -> hasCautionDrug(?p, ?d)",
-    ),
-    (
-        "Rule_7A_MaskedHypo_BetaBlocker",
-        "Patient(?p), tookDrug(?p, ?su), Sulfonylurea(?su), tookDrug(?p, ?bb), NonSelective_BetaBlocker(?bb) -> Masked_Hypoglycemia_Risk_Patient(?p)",
-    ),
-    (
-        "Rule_7B_Elderly_RelaxedTarget",
-        "Patient(?p), hasAgeYears(?p, ?age), greaterThan(?age, 70.0) -> Elderly_Relaxed_Target_Patient(?p)",
-    ),
-    (
-        "Rule_8A_HeartFailure_TZDBlock",
-        "Patient(?p), hasCondition(?p, ?c), Heart_Failure_NYHA_III(?c), Thiazolidinedione(?d) -> hasForbiddenDrug(?p, ?d)",
-    ),
-    (
-        "Rule_8B_Thiazide_Hyperglycemia",
-        "Patient(?p), tookDrug(?p, ?th), Thiazide_Diuretic(?th) -> Drug_Induced_Hyperglycemia_Risk_Patient(?p)",
-    ),
-    (
-        "Rule_9_SulfaAllergy_SUBlock",
-        "Patient(?p), hasAllergy(?p, ?al), Sulfa_Allergy(?al), Sulfonylurea(?d) -> hasForbiddenDrug(?p, ?d)",
-    ),
-]
-
-
-def _define_tbox(onto: Any) -> None:
-    """Create the complete Protégé 5.0-compatible OWL 2 T-Box inside `with onto:`."""
-    with onto:
-        class Patient(Thing): pass
-        class High_Hypoglycemia_Risk_Patient(Patient): pass
-        class Masked_Hypoglycemia_Risk_Patient(Patient): pass
-        class Elderly_Relaxed_Target_Patient(Patient): pass
-        class Steroid_HighGI_Spike_Risk_Patient(Patient): pass
-        class Drug_Induced_Hyperglycemia_Risk_Patient(Patient): pass
-        class Nocturnal_Hypoglycemia_Risk_Patient(Patient): pass
-        class Dawn_Phenomenon_Risk_Patient(Patient): pass
-
-        class Clinical_Event(Thing): pass
-        class Observation(Clinical_Event): pass
-        class Hyperglycemic_Episode(Observation): pass
-        class Hypoglycemic_Episode(Observation): pass
-
-        class Meal(Clinical_Event): pass
-        class High_Carb_Meal(Meal): pass
-        class Low_Fiber_Risk_Meal(Meal): pass
-        class High_GI_Meal(Meal): pass
-
-        class Medication_Event(Clinical_Event): pass
-        class Calibration_Residual_Event(Clinical_Event): pass
-        class Postprandial_HighCarb_Underestimation(Calibration_Residual_Event): pass
-        class LowFiber_RapidAbsorption_Spike(Calibration_Residual_Event): pass
-        class Postprandial_Delayed_Absorption(Calibration_Residual_Event): pass
-        class Hypoglycemia_Rebound_Overshoot(Calibration_Residual_Event): pass
-        class Sulfonylurea_Potency_Overestimation(Calibration_Residual_Event): pass
-        class Medication_Potency_Overestimation(Calibration_Residual_Event): pass
-        class Unexplained_Latent_Factor_Spike(Calibration_Residual_Event): pass
-        class Unexplained_Latent_Factor_Drop(Calibration_Residual_Event): pass
-
-        class Drug(Thing): pass
-        class Sulfonylurea(Drug): pass
-        class Biguanide(Drug): pass
-        class DPP4_Inhibitor(Drug): pass
-        class Rapid_Acting_Insulin(Drug): pass
-        class Basal_Insulin(Drug): pass
-        class Thiazolidinedione(Drug): pass
-        class Corticosteroid(Drug): pass
-        class Thiazide_Diuretic(Drug): pass
-        class NonSelective_BetaBlocker(Drug): pass
-        class Antihypertensive(Drug): pass
-        class Statin(Drug): pass
-        class Thyroid_Hormone(Drug): pass
-
-        class Disease(Thing): pass
-        class Type2_Diabetes(Disease): pass
-        class Kidney_Disease(Disease): pass
-        class CKD_Stage_3b(Kidney_Disease): pass
-        class CKD_Stage_4(Kidney_Disease): pass
-        class Hepatic_Disease(Disease): pass
-        class Cardiovascular_Disease(Disease): pass
-        class Heart_Failure_NYHA_III(Cardiovascular_Disease): pass
-        class Respiratory_Disease(Disease): pass
-        class Endocrine_Disease(Disease): pass
-        class Metabolic_Disease(Disease): pass
-        class Sleep_Disorder(Disease): pass
-        class Neuropathy(Disease): pass
-
-        class Allergy_Or_Restriction(Thing): pass
-        class Sulfa_Allergy(Allergy_Or_Restriction): pass
-        class Lactose_Intolerant(Allergy_Or_Restriction): pass
-        class Nut_Allergy(Allergy_Or_Restriction): pass
-        class Low_Potassium_Restriction(Allergy_Or_Restriction): pass
-        class Low_Sodium_Restriction(Allergy_Or_Restriction): pass
-
-        AllDisjoint([Patient, Clinical_Event, Drug, Disease, Allergy_Or_Restriction])
-        AllDisjoint([Observation, Meal, Medication_Event, Calibration_Residual_Event])
-        AllDisjoint([
-            Sulfonylurea, Biguanide, DPP4_Inhibitor, Rapid_Acting_Insulin,
-            Basal_Insulin, Thiazolidinedione, Corticosteroid, Thiazide_Diuretic,
-            NonSelective_BetaBlocker, Antihypertensive, Statin, Thyroid_Hormone,
-        ])
-
-        # Object Properties
-        class hasObservation(ObjectProperty):
-            domain = [Patient]
-            range = [Observation]
-
-        class isObservationOf(ObjectProperty):
-            domain = [Observation]
-            range = [Patient]
-            inverse_property = hasObservation
-
-        class consumedMeal(ObjectProperty):
-            domain = [Patient]
-            range = [Meal]
-
-        class tookDrug(ObjectProperty):
-            domain = [Patient]
-            range = [Drug]
-
-        class hadMedicationEvent(ObjectProperty):
-            domain = [Patient]
-            range = [Medication_Event]
-
-        class administeredDrug(ObjectProperty, FunctionalProperty):
-            domain = [Medication_Event]
-            range = [Drug]
-
-        class hasCondition(ObjectProperty):
-            domain = [Patient]
-            range = [Disease]
-
-        class hasAllergy(ObjectProperty):
-            domain = [Patient]
-            range = [Allergy_Or_Restriction]
-
-        class hasForbiddenFood(ObjectProperty):
-            domain = [Patient]
-            range = [Meal]
-
-        class hasForbiddenDrug(ObjectProperty):
-            domain = [Patient]
-            range = [Drug]
-
-        class hasCautionDrug(ObjectProperty):
-            domain = [Patient]
-            range = [Drug]
-
-        class hasCalibrationEvent(ObjectProperty):
-            domain = [Patient]
-            range = [Calibration_Residual_Event]
-
-        class precededByMeal(ObjectProperty):
-            domain = [Calibration_Residual_Event]
-            range = [Meal]
-
-        class precededByMedEvent(ObjectProperty):
-            domain = [Calibration_Residual_Event]
-            range = [Medication_Event]
-
-        class precededByObservation(ObjectProperty):
-            domain = [Calibration_Residual_Event]
-            range = [Observation]
-
-        # Functional Data Properties
-        class hasAgeYears(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasBMI(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasHbA1cValue(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasEGFRValue(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasALTValue(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasSleepHours(DataProperty, FunctionalProperty):
-            domain = [Patient]; range = [float]
-
-        class hasGlucoseValue(DataProperty, FunctionalProperty):
-            domain = [Observation]; range = [float]
-
-        class hasStepCount15Min(DataProperty, FunctionalProperty):
-            domain = [Observation]; range = [float]
-
-        class hasTimestamp(DataProperty, FunctionalProperty):
-            domain = [Clinical_Event]; range = [str]
-
-        class hasCarbsGrams(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [float]
-
-        class hasProteinGrams(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [float]
-
-        class hasFatGrams(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [float]
-
-        class hasFiberGrams(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [float]
-
-        class hasEnergyKcal(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [float]
-
-        class hasMealSession(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [str]
-
-        class hasGICategory(DataProperty, FunctionalProperty):
-            domain = [Meal]; range = [str]
-
-        class hasDoseMg(DataProperty, FunctionalProperty):
-            domain = [Drug]; range = [float]
-
-        class hasAdminDoseMg(DataProperty, FunctionalProperty):
-            domain = [Medication_Event]; range = [float]
-
-        class hasPredictedGlucose(DataProperty, FunctionalProperty):
-            domain = [Calibration_Residual_Event]; range = [float]
-
-        class hasActualGlucose(DataProperty, FunctionalProperty):
-            domain = [Calibration_Residual_Event]; range = [float]
-
-        class hasResidualError(DataProperty, FunctionalProperty):
-            domain = [Calibration_Residual_Event]; range = [float]
-
-        class hasDiagnosedFactor(DataProperty, FunctionalProperty):
-            domain = [Calibration_Residual_Event]; range = [str]
-
-        class hasLoggedCausalContext(DataProperty, FunctionalProperty):
-            domain = [Calibration_Residual_Event]; range = [bool]
-
-
 def _extract_active_drugs(profile: dict[str, Any], df: pd.DataFrame) -> dict[str, dict[str, Any]]:
     """Determine active drugs taken by the patient from CGM log + static profile."""
     active: dict[str, dict[str, Any]] = {}
@@ -1112,18 +884,17 @@ def build_layer3_and_4a_phkg(
     run_pellet: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """
-    Build Layer 3 OWL 2 PHKG, attach 16 clinical SWRL rules, run Pellet reasoner,
-    and produce structured deductive clinical alerts + interactive PHKG graph JSON.
+    Build Layer 3 Modular OWL 2 Patient ABox (owl:imports shared Reference ABox & TBox),
+    run Pellet SWRL reasoning across the 16 canonical TBox clinical rules, and produce
+    structured deductive clinical alerts + interactive PHKG graph JSON.
     """
     pid_iri = sanitize_iri(patient_id)
-    world = World()
-    onto = world.get_ontology(f"{ONTOLOGY_IRI_BASE}_{pid_iri}.owl")
-    _define_tbox(onto)
+    world, tbox_onto, ref_onto, abox_onto, shared_manifest = create_patient_abox_context(patient_id)
 
     active_drugs = _extract_active_drugs(profile, df)
 
-    with onto:
-        p_ind = onto.Patient(pid_iri)
+    with abox_onto:
+        p_ind = tbox_onto.Patient(pid_iri)
         p_ind.label = [f"Patient {patient_id} | DIKW Personal Health Knowledge Graph"]
         p_ind.hasAgeYears = float(profile["Age_Years"])
         p_ind.hasBMI = float(profile["BMI_kg_m2"])
@@ -1132,7 +903,7 @@ def build_layer3_and_4a_phkg(
         p_ind.hasALTValue = float(profile["ALT_U_L"])
         p_ind.hasSleepHours = float(profile["Sleep_Avg_Hours"])
 
-        # Conditions
+        # Conditions: link to canonical SNOMED individuals in shared reference.owl
         cond_keys = ["Type2_Diabetes"]
         for raw_c in split_semicolon_field(profile.get("Comorbidities")):
             ck = match_condition_key(raw_c)
@@ -1142,40 +913,44 @@ def build_layer3_and_4a_phkg(
         created_conditions: list[dict[str, str]] = []
         for ck in cond_keys:
             meta = CONDITION_REGISTRY.get(ck, {"snomed": "64572001", "display": ck.replace("_", " "), "owl_class": "Disease"})
-            cls_obj = getattr(onto, meta["owl_class"], onto.Disease)
-            c_ind = cls_obj(f"Cond_{sanitize_iri(ck)}")
-            c_ind.label = [f"SNOMED:{meta['snomed']} | {meta['display']}"]
+            ref_name = f"Cond_{sanitize_iri(ck)}"
+            c_ind = ref_onto[ref_name]
+            if c_ind is None:
+                cls_obj = getattr(tbox_onto, meta["owl_class"], tbox_onto.Disease)
+                c_ind = cls_obj(ref_name)
+                c_ind.label = [f"SNOMED:{meta['snomed']} | {meta['display']}"]
             p_ind.hasCondition.append(c_ind)
             created_conditions.append({"key": ck, "snomed": meta["snomed"], "display": meta["display"], "owl_class": meta["owl_class"]})
 
-        # Allergies & Dietary Restrictions
+        # Allergies & Dietary Restrictions: link to canonical SNOMED individuals in shared reference.owl
         allergy_keys = split_semicolon_field(profile.get("Drug_Allergies")) + split_semicolon_field(
             profile.get("Food_Allergies_Restrictions")
         )
         created_allergies: list[dict[str, str]] = []
         for ak in allergy_keys:
             meta = ALLERGY_REGISTRY.get(ak, {"snomed": "419199007", "display": ak.replace("_", " "), "category": "food", "owl_class": "Allergy_Or_Restriction"})
-            cls_obj = getattr(onto, meta["owl_class"], onto.Allergy_Or_Restriction)
-            a_ind = cls_obj(f"Allergy_{sanitize_iri(ak)}")
-            a_ind.label = [f"SNOMED:{meta['snomed']} | {meta['display']}"]
+            ref_name = f"Allergy_{sanitize_iri(ak)}"
+            a_ind = ref_onto[ref_name]
+            if a_ind is None:
+                cls_obj = getattr(tbox_onto, meta["owl_class"], tbox_onto.Allergy_Or_Restriction)
+                a_ind = cls_obj(ref_name)
+                a_ind.label = [f"SNOMED:{meta['snomed']} | {meta['display']}"]
             p_ind.hasAllergy.append(a_ind)
             created_allergies.append({"key": ak, "snomed": meta["snomed"], "display": meta["display"], "category": meta["category"]})
 
-        # Catalog core candidate antidiabetic drug classes in A-Box so SWRL drug-contraindication rules
-        # can infer hasForbiddenDrug even for candidate drugs (e.g. Pioglitazone for HF, Glynase for Sulfa Allergy)
+        # Drugs: link patient directly to canonical RxNorm Drug individuals in shared reference.owl
+        # (All candidate drugs like Pioglitazone, Metformin, Glynase, Vildagliptin already exist
+        #  in reference.owl so SWRL contraindication rules infer hasForbiddenDrug without duplication.)
         drug_inds: dict[str, Any] = {}
-        catalog_drugs = set(active_drugs.keys()) | {"Glynase", "Metformin", "Vildagliptin", "Pioglitazone"}
-        for dk in sorted(catalog_drugs):
-            meta = DRUG_REGISTRY[dk]
-            cls_obj = getattr(onto, meta["owl_class"], onto.Drug)
-            d_ind = cls_obj(meta["iri_name"])
-            d_ind.hasDoseMg = float(active_drugs.get(dk, {}).get("typical_dose", meta["default_dose"]))
-            d_ind.label = [f"RxNorm:{meta['rxnorm']} | {meta['display']}"]
-            drug_inds[dk] = d_ind
-            if dk in active_drugs:
-                p_ind.tookDrug.append(d_ind)
+        for dk, meta in DRUG_REGISTRY.items():
+            d_ind = ref_onto[meta["iri_name"]]
+            if d_ind is not None:
+                drug_inds[dk] = d_ind
+        for dk in sorted(active_drugs.keys()):
+            if dk in drug_inds:
+                p_ind.tookDrug.append(drug_inds[dk])
 
-        # Observations, Meals, and Medication Events
+        # Patient-specific Observations, Meals, and Medication Events (ABox-only individuals)
         meal_records: list[dict[str, Any]] = []
         obs_count = 0
         meal_count = 0
@@ -1186,7 +961,7 @@ def build_layer3_and_4a_phkg(
             dt_iso = _to_fhir_dt(row["Parsed_Time"])
             g_val = float(row["Historic Glucose (mg/dL)"])
 
-            obs_ind = onto.Observation(f"Obs_{obs_count:04d}")
+            obs_ind = tbox_onto.Observation(f"Obs_{obs_count:04d}")
             obs_ind.hasGlucoseValue = g_val
             obs_ind.hasStepCount15Min = float(row["Activity_Steps_15min"])
             obs_ind.hasTimestamp = dt_iso
@@ -1196,7 +971,7 @@ def build_layer3_and_4a_phkg(
                 meal_count += 1
                 mid = f"Meal_{meal_count:03d}"
                 gi_cat = str(row["Meal_GI_Category"] or "Medium_GI")
-                m_cls = onto.High_GI_Meal if gi_cat == "High_GI" else onto.Meal
+                m_cls = tbox_onto.High_GI_Meal if gi_cat == "High_GI" else tbox_onto.Meal
                 m_ind = m_cls(mid)
                 m_ind.hasCarbsGrams = float(row["Carbohydrates by difference_g"])
                 m_ind.hasProteinGrams = float(row["Protein_g"])
@@ -1226,12 +1001,12 @@ def build_layer3_and_4a_phkg(
                     }
                 )
 
-            # Medication Events
+            # Medication Events (patient-specific doses linked to canonical reference.owl Drugs)
             for dk in ["Glynase", "Metformin", "Vildagliptin"]:
                 dose = float(row[DRUG_REGISTRY[dk]["column"]])
                 if dose > 0 and dk in drug_inds:
                     med_ev_count += 1
-                    me = onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
+                    me = tbox_onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
                     me.administeredDrug = drug_inds[dk]
                     me.hasAdminDoseMg = dose
                     me.hasTimestamp = dt_iso
@@ -1241,7 +1016,7 @@ def build_layer3_and_4a_phkg(
                 dk = match_drug_key(row["Insulin_Type"])
                 if dk and dk in drug_inds:
                     med_ev_count += 1
-                    me = onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
+                    me = tbox_onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
                     me.administeredDrug = drug_inds[dk]
                     me.hasAdminDoseMg = float(row["Insulin_Units"])
                     me.hasTimestamp = dt_iso
@@ -1251,40 +1026,47 @@ def build_layer3_and_4a_phkg(
                 dk = match_drug_key(row["Other_Med_Taken"])
                 if dk and dk in drug_inds:
                     med_ev_count += 1
-                    me = onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
+                    me = tbox_onto.Medication_Event(f"MedEvent_{med_ev_count:04d}")
                     me.administeredDrug = drug_inds[dk]
                     me.hasAdminDoseMg = float(row["Other_Med_Dose_mg"])
                     me.hasTimestamp = dt_iso
                     p_ind.hadMedicationEvent.append(me)
 
     asserted_owl_path.parent.mkdir(parents=True, exist_ok=True)
-    onto.save(file=str(asserted_owl_path), format="rdfxml")
+    abox_onto.save(file=str(asserted_owl_path), format="rdfxml")
+    write_patient_protege_catalog(asserted_owl_path.parent)
 
+    abox_individuals_count = len([i for i in abox_onto.individuals() if not isinstance(i, Imp)])
     layer3_stats = {
-        "ontology_iri": onto.base_iri,
-        "classes_count": len(list(onto.classes())),
-        "object_properties_count": len(list(onto.object_properties())),
-        "data_properties_count": len(list(onto.data_properties())),
-        "individuals_total": len([i for i in onto.individuals() if not isinstance(i, Imp)]),
+        "architecture": "modular_shared_tbox_reference_abox",
+        "ontology_iri": abox_onto.base_iri,
+        "abox_iri": abox_onto.base_iri.rstrip("#"),
+        "tbox_iri": TBOX_IRI,
+        "reference_iri": REFERENCE_IRI,
+        "imports": [REFERENCE_IRI, TBOX_IRI],
+        "classes_count": shared_manifest["tbox"]["classes_count"],
+        "object_properties_count": shared_manifest["tbox"]["object_properties_count"],
+        "data_properties_count": shared_manifest["tbox"]["data_properties_count"],
+        "abox_classes_duplicated": len(list(abox_onto.classes())),
+        "individuals_total": abox_individuals_count,
+        "shared_reference_individuals_count": shared_manifest["reference_abox"]["individuals_count"],
         "observations_count": obs_count,
         "meals_count": meal_count,
         "med_events_count": med_ev_count,
         "conditions_count": len(created_conditions),
         "allergies_count": len(created_allergies),
         "file_size_kb": round(asserted_owl_path.stat().st_size / 1024.0, 1),
+        "tbox_file_size_kb": shared_manifest["tbox"]["file_size_kb"],
+        "reference_file_size_kb": shared_manifest["reference_abox"]["file_size_kb"],
     }
 
-    # Attach SWRL rules and execute Pellet reasoner
-    with onto:
-        for rname, rstr in CLINICAL_SWRL_RULES:
-            rule = Imp(rname)
-            rule.set_as_rule(rstr)
-
+    # Execute Pellet reasoner over import closure (shared TBox + Reference + patient ABox);
+    # inferred assertions materialize cleanly inside `abox_onto` without mutating TBox/Reference.
     pellet_ran = False
     inconsistent_classes: list[str] = []
     if run_pellet:
         try:
-            with onto:
+            with abox_onto:
                 sync_reasoner_pellet(
                     world,
                     infer_property_values=True,
@@ -1297,14 +1079,14 @@ def build_layer3_and_4a_phkg(
             inconsistent_classes = [f"Pellet fallback: {exc}"]
 
     inferred_owl_path.parent.mkdir(parents=True, exist_ok=True)
-    onto.save(file=str(inferred_owl_path), format="rdfxml")
+    abox_onto.save(file=str(inferred_owl_path), format="rdfxml")
 
     # Collect inferred results from Pellet (with deterministic fallback if Pellet disabled)
     if pellet_ran:
-        hyper_count = len(list(onto.Hyperglycemic_Episode.instances()))
-        hypo_count = len(list(onto.Hypoglycemic_Episode.instances()))
+        hyper_count = len(list(tbox_onto.Hyperglycemic_Episode.instances()))
+        hypo_count = len(list(tbox_onto.Hypoglycemic_Episode.instances()))
         forbidden_meal_ids = {m.name for m in p_ind.hasForbiddenFood}
-        low_fiber_ids = {m.name for m in onto.Low_Fiber_Risk_Meal.instances()}
+        low_fiber_ids = {m.name for m in tbox_onto.Low_Fiber_Risk_Meal.instances()}
         forbidden_drug_iris = sorted({d.name for d in p_ind.hasForbiddenDrug})
         caution_drug_iris = sorted({d.name for d in p_ind.hasCautionDrug})
         inferred_patient_classes = sorted(
@@ -2296,6 +2078,151 @@ def _evaluate_horizon(
     }
 
 
+def enrich_forecast_uncertainty_and_alerts(
+    layer4b: dict[str, Any],
+    profile: dict[str, Any],
+) -> dict[str, Any]:
+    """
+    Attach calibrated ±RMSE confidence bands and linear time-to-threshold alerts
+    to live_next_60m_forecast so Prediction shows both uncertainty and proactive warnings.
+    """
+    rmse_30 = float(
+        layer4b.get("horizon_30min", {}).get("self_calibrating_twin", {}).get("rmse_mg_dl", 12.0)
+    )
+    rmse_60 = float(
+        layer4b.get("horizon_60min", {}).get("self_calibrating_twin", {}).get("rmse_mg_dl", 16.0)
+    )
+    t_min = float(profile.get("Target_Glucose_Min", 70.0))
+    t_max = float(profile.get("Target_Glucose_Max", 180.0))
+
+    raw_fc = layer4b.get("live_next_60m_forecast", [])
+    enriched_fc: list[dict[str, Any]] = []
+    half_by_min = {
+        0: 0.0,
+        15: round(rmse_30 * 0.65, 1),
+        30: round(rmse_30, 1),
+        45: round((rmse_30 + rmse_60) / 2.0, 1),
+        60: round(rmse_60, 1),
+    }
+
+    for pt in raw_fc:
+        mins = int(pt.get("minutes", 0))
+        g_val = float(pt.get("glucose", 110.0))
+        ci_half = half_by_min.get(mins, round(rmse_60 * (mins / 60.0), 1))
+        ci_low = round(max(42.0, g_val - ci_half), 1)
+        ci_high = round(min(380.0, g_val + ci_half), 1)
+        enriched_fc.append(
+            {
+                "minutes": mins,
+                "glucose": round(g_val, 1),
+                "ci_half": ci_half,
+                "ci_low": ci_low,
+                "ci_high": ci_high,
+                "ci_range": [ci_low, ci_high],
+            }
+        )
+
+    # Interpolate exact time-to-threshold (Hyper > t_max or Hypo < t_min)
+    alert = {
+        "status": "in_target",
+        "severity": "safe",
+        "minutes_to_threshold": None,
+        "threshold_mg_dl": None,
+        "headline": f"Projected to stay within target ({int(t_min)}–{int(t_max)} mg/dL) for next 60 min",
+        "detail": (
+            f"60m forecast {enriched_fc[-1]['glucose']} mg/dL "
+            f"(±RMSE band {enriched_fc[-1]['ci_low']}–{enriched_fc[-1]['ci_high']} mg/dL)."
+            if enriched_fc
+            else "No live forecast available."
+        ),
+    }
+
+    if len(enriched_fc) >= 2:
+        g0 = enriched_fc[0]["glucose"]
+        if g0 < t_min:
+            alert = {
+                "status": "hypo_active",
+                "severity": "critical",
+                "minutes_to_threshold": 0,
+                "threshold_mg_dl": t_min,
+                "headline": f"Currently below target ({g0:.0f} < {int(t_min)} mg/dL) — treat hypoglycemia now",
+                "detail": f"60m forecast {enriched_fc[-1]['glucose']} mg/dL (band {enriched_fc[-1]['ci_low']}–{enriched_fc[-1]['ci_high']} mg/dL).",
+            }
+        elif g0 > t_max:
+            alert = {
+                "status": "hyper_active",
+                "severity": "warning",
+                "minutes_to_threshold": 0,
+                "threshold_mg_dl": t_max,
+                "headline": f"Currently above target ({g0:.0f} > {int(t_max)} mg/dL)",
+                "detail": f"60m forecast {enriched_fc[-1]['glucose']} mg/dL (band {enriched_fc[-1]['ci_low']}–{enriched_fc[-1]['ci_high']} mg/dL).",
+            }
+        else:
+            # Scan segments for first threshold crossing
+            crossed = False
+            for i in range(len(enriched_fc) - 1):
+                p1, p2 = enriched_fc[i], enriched_fc[i + 1]
+                g1, g2 = p1["glucose"], p2["glucose"]
+                m1, m2 = p1["minutes"], p2["minutes"]
+                if g2 < t_min and g1 >= t_min and (g1 - g2) > 0:
+                    frac = (g1 - t_min) / (g1 - g2)
+                    t_cross = max(5, int(round(m1 + frac * (m2 - m1))))
+                    alert = {
+                        "status": "hypo_imminent",
+                        "severity": "critical",
+                        "minutes_to_threshold": t_cross,
+                        "threshold_mg_dl": t_min,
+                        "headline": f"Predicted to drop below {int(t_min)} mg/dL in ~{t_cross} min",
+                        "detail": f"60m forecast {enriched_fc[-1]['glucose']} mg/dL (lower band {enriched_fc[-1]['ci_low']} mg/dL) — prepare 15g fast carbs.",
+                    }
+                    crossed = True
+                    break
+                if g2 > t_max and g1 <= t_max and (g2 - g1) > 0:
+                    frac = (t_max - g1) / (g2 - g1)
+                    t_cross = max(5, int(round(m1 + frac * (m2 - m1))))
+                    alert = {
+                        "status": "hyper_imminent",
+                        "severity": "warning",
+                        "minutes_to_threshold": t_cross,
+                        "threshold_mg_dl": t_max,
+                        "headline": f"Predicted to cross {int(t_max)} mg/dL in ~{t_cross} min",
+                        "detail": f"60m forecast {enriched_fc[-1]['glucose']} mg/dL (upper band {enriched_fc[-1]['ci_high']} mg/dL) — consider a 15-min walk.",
+                    }
+                    crossed = True
+                    break
+
+            # If central curve stays inside target, check ±RMSE confidence envelope
+            if not crossed:
+                min_ci = min(pt["ci_low"] for pt in enriched_fc[1:])
+                max_ci = max(pt["ci_high"] for pt in enriched_fc[1:])
+                if min_ci < t_min:
+                    first_pt = next(pt for pt in enriched_fc[1:] if pt["ci_low"] < t_min)
+                    alert = {
+                        "status": "watch_low",
+                        "severity": "warning",
+                        "minutes_to_threshold": first_pt["minutes"],
+                        "threshold_mg_dl": t_min,
+                        "headline": f"Low-range watch: lower ±RMSE band touches {min_ci:.0f} mg/dL by +{first_pt['minutes']}m",
+                        "detail": f"Central 60m forecast is {enriched_fc[-1]['glucose']} mg/dL, within target, with ±{rmse_60:.1f} mg/dL uncertainty.",
+                    }
+                elif max_ci > t_max:
+                    first_pt = next(pt for pt in enriched_fc[1:] if pt["ci_high"] > t_max)
+                    alert = {
+                        "status": "watch_high",
+                        "severity": "warning",
+                        "minutes_to_threshold": first_pt["minutes"],
+                        "threshold_mg_dl": t_max,
+                        "headline": f"Upper-range watch: upper ±RMSE band reaches {max_ci:.0f} mg/dL by +{first_pt['minutes']}m",
+                        "detail": f"Central 60m forecast is {enriched_fc[-1]['glucose']} mg/dL, within target, with ±{rmse_60:.1f} mg/dL uncertainty.",
+                    }
+
+    layer4b["live_next_60m_forecast"] = enriched_fc
+    layer4b["threshold_alert"] = alert
+    layer4b["uncertainty_rmse_30m"] = round(rmse_30, 2)
+    layer4b["uncertainty_rmse_60m"] = round(rmse_60, 2)
+    return layer4b
+
+
 def run_layer4b_digital_twin(
     patient_id: str,
     profile: dict[str, Any],
@@ -2348,7 +2275,7 @@ def run_layer4b_digital_twin(
         model_path,
     )
 
-    return {
+    result = {
         "model_architecture": "Closed-Loop Neuro-Symbolic KG-Calibrated Ridge Digital Twin",
         "feature_count": len(feature_cols),
         "horizon_30min": {k: v for k, v in res_30.items() if k != "trained_model"},
@@ -2356,6 +2283,7 @@ def run_layer4b_digital_twin(
         "live_next_60m_forecast": live_forecast,
         "trend_mg_dl_per_15m": round(float(last_row["g_delta_15m"]) if pd.notna(last_row["g_delta_15m"]) else 0.0, 1),
     }
+    return enrich_forecast_uncertainty_and_alerts(result, profile)
 
 
 # =============================================================================
@@ -2380,6 +2308,14 @@ def build_virtual_patient_state(
     alt = float(profile["ALT_U_L"])
     sbp = float(profile["Systolic_BP_mmHg"])
     dbp = float(profile["Diastolic_BP_mmHg"])
+    inferred_temp, inferred_spo2 = _infer_baseline_vitals(profile)
+    body_temp_c = _safe_float(profile.get("Body_Temperature_C"), inferred_temp)
+    if body_temp_c <= 0:
+        body_temp_c = inferred_temp
+    body_temp_f = round(body_temp_c * 9.0 / 5.0 + 32.0, 1)
+    spo2_pct = _safe_float(profile.get("SpO2_pct"), inferred_spo2)
+    if spo2_pct <= 0:
+        spo2_pct = inferred_spo2
     hba1c = float(profile["Baseline_HbA1c_pct"])
     bmi = float(profile["BMI_kg_m2"])
     sleep_h = float(profile["Sleep_Avg_Hours"])
@@ -2493,6 +2429,45 @@ def build_virtual_patient_state(
         "Post-meal walking boosts non-insulin GLUT4 glucose uptake",
     ]
 
+    # Core Vitals: Body Temperature (LOINC 8310-5) & Oxygen Saturation SpO2 (LOINC 59408-5)
+    if body_temp_c >= 38.0:
+        temp_status, temp_label = "critical", "Fever"
+    elif body_temp_c < 35.5:
+        temp_status, temp_label = "critical", "Hypothermia"
+    elif body_temp_c >= 37.3:
+        temp_status, temp_label = "warning", "Low-Grade"
+    elif body_temp_c < 36.1:
+        temp_status, temp_label = "warning", "Cool"
+    else:
+        temp_status, temp_label = "healthy", "Afebrile"
+
+    if spo2_pct < 92.0:
+        spo2_status, spo2_label = "critical", "Hypoxemia"
+    elif spo2_pct < 95.0:
+        spo2_status, spo2_label = "warning", "Borderline"
+    else:
+        spo2_status, spo2_label = "healthy", "Normal"
+
+    # Organ 8: Lungs & Cardiopulmonary Oxygenation (SpO2 + Thermoregulation)
+    lungs_status = spo2_status
+    if temp_status == "critical":
+        lungs_status = "critical"
+    elif (temp_status == "warning" or "Asthma" in cond_keys) and lungs_status == "healthy":
+        lungs_status = "warning" if (temp_status == "warning" or spo2_pct < 96.0) else "healthy"
+
+    lungs_notes = [
+        f"Oxygen Saturation (SpO₂): {spo2_pct:.1f}% ({spo2_label} · LOINC 59408-5)",
+        f"Core Body Temperature: {body_temp_c:.1f}°C / {body_temp_f:.1f}°F ({temp_label} · LOINC 8310-5)",
+    ]
+    if "Asthma" in cond_keys:
+        lungs_notes.append("Asthma documented — monitor airway oxygenation and steroid-related glycemic load")
+    if "Obstructive_Sleep_Apnea" in cond_keys:
+        lungs_notes.append("OSA predisposes to nocturnal SpO₂ dips and morning cortisol surges")
+    if "Heart_Failure_NYHA_III" in cond_keys:
+        lungs_notes.append("NYHA III heart failure — watch SpO₂ for pulmonary congestion")
+    if "Hypothyroidism" in cond_keys and body_temp_c <= 36.4:
+        lungs_notes.append("Lower basal thermogenesis consistent with hypothyroidism")
+
     # Composite Twin Health Score (0-100)
     score = 100.0
     score -= max(0.0, 85.0 - gm["tir_pct"]) * 0.65
@@ -2502,6 +2477,8 @@ def build_virtual_patient_state(
             score -= 10.0
         elif st == "warning":
             score -= 4.0
+    if spo2_status == "critical" or temp_status == "critical":
+        score -= 8.0
     health_score = int(round(max(28.0, min(99.0, score))))
 
     return {
@@ -2513,6 +2490,19 @@ def build_virtual_patient_state(
             "bmi": bmi,
             "body_type": "obese" if bmi >= 30 else "overweight" if bmi >= 25 else "lean",
             "insulin_sensitivity": sens,
+        },
+        "vitals": {
+            "body_temp_c": round(body_temp_c, 1),
+            "body_temp_f": body_temp_f,
+            "body_temp_status": temp_status,
+            "body_temp_label": temp_label,
+            "body_temp_loinc": "8310-5",
+            "spo2_pct": round(spo2_pct, 1),
+            "spo2_status": spo2_status,
+            "spo2_label": spo2_label,
+            "spo2_loinc": "59408-5",
+            "bp_systolic": int(round(sbp)),
+            "bp_diastolic": int(round(dbp)),
         },
         "glycemic_pulse": {
             "current_glucose": latest_g,
@@ -2538,6 +2528,13 @@ def build_virtual_patient_state(
                 "metric_label": "Blood Pressure",
                 "metric_value": f"{sbp:.0f}/{dbp:.0f} mmHg",
                 "notes": heart_notes,
+            },
+            "lungs": {
+                "name": "Lungs & Oxygenation (SpO₂)",
+                "status": lungs_status,
+                "metric_label": "SpO₂ / Body Temp",
+                "metric_value": f"{spo2_pct:.1f}% · {body_temp_c:.1f}°C",
+                "notes": lungs_notes,
             },
             "pancreas": {
                 "name": "Pancreas & Endocrine",
@@ -2595,6 +2592,8 @@ def simulate_patient_what_if(
     proposed_food_tags: list[str],
     proposed_drug: str | None,
     horizon_minutes: int = 180,
+    insulin_dose_delta_u: float = 0.0,
+    proposed_drug_dose_mg: float | None = None,
 ) -> dict[str, Any]:
     """
     Pellet SWRL-vetted counterfactual simulation for ANY patient:
@@ -2666,12 +2665,16 @@ def simulate_patient_what_if(
                 }
             )
 
-    # Optional candidate drug check
+    # Optional candidate drug check (+ renal/hepatic dose cap validation)
+    proposed_drug_key = None
+    proposed_drug_blocked = False
     if proposed_drug:
         dk = match_drug_key(proposed_drug)
+        proposed_drug_key = dk
         if dk and dk in DRUG_REGISTRY:
             iri = DRUG_REGISTRY[dk]["iri_name"]
             if iri in layer4a["forbidden_drugs"]:
+                proposed_drug_blocked = True
                 violations.append(
                     {
                         "rule": "SWRL Drug Contraindication Guardrail",
@@ -2685,6 +2688,13 @@ def simulate_patient_what_if(
                         "message": f"Proposed medication {DRUG_REGISTRY[dk]['display']} carries a dose-caution flag (hasCautionDrug).",
                     }
                 )
+                if dk == "Metformin" and proposed_drug_dose_mg is not None and proposed_drug_dose_mg > 1000.0:
+                    violations.append(
+                        {
+                            "rule": "SWRL Rule 5C (CKD 3b Renal Dose Ceiling)",
+                            "message": f"Proposed Metformin dose ({proposed_drug_dose_mg:g}mg) exceeds the 1,000mg/day renal safety cap for CKD Stage 3b.",
+                        }
+                    )
 
     # Pick target meal row (or latest row if "Next Meal Planner")
     all_meals = layer4a.get("all_meals", [])
@@ -2767,30 +2777,68 @@ def simulate_patient_what_if(
         str(profile.get("Insulin_Sensitivity_Profile", "Moderate")), 1.0
     )
 
+    # Pharmacodynamic insulin bolus & candidate oral drug effect
+    isf_map = {"High": 42.0, "Moderate": 32.0, "Low": 24.0, "Very_Low": 18.0}
+    isf_mg_per_u = isf_map.get(str(profile.get("Insulin_Sensitivity_Profile", "Moderate")), 30.0)
+    oral_drug_base_drop = {
+        "Metformin": 12.0,
+        "Glynase": 24.0,
+        "Vildagliptin": 14.0,
+        "Pioglitazone": 10.0,
+    }
+
     phys_adj = np.zeros(len(mins), dtype=float)
+    drug_adj = np.zeros(len(mins), dtype=float)
     for idx_m, m_val in enumerate(mins):
         if m_val == 0:
             continue
         # Smooth postprandial absorption kernel peaking around 60-90 min
         meal_kernel = math.exp(-((m_val - 75.0) ** 2) / (2.0 * 48.0 ** 2))
         walk_kernel = math.exp(-((m_val - 60.0) ** 2) / (2.0 * 50.0 ** 2))
+        insulin_kernel = math.exp(-((m_val - 90.0) ** 2) / (2.0 * 55.0 ** 2))
         carb_delta_effect = (new_carbs - orig_carbs) * 0.42 * sens_mult * meal_kernel
         fiber_delta_effect = -(new_fiber - orig_fiber) * 0.85 * meal_kernel
         gi_delta_effect = (new_gi_f - orig_gi_f) * meal_kernel
         walk_effect = -(post_meal_walk_steps / 1000.0) * 11.5 * walk_kernel
         phys_adj[idx_m] = carb_delta_effect + fiber_delta_effect + gi_delta_effect + walk_effect
 
+        # Rapid-acting insulin bolus adjustment (positive delta lowers glucose; negative raises)
+        ins_effect = -float(insulin_dose_delta_u) * isf_mg_per_u * insulin_kernel
+
+        # Candidate oral medication pharmacodynamic drop (only simulated when not SWRL-blocked)
+        oral_effect = 0.0
+        if proposed_drug_key and not proposed_drug_blocked and proposed_drug_key in oral_drug_base_drop:
+            default_dose = float(DRUG_REGISTRY[proposed_drug_key]["default_dose"])
+            eff_dose = float(proposed_drug_dose_mg) if proposed_drug_dose_mg is not None else default_dose
+            dose_ratio = max(0.0, min(2.2, eff_dose / max(1.0, default_dose)))
+            oral_effect = -oral_drug_base_drop[proposed_drug_key] * dose_ratio * insulin_kernel
+
+        drug_adj[idx_m] = ins_effect + oral_effect
+
     model_delta = r_sim - r_orig
-    blended_delta = 0.55 * model_delta + 0.45 * phys_adj
+    blended_delta = 0.55 * model_delta + 0.45 * phys_adj + drug_adj
     blended_delta[0] = 0.0
-    sim_traj = np.clip(actual_traj + blended_delta, 52.0, 360.0)
+    sim_traj = np.clip(actual_traj + blended_delta, 46.0, 360.0)
 
     t_min = float(profile["Target_Glucose_Min"])
     t_max = float(profile["Target_Glucose_Max"])
     act_peak = float(np.max(actual_traj))
     sim_peak = float(np.max(sim_traj))
+    act_nadir = float(np.min(actual_traj))
+    sim_nadir = float(np.min(sim_traj))
     act_tir = float(np.mean((actual_traj >= t_min) & (actual_traj <= t_max)) * 100.0)
     sim_tir = float(np.mean((sim_traj >= t_min) & (sim_traj <= t_max)) * 100.0)
+
+    if sim_nadir < 70.0:
+        warnings.append(
+            {
+                "rule": "SWRL Rule 2 (Simulated Hypoglycemia Risk)",
+                "message": (
+                    f"Simulated glucose nadir drops to {sim_nadir:.1f} mg/dL (<70 mg/dL) — "
+                    f"reduce insulin bolus delta ({insulin_dose_delta_u:+.1f}U) or pair with extra carbs."
+                ),
+            }
+        )
 
     return {
         "approved": len(violations) == 0,
@@ -2812,14 +2860,19 @@ def simulate_patient_what_if(
             "energy_kcal": new_energy,
             "post_meal_walk_steps": post_meal_walk_steps,
             "proposed_drug": proposed_drug,
+            "proposed_drug_dose_mg": proposed_drug_dose_mg,
+            "insulin_dose_delta_u": round(float(insulin_dose_delta_u), 1),
         },
         "metrics": {
             "actual_peak_mg_dl": round(act_peak, 1),
             "simulated_peak_mg_dl": round(sim_peak, 1),
             "peak_delta_mg_dl": round(sim_peak - act_peak, 1),
+            "actual_nadir_mg_dl": round(act_nadir, 1),
+            "simulated_nadir_mg_dl": round(sim_nadir, 1),
             "actual_tir_pct": round(act_tir, 1),
             "simulated_tir_pct": round(sim_tir, 1),
             "tir_delta_pct": round(sim_tir - act_tir, 1),
+            "isf_mg_dl_per_u": isf_mg_per_u,
         },
         "trajectory": [
             {
@@ -2988,6 +3041,20 @@ def run_full_patient_pipeline(
     vp_state = build_virtual_patient_state(patient_id, profile, layer1, layer4a, layer4b)
     (patient_dir / "virtual_patient.json").write_text(json.dumps(vp_state, indent=2), encoding="utf-8")
 
+    # Personalized DIKW Clinical & Lifestyle Recommendations (preserving any Doctor overrides)
+    from backend.recommendations import apply_recommendation_overrides, build_patient_recommendations
+    base_recs = build_patient_recommendations(patient_id, profile, layer1, layer4a, layer4b, vp_state)
+    ov_path = patient_dir / "recommendation_overrides.json"
+    if ov_path.exists():
+        try:
+            saved_ov = json.loads(ov_path.read_text(encoding="utf-8"))
+            recs = apply_recommendation_overrides(base_recs, saved_ov, layer4a)
+        except Exception:
+            recs = base_recs
+    else:
+        recs = base_recs
+    (patient_dir / "recommendations.json").write_text(json.dumps(recs, indent=2), encoding="utf-8")
+
     summary = {
         "patient_id": patient_id,
         "age_years": int(profile["Age_Years"]),
@@ -2996,6 +3063,8 @@ def run_full_patient_pipeline(
         "hba1c_pct": profile["Baseline_HbA1c_pct"],
         "egfr": profile["eGFR_mL_min"],
         "alt": profile["ALT_U_L"],
+        "body_temp_c": profile.get("Body_Temperature_C", 36.8),
+        "spo2_pct": profile.get("SpO2_pct", 98.0),
         "comorbidities": split_semicolon_field(profile.get("Comorbidities")),
         "regimen": profile.get("Prescribed_Diabetes_Regimen", ""),
         "non_diabetes_meds": profile.get("Non_Diabetes_Meds", ""),

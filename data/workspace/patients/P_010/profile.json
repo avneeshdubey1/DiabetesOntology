@@ -17,6 +17,8 @@
   "ALT_U_L": 48.0,
   "Systolic_BP_mmHg": 146.0,
   "Diastolic_BP_mmHg": 92.0,
+  "Body_Temperature_C": 36.8,
+  "SpO2_pct": 93.5,
   "LDL_Cholesterol_mg_dL": 166.0,
   "Triglycerides_mg_dL": 288.0,
   "Comorbidities": "Obstructive_Sleep_Apnea; Hypertension; Dyslipidemia",

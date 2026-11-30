@@ -31,7 +31,9 @@
     "twin_r2_60m": 0.7525,
     "health_score": 90,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:29:09.544401+00:00"
+    "updated_at": "2026-11-30T03:48:03.378055+00:00",
+    "body_temp_c": 36.8,
+    "spo2_pct": 98.0
   },
   "P_002": {
     "patient_id": "P_002",
@@ -68,7 +70,9 @@
     "twin_r2_60m": 0.7668,
     "health_score": 76,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:29:32.166418+00:00"
+    "updated_at": "2026-11-30T03:48:41.082604+00:00",
+    "body_temp_c": 37.1,
+    "spo2_pct": 95.5
   },
   "P_003": {
     "patient_id": "P_003",
@@ -107,7 +111,9 @@
     "twin_r2_60m": 0.7701,
     "health_score": 81,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:29:53.104314+00:00"
+    "updated_at": "2026-11-30T03:49:13.626499+00:00",
+    "body_temp_c": 37.1,
+    "spo2_pct": 98.0
   },
   "P_004": {
     "patient_id": "P_004",
@@ -146,7 +152,9 @@
     "twin_r2_60m": 0.7955,
     "health_score": 77,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:30:17.583645+00:00"
+    "updated_at": "2026-11-30T03:49:51.162758+00:00",
+    "body_temp_c": 36.9,
+    "spo2_pct": 97.0
   },
   "P_005": {
     "patient_id": "P_005",
@@ -181,7 +189,9 @@
     "twin_r2_60m": 0.7465,
     "health_score": 71,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:30:41.078692+00:00"
+    "updated_at": "2026-11-30T03:50:24.901506+00:00",
+    "body_temp_c": 36.5,
+    "spo2_pct": 96.0
   },
   "P_006": {
     "patient_id": "P_006",
@@ -215,7 +225,9 @@
     "twin_r2_60m": 0.7556,
     "health_score": 96,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:31:07.035446+00:00"
+    "updated_at": "2026-11-30T03:50:58.888781+00:00",
+    "body_temp_c": 36.3,
+    "spo2_pct": 98.0
   },
   "P_007": {
     "patient_id": "P_007",
@@ -254,7 +266,9 @@
     "twin_r2_60m": 0.8341,
     "health_score": 78,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:31:37.090448+00:00"
+    "updated_at": "2026-11-30T03:51:33.073857+00:00",
+    "body_temp_c": 36.9,
+    "spo2_pct": 94.0
   },
   "P_008": {
     "patient_id": "P_008",
@@ -294,7 +308,9 @@
     "twin_r2_60m": 0.7595,
     "health_score": 86,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:32:00.632038+00:00"
+    "updated_at": "2026-11-30T03:52:08.929599+00:00",
+    "body_temp_c": 36.8,
+    "spo2_pct": 98.0
   },
   "P_009": {
     "patient_id": "P_009",
@@ -329,7 +345,9 @@
     "twin_r2_60m": 0.751,
     "health_score": 75,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:32:23.415520+00:00"
+    "updated_at": "2026-11-30T03:52:45.163417+00:00",
+    "body_temp_c": 36.8,
+    "spo2_pct": 98.0
   },
   "P_010": {
     "patient_id": "P_010",
@@ -367,6 +385,48 @@
     "twin_r2_60m": 0.796,
     "health_score": 61,
     "pellet_verified": true,
-    "updated_at": "2026-11-27T18:32:47.832588+00:00"
+    "updated_at": "2026-11-30T03:53:24.172533+00:00",
+    "body_temp_c": 36.8,
+    "spo2_pct": 93.5
+  },
+  "P_UploadTest": {
+    "patient_id": "P_UploadTest",
+    "age_years": 66,
+    "sex": "F",
+    "bmi": 27.4,
+    "hba1c_pct": 7.1,
+    "egfr": 26.0,
+    "alt": 30.0,
+    "body_temp_c": 37.1,
+    "spo2_pct": 98.0,
+    "comorbidities": [
+      "CKD_Stage_4"
+    ],
+    "regimen": "Metformin 500mg + Vilda 50mg",
+    "non_diabetes_meds": "",
+    "drug_allergies": [],
+    "food_restrictions": [
+      "Lactose_Intolerant"
+    ],
+    "primary_swrl_test_case": "Dynamic patient-uploaded CGM profile",
+    "total_readings": 60,
+    "mean_glucose": 160.5,
+    "tir_pct": 73.3,
+    "gmi_pct": 7.15,
+    "cv_pct": 18.74,
+    "hypo_count": 0,
+    "hyper_count": 16,
+    "risk_level": "critical",
+    "critical_alerts_count": 1,
+    "warning_alerts_count": 0,
+    "forbidden_drugs": [
+      "Metformin_500mg"
+    ],
+    "caution_drugs": [],
+    "twin_rmse_60m": 19.75,
+    "twin_r2_60m": 0.403,
+    "health_score": 78,
+    "pellet_verified": true,
+    "updated_at": "2026-11-30T04:35:56.696201+00:00"
   }
 }
